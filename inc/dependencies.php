@@ -41,9 +41,9 @@ function pns_theme_get_dependency_contract() {
 			'purpose'  => __( 'Enhanced cover blocks used by PNS content.', 'protestsandsuffragettes' ),
 			'required' => true,
 		),
-		'ran-ecwid-shop-teaser' => array(
-			'name'     => __( 'RAN Ecwid Shop Teaser', 'protestsandsuffragettes' ),
-			'file'     => 'ran-ecwid-shop-teaser/ran-ecwid-shop-teaser.php',
+		'ran-shop-teaser-for-ecwid' => array(
+			'name'     => __( 'RAN Shop Teaser for Ecwid', 'protestsandsuffragettes' ),
+			'file'     => 'ran-shop-teaser-for-ecwid/ran-shop-teaser-for-ecwid.php',
 			'purpose'  => __( 'The PNS shop teaser block.', 'protestsandsuffragettes' ),
 			'required' => true,
 		),
