@@ -23,7 +23,7 @@ provide its expected content and integrations:
 * PNS Blocks — PNS site block layouts, including split sections.
 * PNS Herstories — Herstories content and presentation.
 * RAN Enhanced Cover — enhanced cover blocks used by PNS content.
-* RAN Ecwid Shop Teaser — the PNS shop teaser block.
+* RAN Shop Teaser for Ecwid — the PNS shop teaser block.
 * RAN EmailOctopus for Jetpack Forms — EmailOctopus subscriptions from selected
   Jetpack forms.
 * RAN Turnstile for Jetpack Forms — Cloudflare Turnstile protection for selected
@@ -94,7 +94,7 @@ Current accepted bridge categories are:
   disappear when the legacy hosted embed fixture is migrated or retired.
 
 Project-owned block structure belongs in a sidecar block plugin. For example,
-`pns-blocks` owns the split-section layout and `ran-ecwid-shop-teaser` owns the
+`pns-blocks` owns the split-section layout and `ran-shop-teaser-for-ecwid` owns the
 Ecwid shop teaser runtime; the theme supplies tokens, surfaces, and site
 content only.
 
