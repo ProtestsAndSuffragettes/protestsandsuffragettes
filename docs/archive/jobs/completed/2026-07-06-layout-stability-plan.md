@@ -95,8 +95,8 @@ Validation after implementation:
 - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone exec prettier --check styles/page-types/index.css styles/page-types/layout-stability.css tests/visual/frontend.spec.ts ../../../../../docs/jobs/2026-07-06-layout-stability-plan.md`
 - `git diff --check`
 - Focused new assertions:
-  - `short template surfaces reserve scoped content height`
-  - `shop storefront reserves space before Ecwid hydration`
+    - `short template surfaces reserve scoped content height`
+    - `shop storefront reserves space before Ecwid hydration`
 - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual:layout`
   passed 20 desktop and 8 mobile tests.
 - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual:templates`
@@ -208,10 +208,10 @@ Steps:
    and mobile widths.
 5. Sample `/shop/` height at DOMContentLoaded, 750ms, 1500ms, and 3000ms.
 6. Classify each target as one of:
-   - already stable shell, no floor needed
-   - short content surface, scoped content floor useful
-   - vendor hydration surface, reservation/loading state needed
-   - saved-content issue, migration or template assignment needed
+    - already stable shell, no floor needed
+    - short content surface, scoped content floor useful
+    - vendor hydration surface, reservation/loading state needed
+    - saved-content issue, migration or template assignment needed
 
 Acceptance criteria:
 

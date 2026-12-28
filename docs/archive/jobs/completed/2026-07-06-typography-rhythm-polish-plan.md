@@ -268,10 +268,10 @@ Objective: improve line breaks without changing content or layout ownership.
 Recommended implementation direction:
 
 - Add `text-wrap: balance` to short headings:
-  - `h1`, `h2`, and `h3` in content surfaces.
-  - `.wp-block-post-title`.
-  - hero/display headings.
-  - banner CTA and Herstories CTA headings.
+    - `h1`, `h2`, and `h3` in content surfaces.
+    - `.wp-block-post-title`.
+    - hero/display headings.
+    - banner CTA and Herstories CTA headings.
 - Add `text-wrap: pretty` as the default for prose-bearing text blocks and
   content text surfaces. Treat this as a global prose enhancement, not a
   one-off editorial-page exception.
@@ -341,10 +341,10 @@ Recommended implementation direction:
   `margin-inline` rather than physical left/right values.
 - Preserve bullets/numbers for ordinary lists and Herstory facts.
 - Do not apply the baseline list treatment to:
-  - Navigation lists.
-  - Social Links lists.
-  - Query pagination.
-  - Vendor/plugin control lists.
+    - Navigation lists.
+    - Social Links lists.
+    - Query pagination.
+    - Vendor/plugin control lists.
 - Add or adjust editor-specific selectors only where block-editor wrappers
   cause alignment differences.
 - Treat `.fun-facts` as a named acceptance surface, not as the only list style.

@@ -264,18 +264,18 @@ motion, button, banner, or split-section work.
 Required work:
 
 - Do not implement stale work:
-  - global View Transition policy already moved to
-    `styles/components/motion.css`;
-  - Ecwid keeps only marker containment and route-scoped runtime behavior;
-  - buttons and banner CTA currently have zero authored `!important`;
-  - split-section structural CSS is owned by `pns-blocks`, not the theme.
+    - global View Transition policy already moved to
+      `styles/components/motion.css`;
+    - Ecwid keeps only marker containment and route-scoped runtime behavior;
+    - buttons and banner CTA currently have zero authored `!important`;
+    - split-section structural CSS is owned by `pns-blocks`, not the theme.
 - Confirm or remove the retained non-vendor priority rules that still exist in
   authored CSS:
-  - footer layout flex-basis overrides;
-  - Herstories active-date max-width overrides;
-  - Jetpack slideshow pagination hiding;
-  - core Navigation drawer/desktop adapter overrides;
-  - core Social Links padding.
+    - footer layout flex-basis overrides;
+    - Herstories active-date max-width overrides;
+    - Jetpack slideshow pagination hiding;
+    - core Navigation drawer/desktop adapter overrides;
+    - core Social Links padding.
 - Replace TODO-style comments with explicit owner/removal-gate comments.
 - Keep `styles/components/priority-overrides.css` as a tiny unlayered bridge for
   WordPress/core generated CSS pressure only.
@@ -301,12 +301,12 @@ Purpose: reconcile only the plugin/theme boundaries that still exist after
 Required work:
 
 - Do not rework resolved ownership:
-  - `ran-forms` owns Jetpack form submission handling, EmailOctopus API/list
-    mapping, newsletter opt-in, Turnstile, settings, and health checks;
-  - `pns-blocks` owns the generic Ecwid product-grid block, rendering, and
-    generic fallback behavior;
-  - the theme may continue to provide site-specific Ecwid fallback product data
-    through the `pns-blocks` filter when documented as site content.
+    - `ran-forms` owns Jetpack form submission handling, EmailOctopus API/list
+      mapping, newsletter opt-in, Turnstile, settings, and health checks;
+    - `pns-blocks` owns the generic Ecwid product-grid block, rendering, and
+      generic fallback behavior;
+    - the theme may continue to provide site-specific Ecwid fallback product data
+      through the `pns-blocks` filter when documented as site content.
 - Decide whether the theme EmailOctopus shortcode bridge in
   `inc/block-filters.php` should move to `ran-forms` or stay as a narrow theme
   compatibility bridge with a removal gate.
@@ -364,11 +364,11 @@ Required work:
   way.
 - Split `scripts/editor-blocks.js` by domain or add a short editor-bridges index
   documenting:
-  - navigation ref resolution
-  - navigation overlay cleanup
-  - light-surface editor class bridge
-  - featured-image focus UI
-  - DOM observers and why they exist
+    - navigation ref resolution
+    - navigation overlay cleanup
+    - light-surface editor class bridge
+    - featured-image focus UI
+    - DOM observers and why they exist
 - Validate editor behavior with targeted editor tests or authenticated manual
   probes when automation is not practical.
 
@@ -486,41 +486,41 @@ Chromium hits the known macOS sandbox failure.
 Completed in this pass:
 
 - Cut 1 source-of-truth hardening:
-  - template ref fallbacks now fail closed unless both `post_type` and
-    `post_name` match the expected slug;
-  - retained render bridge validation now covers missing navigation refs,
-    missing synced-pattern refs, mismatched fallback IDs, and block blacklist
-    preservation behavior;
-  - block-template validation now includes `navigation/` and
-    `synced-patterns/`;
-  - `readme.txt` documents DB-backed records as the source of truth over file
-    fixtures.
+    - template ref fallbacks now fail closed unless both `post_type` and
+      `post_name` match the expected slug;
+    - retained render bridge validation now covers missing navigation refs,
+      missing synced-pattern refs, mismatched fallback IDs, and block blacklist
+      preservation behavior;
+    - block-template validation now includes `navigation/` and
+      `synced-patterns/`;
+    - `readme.txt` documents DB-backed records as the source of truth over file
+      fixtures.
 - Cut 2 CSS delivery hardening:
-  - duplicate block-scoped delivery for `core/cover`, `core/navigation`, and
-    `core/quote` was removed from theme registration and the CSS asset manifest;
-  - CSS asset audit now reports zero allowed duplicate load paths;
-  - stylesheet source-map comments are normalized after Lightning CSS output.
+    - duplicate block-scoped delivery for `core/cover`, `core/navigation`, and
+      `core/quote` was removed from theme registration and the CSS asset manifest;
+    - CSS asset audit now reports zero allowed duplicate load paths;
+    - stylesheet source-map comments are normalized after Lightning CSS output.
 - Cut 5 Ecwid/runtime hardening:
-  - global Ecwid view-transition CSS was moved out of the Ecwid vendor override;
-  - the Ecwid view-transition script now no-ops off Ecwid/shop surfaces;
-  - the script enqueue is gated to shop/Ecwid routes with a filter escape hatch.
+    - global Ecwid view-transition CSS was moved out of the Ecwid vendor override;
+    - the Ecwid view-transition script now no-ops off Ecwid/shop surfaces;
+    - the script enqueue is gated to shop/Ecwid routes with a filter escape hatch.
 - Cut 6 editor governance:
-  - `allowed_block_types_all` now preserves existing restrictions and removes
-    only this theme's unsupported blocks;
-  - `scripts/editor-blocks.js` now starts with an editor bridge index.
+    - `allowed_block_types_all` now preserves existing restrictions and removes
+      only this theme's unsupported blocks;
+    - `scripts/editor-blocks.js` now starts with an editor bridge index.
 - Cut 7 docs/tooling:
-  - `docs/css/README.md` now points at the standalone theme paths;
-  - CSS source-map repair is wired into `pnpm compile:css` and `pnpm check`.
+    - `docs/css/README.md` now points at the standalone theme paths;
+    - CSS source-map repair is wired into `pnpm compile:css` and `pnpm check`.
 
 Additional cascade fixes applied while validating:
 
 - Added a small unlayered `styles/components/priority-overrides.css` tail for
   documented WordPress/core pressure points:
-  - footer separator width;
-  - dark footer copyright text;
-  - site-shell `main`/`footer` block gaps;
-  - header wide-row/logo-overlap geometry;
-  - compact cross-site banner CTA link padding.
+    - footer separator width;
+    - dark footer copyright text;
+    - site-shell `main`/`footer` block gaps;
+    - header wide-row/logo-overlap geometry;
+    - compact cross-site banner CTA link padding.
 - Promoted frontend element defaults out of the low-priority base layer after
   visual evidence showed typography rasterization/wrapping still needed to beat
   unlayered WordPress global styles.
@@ -631,10 +631,9 @@ Validation:
 - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone
 check` - passed.
 - `php app/public/wp-content/themes/protestsandsuffragettes-standalone/scripts/validate-block-templates.php`
-  - passed for 25 files.
-- `php -l
-app/public/wp-content/themes/protestsandsuffragettes-standalone/inc/block-filters.php`
-  - passed.
+    - passed for 25 files.
+- `php -l app/public/wp-content/themes/protestsandsuffragettes-standalone/inc/block-filters.php`
+    - passed.
 - `git diff --check` - passed.
 - Root docs/plugin README Prettier check for touched docs - passed.
 - `wp theme list --status=active --fields=name,status` - confirmed

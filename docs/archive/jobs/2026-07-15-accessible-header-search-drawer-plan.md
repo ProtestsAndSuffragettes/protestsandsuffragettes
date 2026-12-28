@@ -96,15 +96,19 @@ Add a server-rendered theme primitive, scoped to the resolved
 Core mobile responsive container. Its markup will contain:
 
 ```html
-<button type="button" aria-expanded="false" aria-controls="pns-site-search-panel">
-  Search
+<button
+	type="button"
+	aria-expanded="false"
+	aria-controls="pns-site-search-panel"
+>
+	Search
 </button>
 <section id="pns-site-search-panel" hidden>
-  <form role="search" method="get" action="/">
-    <label for="pns-site-search-input">Search the site</label>
-    <input id="pns-site-search-input" type="search" name="s" required>
-    <button type="submit">Search</button>
-  </form>
+	<form role="search" method="get" action="/">
+		<label for="pns-site-search-input">Search the site</label>
+		<input id="pns-site-search-input" type="search" name="s" required />
+		<button type="submit">Search</button>
+	</form>
 </section>
 ```
 
@@ -135,16 +139,16 @@ the straightforward page navigation requested.
 
 Expected implementation surfaces are:
 
-| Concern | Owner / expected surface |
-| --- | --- |
-| Primary-nav render anchor and desktop markup | `inc/navigation.php` |
-| Script registration | `inc/assets.php` |
-| Small disclosure controller | new `scripts/header-search-drawer.js` |
-| Header search presentation | new `styles/components/header-search.css`, imported frontend-only at the unlayered tail of `styles/frontend.css` so the header-specific control rules retain their intentional priority |
-| Header layout reference | `styles/components/header.css` |
-| Existing mobile-overlay control group | `styles/blocks/core-navigation-core-drawer.css` and `scripts/core-navigation-drawer.js` (do not extend unless a proven shared defect requires it) |
-| Mobile Search item | live Header `wp_template_part #6709` via Site Editor; fixture update only after a reviewed comparison |
-| Visual and interaction coverage | `tests/visual/frontend.spec.ts` |
+| Concern                                      | Owner / expected surface                                                                                                                                                                |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primary-nav render anchor and desktop markup | `inc/navigation.php`                                                                                                                                                                    |
+| Script registration                          | `inc/assets.php`                                                                                                                                                                        |
+| Small disclosure controller                  | new `scripts/header-search-drawer.js`                                                                                                                                                   |
+| Header search presentation                   | new `styles/components/header-search.css`, imported frontend-only at the unlayered tail of `styles/frontend.css` so the header-specific control rules retain their intentional priority |
+| Header layout reference                      | `styles/components/header.css`                                                                                                                                                          |
+| Existing mobile-overlay control group        | `styles/blocks/core-navigation-core-drawer.css` and `scripts/core-navigation-drawer.js` (do not extend unless a proven shared defect requires it)                                       |
+| Mobile Search item                           | live Header `wp_template_part #6709` via Site Editor; fixture update only after a reviewed comparison                                                                                   |
+| Visual and interaction coverage              | `tests/visual/frontend.spec.ts`                                                                                                                                                         |
 
 ## Accessibility Contract
 
@@ -214,11 +218,11 @@ feature scope has no unreviewed overwrite risk.
 
 1. Add the scoped server-rendered markup through the navigation render path.
 2. Add a separately named script asset; do not attach handlers to generic
-buttons or the existing mobile-drawer shim.
+   buttons or the existing mobile-drawer shim.
 3. Implement only the open, close, Escape, outside-pointer, focus-return, and
-breakpoint-reset state machine described above.
+   breakpoint-reset state machine described above.
 4. Keep the form native: `method="get"`, `action=home_url( '/' )`, and `s` as
-the input name.
+   the input name.
 
 **Acceptance:** script failure still leaves a valid native form if it is
 rendered; no search result is fetched or generated by JavaScript.

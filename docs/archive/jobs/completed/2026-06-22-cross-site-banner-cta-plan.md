@@ -39,8 +39,8 @@ text and a cut/notched lower edge, matching the supplied screenshot reference:
 
 The site header is a database-backed Site Editor template part:
 
-| Object | Type | ID | Slug | Title | Status | Last modified |
-| --- | --- | ---: | --- | --- | --- | --- |
+| Object | Type               |     ID | Slug     | Title    | Status    | Last modified         |
+| ------ | ------------------ | -----: | -------- | -------- | --------- | --------------------- |
 | Header | `wp_template_part` | `1027` | `header` | `Header` | `publish` | `2023-05-05 09:46:29` |
 
 The current `Header` template part contains a white wrapper, the site logo, and
@@ -75,12 +75,12 @@ which is occasional editing of simple text/links.
 
 ## Source Of Truth Decision
 
-| Concern | Phase 1 owner | Later code owner |
-| --- | --- | --- |
-| Banner placement under nav | `wp_template_part #1027` | Child-theme `parts/header.html` or a template-part migration if header governance moves to code |
-| Banner editable content | Native `wp_block` synced pattern | Keep as `wp_block` if client update convenience remains important |
-| Banner visual styling | Child-theme CSS | Child-theme CSS |
-| Banner starter markup | Created once in editor or WP-CLI | Optional child-theme pattern in `patterns/` if a canonical starter is needed |
+| Concern                    | Phase 1 owner                    | Later code owner                                                                                |
+| -------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Banner placement under nav | `wp_template_part #1027`         | Child-theme `parts/header.html` or a template-part migration if header governance moves to code |
+| Banner editable content    | Native `wp_block` synced pattern | Keep as `wp_block` if client update convenience remains important                               |
+| Banner visual styling      | Child-theme CSS                  | Child-theme CSS                                                                                 |
+| Banner starter markup      | Created once in editor or WP-CLI | Optional child-theme pattern in `patterns/` if a canonical starter is needed                    |
 
 ## Proposed Markup Shape
 
@@ -93,11 +93,15 @@ Conceptual block markup:
 <!-- wp:group {"className":"pns-cross-site-banner-cta","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->
 <div class="wp-block-group pns-cross-site-banner-cta">
 	<!-- wp:paragraph {"className":"pns-cross-site-banner-cta__item"} -->
-	<p class="pns-cross-site-banner-cta__item"><a href="/shop/">Shop P&amp;S</a></p>
+	<p class="pns-cross-site-banner-cta__item">
+		<a href="/shop/">Shop P&amp;S</a>
+	</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph {"className":"pns-cross-site-banner-cta__item"} -->
-	<p class="pns-cross-site-banner-cta__item"><a href="/support-us/">Support P&amp;S</a></p>
+	<p class="pns-cross-site-banner-cta__item">
+		<a href="/support-us/">Support P&amp;S</a>
+	</p>
 	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -287,11 +291,11 @@ pattern into code while keeping editable content synced if needed.
 
 Possible code-backed assets:
 
-| Asset | Path | Purpose |
-| --- | --- | --- |
-| Coded pattern starter | `app/public/wp-content/themes/protestsandsuffragettes/patterns/cross-site-banner-cta.php` | Provides a versioned starter pattern for rebuilding the banner. |
-| CSS component | `app/public/wp-content/themes/protestsandsuffragettes/styles/components/cross-site-banner-cta.css` | Owns visual styling. |
-| Header template part | `app/public/wp-content/themes/protestsandsuffragettes/parts/header.html` | Only if the team decides header structure should become code-governed. |
+| Asset                 | Path                                                                                               | Purpose                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Coded pattern starter | `app/public/wp-content/themes/protestsandsuffragettes/patterns/cross-site-banner-cta.php`          | Provides a versioned starter pattern for rebuilding the banner.        |
+| CSS component         | `app/public/wp-content/themes/protestsandsuffragettes/styles/components/cross-site-banner-cta.css` | Owns visual styling.                                                   |
+| Header template part  | `app/public/wp-content/themes/protestsandsuffragettes/parts/header.html`                           | Only if the team decides header structure should become code-governed. |
 
 Do not build a custom registered block type unless the banner needs structured
 fields, validation, scheduling, per-page display rules, or editor controls that

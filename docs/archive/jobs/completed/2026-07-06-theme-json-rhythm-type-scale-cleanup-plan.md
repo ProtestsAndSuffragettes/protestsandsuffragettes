@@ -55,12 +55,12 @@ The cleanup needs one source-of-truth rule before values are removed:
 ## In Scope
 
 - Audit and classify spacing, font-size, and line-height values in:
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/theme.json`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/templates/`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/parts/`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/`
-  - synced-pattern source files, if present.
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/theme.json`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/templates/`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/parts/`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/`
+    - synced-pattern source files, if present.
 - Define author-facing spacing and type scales.
 - Define line-height roles.
 - Decide which one-off values are real component/vendor geometry.
@@ -121,59 +121,59 @@ content are DB-backed.
 
 ## Competing Rules To Resolve
 
-| Area | Conflict | Target |
-| --- | --- | --- |
-| Body vs paragraph | Body is `0.875rem`; paragraphs are `1rem`. | Decide whether body text is ordinary copy or a smaller fallback/UI default. |
-| Font presets vs raw sizes | Public presets do not cover real element sizes. | Promote author-facing values; keep private component defaults out of the picker. |
-| Navigation type | Block settings, block styles, custom typography, and CSS aliases all define it. | Keep one author-facing navigation scale; CSS owns mechanics. |
-| Custom spacing | Rhythm ladder lives in `settings.custom.spacing`. | Move author-facing rhythm to real spacing presets; keep custom only for semantic generated values. |
-| Global margins | `theme.json` and base CSS zero margins, then components recreate rhythm. | Decide the default vertical rhythm owner and document zero-gap exceptions. |
-| Buttons | `theme.json` defaults and component CSS both style the button surface. | Keep honest defaults in `theme.json`; component CSS owns PNS treatment and states. |
-| Separators | `core/separator` margin uses raw `20px`; CSS also paints separator behavior. | Move rhythm to a token or document a fixed exception. |
-| Spacers | Saved spacer heights may encode page-specific layout. | Migrate ordinary rhythm to tokens/block gaps; retain intentional visual gaps. |
-| Query pagination | `theme.json` sets raw `4em`; CSS hook adds full component treatment. | Keep generic core default minimal; explicit PNS hook owns component layout. |
+| Area                      | Conflict                                                                        | Target                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Body vs paragraph         | Body is `0.875rem`; paragraphs are `1rem`.                                      | Decide whether body text is ordinary copy or a smaller fallback/UI default.                        |
+| Font presets vs raw sizes | Public presets do not cover real element sizes.                                 | Promote author-facing values; keep private component defaults out of the picker.                   |
+| Navigation type           | Block settings, block styles, custom typography, and CSS aliases all define it. | Keep one author-facing navigation scale; CSS owns mechanics.                                       |
+| Custom spacing            | Rhythm ladder lives in `settings.custom.spacing`.                               | Move author-facing rhythm to real spacing presets; keep custom only for semantic generated values. |
+| Global margins            | `theme.json` and base CSS zero margins, then components recreate rhythm.        | Decide the default vertical rhythm owner and document zero-gap exceptions.                         |
+| Buttons                   | `theme.json` defaults and component CSS both style the button surface.          | Keep honest defaults in `theme.json`; component CSS owns PNS treatment and states.                 |
+| Separators                | `core/separator` margin uses raw `20px`; CSS also paints separator behavior.    | Move rhythm to a token or document a fixed exception.                                              |
+| Spacers                   | Saved spacer heights may encode page-specific layout.                           | Migrate ordinary rhythm to tokens/block gaps; retain intentional visual gaps.                      |
+| Query pagination          | `theme.json` sets raw `4em`; CSS hook adds full component treatment.            | Keep generic core default minimal; explicit PNS hook owns component layout.                        |
 
 ## Execution Phases
 
 1. Inventory source values.
-   - Inventory all spacing, font-size, and line-height values in `theme.json`,
-     styles, templates, parts, patterns, and synced-pattern sources.
-   - Classify each value as public preset, element default, component token,
-     serialized block value, vendor/runtime exception, or deletion candidate.
+    - Inventory all spacing, font-size, and line-height values in `theme.json`,
+      styles, templates, parts, patterns, and synced-pattern sources.
+    - Classify each value as public preset, element default, component token,
+      serialized block value, vendor/runtime exception, or deletion candidate.
 
 2. Inventory DB values.
-   - Reconfirm active theme and active standalone `wp_global_styles`.
-   - Scan current `wp_template`, `wp_template_part`, `wp_block`,
-     `wp_navigation`, published pages, posts, and Herstories for serialized
-     spacing, font-size, and line-height values.
+    - Reconfirm active theme and active standalone `wp_global_styles`.
+    - Scan current `wp_template`, `wp_template_part`, `wp_block`,
+      `wp_navigation`, published pages, posts, and Herstories for serialized
+      spacing, font-size, and line-height values.
 
 3. Decide canonical scales.
-   - Define public spacing presets for ordinary rhythm, section padding,
-     template padding, and block gaps.
-   - Define public type presets for caption/small, body, navigation, medium
-     copy, heading, and display.
-   - Define line-height roles for body copy, compact copy, heading, compact
-     heading, display, quote, and component exceptions.
+    - Define public spacing presets for ordinary rhythm, section padding,
+      template padding, and block gaps.
+    - Define public type presets for caption/small, body, navigation, medium
+      copy, heading, and display.
+    - Define line-height roles for body copy, compact copy, heading, compact
+      heading, display, quote, and component exceptions.
 
 4. Migrate source-owned values.
-   - Update `theme.json`, `styles/shared/settings.css`, base typography,
-     block CSS, component CSS, templates, parts, patterns, synced-pattern
-     sources, and tests.
-   - Do not remove old preset/custom names until source scans are clean.
+    - Update `theme.json`, `styles/shared/settings.css`, base typography,
+      block CSS, component CSS, templates, parts, patterns, synced-pattern
+      sources, and tests.
+    - Do not remove old preset/custom names until source scans are clean.
 
 5. Migrate DB only when required.
-   - If retired values remain serialized in live DB content, create
-     timestamped rollback exports.
-   - Dry-run, apply, and run post-apply verification.
-   - Migrate sitewide/template/reusable records before pages and Herstories.
+    - If retired values remain serialized in live DB content, create
+      timestamped rollback exports.
+    - Dry-run, apply, and run post-apply verification.
+    - Migrate sitewide/template/reusable records before pages and Herstories.
 
 6. Validate.
-   - Run `pnpm compile:css`.
-   - Run the relevant CSS lint or focused CSS gate.
-   - Run block-template validation.
-   - Run focused visual/computed checks for paragraphs, headings, navigation,
-     buttons, separators, spacers, and query pagination.
-   - Run the full visual suite before closing `uzku688y`.
+    - Run `pnpm compile:css`.
+    - Run the relevant CSS lint or focused CSS gate.
+    - Run block-template validation.
+    - Run focused visual/computed checks for paragraphs, headings, navigation,
+      buttons, separators, spacers, and query pagination.
+    - Run the full visual suite before closing `uzku688y`.
 
 ## Done When
 
@@ -200,13 +200,13 @@ Completed on 2026-07-06 under Dex task `uzku688y`.
   core spacing sizes.
 - Promoted the previous author-facing custom spacing ladder into public
   spacing presets:
-  - `2-x-small`: `0.25rem`
-  - `extra-small`: `0.5rem`
-  - `compact`: `0.625rem`
-  - `small`: `1rem`
-  - `medium-small`: `1.25rem`
-  - `medium`: `1.5rem`
-  - `large`: `2rem`
+    - `2-x-small`: `0.25rem`
+    - `extra-small`: `0.5rem`
+    - `compact`: `0.625rem`
+    - `small`: `1rem`
+    - `medium-small`: `1.25rem`
+    - `medium`: `1.5rem`
+    - `large`: `2rem`
 - Kept legacy numeric spacing presets `20` through `80` so existing serialized
   `var:preset|spacing|*` content remains valid while the custom spacing alias
   layer is removed.
@@ -230,11 +230,11 @@ Completed on 2026-07-06 under Dex task `uzku688y`.
   `docs/jobs/rhythm-scale-db-backups/`.
 - Applied the DB migration to the active rendered owners that still contained
   retired custom spacing tokens:
-  - `1029` Home
-  - `5936` PNS - Header
-  - `6138` PNS - Herstory Archive
-  - `6186` Blog Home
-  - `6221` Search Results
+    - `1029` Home
+    - `5936` PNS - Header
+    - `6138` PNS - Herstory Archive
+    - `6186` Blog Home
+    - `6221` Search Results
 - Applied a follow-up escaped-token pass for Home where serialized content used
   escaped CSS custom-property names.
 - Verified remaining DB hits for `wp--custom--spacing` are revision history
@@ -253,8 +253,8 @@ Fix:
 - Updated
   `app/public/wp-content/plugins/pns-blocks/blocks/commerce/ecwid-product-grid/style.css`
   and `editor.css` to use public spacing presets:
-  - `var(--wp--preset--spacing--2-x-small, 0.25rem)`
-  - `var(--wp--preset--spacing--compact, 0.625rem)`
+    - `var(--wp--preset--spacing--2-x-small, 0.25rem)`
+    - `var(--wp--preset--spacing--compact, 0.625rem)`
 - Regenerated tracked build outputs under
   `app/public/wp-content/plugins/pns-blocks/build/blocks/commerce/ecwid-product-grid/`.
 

@@ -49,12 +49,12 @@ underlying surface contract instead of continuing as a separate inferred model.
 - Define a reusable light-surface CSS/token contract.
 - Apply the contract to generic readable templates that should not inherit the
   purple body surface by default:
-  - `404`
-  - `search`
-  - blog home/index
-  - post archives
-  - single blog posts
-  - fallback/index templates where appropriate
+    - `404`
+    - `search`
+    - blog home/index
+    - post archives
+    - single blog posts
+    - fallback/index templates where appropriate
 - Refactor Ecwid overrides so they consume light-surface variables where
   practical.
 - Converge the existing purple/brand section theme onto the same shared surface
@@ -172,11 +172,11 @@ Checks:
   `wp_global_styles` row overrides the filesystem templates.
 - Capture computed background/text/link/heading colors for each route.
 - Classify each surface as:
-  - already correct light surface,
-  - should adopt light surface,
-  - intentionally purple/dark campaign surface,
-  - vendor adapter surface,
-  - blocked by missing content/fixture state.
+    - already correct light surface,
+    - should adopt light surface,
+    - intentionally purple/dark campaign surface,
+    - vendor adapter surface,
+    - blocked by missing content/fixture state.
 - Record which CSS or template file currently owns the surface.
 
 Acceptance checks:
@@ -200,22 +200,22 @@ Phase 0 result:
   saved markup, or a merged/overridden template before editing source or DB
   content.
 - Runtime computed-style audit at desktop width found:
-  - 404 renders on the purple body surface with white heading/body copy. Its
-    saved template paragraph/button color classes are strongly tied to the
-    current purple/white palette.
-  - Search results render on the purple body surface. Query headings are white,
-    while excerpts and links compute as dark text, creating mixed readability.
-  - Blog home/news already renders a light surface through
-    `has-white-background-color` and `has-black-color`; it should later migrate
-    to the reusable light-surface contract rather than remain a one-off core
-    color pair.
-  - Category/archive renders on the purple body surface. Query headings are
-    white, while excerpts and links compute as dark text.
-  - Single blog posts render on the purple body surface. Post title/comment
-    headings are white, while post body paragraphs and links compute dark.
-  - Shop/Ecwid surfaces are vendor adapter candidates: the surrounding page
-    still inherits the purple body, but current Ecwid store output has explicit
-    dark text patches for storefront/product/cart content.
+    - 404 renders on the purple body surface with white heading/body copy. Its
+      saved template paragraph/button color classes are strongly tied to the
+      current purple/white palette.
+    - Search results render on the purple body surface. Query headings are white,
+      while excerpts and links compute as dark text, creating mixed readability.
+    - Blog home/news already renders a light surface through
+      `has-white-background-color` and `has-black-color`; it should later migrate
+      to the reusable light-surface contract rather than remain a one-off core
+      color pair.
+    - Category/archive renders on the purple body surface. Query headings are
+      white, while excerpts and links compute as dark text.
+    - Single blog posts render on the purple body surface. Post title/comment
+      headings are white, while post body paragraphs and links compute dark.
+    - Shop/Ecwid surfaces are vendor adapter candidates: the surrounding page
+      still inherits the purple body, but current Ecwid store output has explicit
+      dark text patches for storefront/product/cart content.
 - Filesystem audit found all requested generic templates exist:
   `404.html`, `search.html`, `home.html`, `archive.html`, `single.html`, and
   `index.html`.
@@ -233,21 +233,21 @@ Expected shape:
 
 - A semantic class or wrapper role using `light surface` language.
 - CSS variables for:
-  - background,
-  - text,
-  - heading,
-  - muted text,
-  - link,
-  - border/separator,
-  - button foreground/background where needed.
+    - background,
+    - text,
+    - heading,
+    - muted text,
+    - link,
+    - border/separator,
+    - button foreground/background where needed.
 - Rules for common descendants:
-  - headings,
-  - paragraphs,
-  - lists,
-  - links,
-  - captions where supported,
-  - post meta,
-  - query/post navigation.
+    - headings,
+    - paragraphs,
+    - lists,
+    - links,
+    - captions where supported,
+    - post meta,
+    - query/post navigation.
 
 Implementation rules:
 
@@ -273,24 +273,24 @@ Phase 1 contract:
   contract.
 - Use `.pns-light-surface` as the neutral adoption class.
 - Define these variables on the surface root:
-  - `--pns-surface-background`
-  - `--pns-surface-text`
-  - `--pns-surface-heading`
-  - `--pns-surface-muted`
-  - `--pns-surface-link`
-  - `--pns-surface-link-hover`
-  - `--pns-surface-border`
-  - `--pns-surface-button-background`
-  - `--pns-surface-button-color`
-  - `--pns-surface-button-shadow`
+    - `--pns-surface-background`
+    - `--pns-surface-text`
+    - `--pns-surface-heading`
+    - `--pns-surface-muted`
+    - `--pns-surface-link`
+    - `--pns-surface-link-hover`
+    - `--pns-surface-border`
+    - `--pns-surface-button-background`
+    - `--pns-surface-button-color`
+    - `--pns-surface-button-shadow`
 - Apply default descendant behavior only when blocks have not been explicitly
   given text/background colors:
-  - paragraphs, list items, and captions use `--pns-surface-text`;
-  - headings and post titles use `--pns-surface-heading`;
-  - post meta, excerpts, query pagination, and comment meta use
-    `--pns-surface-muted`;
-  - ordinary links use `--pns-surface-link` with red hover/focus;
-  - uncolored buttons use the surface button variables.
+    - paragraphs, list items, and captions use `--pns-surface-text`;
+    - headings and post titles use `--pns-surface-heading`;
+    - post meta, excerpts, query pagination, and comment meta use
+      `--pns-surface-muted`;
+    - ordinary links use `--pns-surface-link` with red hover/focus;
+    - uncolored buttons use the surface button variables.
 - Bridge `.pns-section.pns-light-surface` into the existing section-theme
   variables so future section adoption can share the same contract without
   duplicating section CSS.
@@ -494,14 +494,14 @@ Validation:
 - Formatting checks.
 - Block-template validation.
 - Focused Playwright tests for:
-  - search,
-  - 404,
-  - blog index/home,
-  - archive,
-  - single post,
-  - shop,
-  - product detail,
-  - cart recommendations.
+    - search,
+    - 404,
+    - blog index/home,
+    - archive,
+    - single post,
+    - shop,
+    - product detail,
+    - cart recommendations.
 - Manual or scripted browser checks at desktop, tablet, and mobile widths.
 
 Cleanup:

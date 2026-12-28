@@ -224,12 +224,12 @@ Initial editor fixture coverage should include:
   columns, social links, selected utility classes, and block recovery warnings.
 - Real-page smoke checks cover Home, Mary Barbour, Edu Giveaway, and Shop.
 - Local verification on 2026-06-23:
-  - seeded private fixture page `pns-editor-css-fixture`;
-  - created local-only editor harness user for Playwright authentication;
-  - `php -l scripts/seed-editor-fixture.php` passed;
-  - Prettier check for touched package/test files passed;
-  - direct Lightning CSS editor compile passed;
-  - editor harness passed: 5/5.
+    - seeded private fixture page `pns-editor-css-fixture`;
+    - created local-only editor harness user for Playwright authentication;
+    - `php -l scripts/seed-editor-fixture.php` passed;
+    - Prettier check for touched package/test files passed;
+    - direct Lightning CSS editor compile passed;
+    - editor harness passed: 5/5.
 
 ### Phase 2 Ownership Inventory
 
@@ -256,12 +256,12 @@ Initial editor fixture coverage should include:
 - Extended the editor harness assertions for `.mb05`, `.mw-intro-text`, and
   `.w-50-m`.
 - Local verification on 2026-06-23:
-  - direct Lightning CSS editor compile passed;
-  - Prettier check for touched docs, CSS, and editor test files passed;
-  - editor harness passed with elevated local browser access: 5/5;
-  - whole CSS Stylelint still fails on inherited selector-pattern, duplicate,
-    and ordering issues in legacy/core/vendor CSS, so it remains a separate
-    cleanup concern.
+    - direct Lightning CSS editor compile passed;
+    - Prettier check for touched docs, CSS, and editor test files passed;
+    - editor harness passed with elevated local browser access: 5/5;
+    - whole CSS Stylelint still fails on inherited selector-pattern, duplicate,
+      and ordering issues in legacy/core/vendor CSS, so it remains a separate
+      cleanup concern.
 
 ### Phase 4 Components And Utilities Batch
 
@@ -280,9 +280,9 @@ Initial editor fixture coverage should include:
   variable-font weight settings, and non-compact button padding so the old
   compact legacy button cluster does not return silently.
 - Local verification on 2026-06-23:
-  - direct Lightning CSS editor compile passed;
-  - Prettier check for touched CSS/test files passed;
-  - editor harness passed with elevated local browser access: 5/5.
+    - direct Lightning CSS editor compile passed;
+    - Prettier check for touched CSS/test files passed;
+    - editor harness passed with elevated local browser access: 5/5.
 
 ### Phase 5 Vendor Import Isolation
 
@@ -291,12 +291,12 @@ Initial editor fixture coverage should include:
 - Kept Jetpack slideshow and contact form behavior block-owned through their
   block styles instead of the generic vendor override layer.
 - Live editor-canvas probe on 2026-06-23:
-  - Shop editor page had zero `.ec-store`, `.grid-product__title-inner`,
-    `.ec-header-*`, or `.ec-fbmessenger-chat` matches.
-  - Edu Giveaway editor page had zero `.emailoctopus-form`, `[data-form]`,
-    `[eo-block]`, or `.wp-block-emailoctopus-form` matches.
-  - Edu Giveaway editor page still rendered Jetpack slideshow blocks, so those
-    remain covered by block ownership.
+    - Shop editor page had zero `.ec-store`, `.grid-product__title-inner`,
+      `.ec-header-*`, or `.ec-fbmessenger-chat` matches.
+    - Edu Giveaway editor page had zero `.emailoctopus-form`, `[data-form]`,
+      `[eo-block]`, or `.wp-block-emailoctopus-form` matches.
+    - Edu Giveaway editor page still rendered Jetpack slideshow blocks, so those
+      remain covered by block ownership.
 
 ### Phase 6 Legacy Editor Quarantine
 
@@ -310,9 +310,9 @@ Initial editor fixture coverage should include:
   vendor selectors, unknown helper selectors such as `.pt15`, `.ml0`,
   `.mw-584`, `.is-50vw`, and the inherited `.mt0` padding drift.
 - Local verification on 2026-06-23:
-  - direct Lightning CSS editor compile passed;
-  - Prettier check for touched CSS files passed;
-  - editor harness passed with elevated local browser access: 5/5.
+    - direct Lightning CSS editor compile passed;
+    - Prettier check for touched CSS files passed;
+    - editor harness passed with elevated local browser access: 5/5.
 
 ### Phase 7 Complete: Legacy Editor Holding Area Removed
 
@@ -324,17 +324,17 @@ Initial editor fixture coverage should include:
 - Rebuilt the editor bundle with the local Lightning CSS binary after
   `pnpm compile:css` hung without output in this environment.
 - Verification on 2026-06-23:
-  - Prettier check passed for touched JSON, CSS entrypoints, and docs.
-  - Direct Lightning CSS frontend/editor compile passed.
-  - Full editor harness passed: 5/5.
-  - Full frontend visual suite reached 29/30 twice with the same desktop Home
-    screenshot stability timeout; the isolated desktop Home snapshot passed
-    between full runs. `editor.min.css` had no content diff, only the source map
-    changed after deleting the comment-only import source.
-  - `git diff --check` passed.
-  - Full Stylelint still reports pre-existing issues in `buttons.css`,
-    `core-navigation.css`, and `settings.css`; no new selector lint failures
-    were introduced by the Phase 7 deletion.
+    - Prettier check passed for touched JSON, CSS entrypoints, and docs.
+    - Direct Lightning CSS frontend/editor compile passed.
+    - Full editor harness passed: 5/5.
+    - Full frontend visual suite reached 29/30 twice with the same desktop Home
+      screenshot stability timeout; the isolated desktop Home snapshot passed
+      between full runs. `editor.min.css` had no content diff, only the source map
+      changed after deleting the comment-only import source.
+    - `git diff --check` passed.
+    - Full Stylelint still reports pre-existing issues in `buttons.css`,
+      `core-navigation.css`, and `settings.css`; no new selector lint failures
+      were introduced by the Phase 7 deletion.
 
 ## Phased Implementation Plan
 
@@ -374,15 +374,15 @@ Verification:
 Dex task: `yjf3zv3s`
 
 - Classify active `legacy-editor.css` rules by owner:
-  - `theme.json`
-  - registered block stylesheet
-  - shared fonts/settings
-  - editor canvas/base
-  - component
-  - utility
-  - content/page composition
-  - vendor/editor override
-  - release-watch or deletion candidate
+    - `theme.json`
+    - registered block stylesheet
+    - shared fonts/settings
+    - editor canvas/base
+    - component
+    - utility
+    - content/page composition
+    - vendor/editor override
+    - release-watch or deletion candidate
 - Note which rules are true editor-only affordances.
 - Identify duplicated imports such as frontend vendor overrides in the editor
   entrypoint.
@@ -402,15 +402,15 @@ Dex task: `y1xujih7`
 - Remove `legacy-editor.css` rules already owned by shared fonts/settings,
   `theme.json`, or registered block styles.
 - Start with lower-risk duplicated defaults:
-  - heading typography;
-  - quote;
-  - separator;
-  - image;
-  - cover;
-  - group;
-  - columns;
-  - social links;
-  - Jetpack slideshow rules already covered by block-owned styles.
+    - heading typography;
+    - quote;
+    - separator;
+    - image;
+    - cover;
+    - group;
+    - columns;
+    - social links;
+    - Jetpack slideshow rules already covered by block-owned styles.
 - Keep block-specific editor differences only when the editor harness proves
   they are needed.
 
@@ -467,11 +467,11 @@ Verification:
 Dex task: `2xja02f0`
 
 - Audit remaining `legacy-editor.css` selectors against:
-  - child-theme source;
-  - WordPress content;
-  - templates and patterns;
-  - editor fixture rendering;
-  - frontend rendered coverage where shared behavior is possible.
+    - child-theme source;
+    - WordPress content;
+    - templates and patterns;
+    - editor fixture rendering;
+    - frontend rendered coverage where shared behavior is possible.
 - Delete rules with no owner and no rendered/editor evidence.
 - Move uncertain rules to dated release-watch comments with the evidence and a
   removal condition.

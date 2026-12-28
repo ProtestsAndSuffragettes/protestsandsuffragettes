@@ -201,14 +201,14 @@ Current 2026-07-06 audit:
 - Active `wp_global_styles` row `5256` is still minimal:
   `{"version":3,"isGlobalStylesUserThemeJSON":true}`.
 - Current saved-content hits are migration-relevant:
-  - `background` appears in live/current `wp_template` `6132`, template part
-    `5980`, reusable blocks `1494`, `1504`, `1509`, published pages `49`,
-    `1786`, `1789`, `2363`, `4629`, `5028`, and published Herstories `5903`,
-    `5904`, `5905`. It also appears in draft/private working pages.
-  - `tertiary` appears in published Herstories `5903`, `5904`, `5905`, Pattern
-    QA page `5265`, and draft duplicate pages `1848`, `1855`, `1869`.
-  - `brand-purple`, `accent-mint`, and `brand-color` have no scoped DB
-    `post_content` hits from the current audit.
+    - `background` appears in live/current `wp_template` `6132`, template part
+      `5980`, reusable blocks `1494`, `1504`, `1509`, published pages `49`,
+      `1786`, `1789`, `2363`, `4629`, `5028`, and published Herstories `5903`,
+      `5904`, `5905`. It also appears in draft/private working pages.
+    - `tertiary` appears in published Herstories `5903`, `5904`, `5905`, Pattern
+      QA page `5265`, and draft duplicate pages `1848`, `1855`, `1869`.
+    - `brand-purple`, `accent-mint`, and `brand-color` have no scoped DB
+      `post_content` hits from the current audit.
 
 Canonicalization direction:
 
@@ -576,28 +576,28 @@ selectors that still make the theme assume too much about current site content.
 Current concerns to classify:
 
 - `styles/page-types/shop.css`
-  - `page-id-565` rules set Shop page background, wrapper width, and intro
-    paragraph rhythm.
-  - Preferred direction: move the light surface, width, and spacing intent into
-    the Shop template/page/synced source where practical. Avoid long-term CSS
-    keyed to numeric page ID `565`.
+    - `page-id-565` rules set Shop page background, wrapper width, and intro
+      paragraph rhythm.
+    - Preferred direction: move the light surface, width, and spacing intent into
+      the Shop template/page/synced source where practical. Avoid long-term CSS
+      keyed to numeric page ID `565`.
 - `styles/components/synced-sections.css`
-  - `.pns-contact-form`, `.pns-connect-social`, and `.pns-read-all-about-it`
-    rules force column gaps, padding, heading margins, and paragraph rhythm.
-  - Preferred direction: move ordinary spacing to synced-pattern block settings
-    or source markup. Keep only a named synced-section component contract where
-    block settings cannot express the design.
+    - `.pns-contact-form`, `.pns-connect-social`, and `.pns-read-all-about-it`
+      rules force column gaps, padding, heading margins, and paragraph rhythm.
+    - Preferred direction: move ordinary spacing to synced-pattern block settings
+      or source markup. Keep only a named synced-section component contract where
+      block settings cannot express the design.
 - `styles/components/footer-layout.css`
-  - Utility-related footer work belongs to `to9qfw83` / `pnl710sq`.
-  - This follow-up owns the remaining template-part repairs such as column
-    width overrides, contact-group rhythm, separator sizing, and footer-logo
-    sizing where those can be represented in the footer template part instead
-    of CSS.
+    - Utility-related footer work belongs to `to9qfw83` / `pnl710sq`.
+    - This follow-up owns the remaining template-part repairs such as column
+      width overrides, contact-group rhythm, separator sizing, and footer-logo
+      sizing where those can be represented in the footer template part instead
+      of CSS.
 - `styles/page-types/herstories-bios.css`
-  - Utility-like hero/Herstory classes belong to `to9qfw83` / `umgti392`.
-  - This follow-up owns the remaining page-type/pattern CSS such as active-date
-    measure/rhythm, facts/stats gap resets, image-strip rules, and custom list
-    treatment after utility migration has clarified the live owners.
+    - Utility-like hero/Herstory classes belong to `to9qfw83` / `umgti392`.
+    - This follow-up owns the remaining page-type/pattern CSS such as active-date
+      measure/rhythm, facts/stats gap resets, image-strip rules, and custom list
+      treatment after utility migration has clarified the live owners.
 
 Classification outcomes:
 
@@ -1159,422 +1159,421 @@ Acceptance checks:
 Phase 4 implemented result:
 
 - Phase 4A preflight passed on 2026-06-28:
-  - active standalone global-styles row `5256` remained minimal:
-    `{"version": 3, "isGlobalStylesUserThemeJSON": true }`;
-  - WordPress block-template API checks returned no active custom
-    `wp_template` or `wp_template_part` sources;
-  - local Lightning CSS compile succeeded;
-  - pre-change Playwright visual suite passed 51 of 51.
+    - active standalone global-styles row `5256` remained minimal:
+      `{"version": 3, "isGlobalStylesUserThemeJSON": true }`;
+    - WordPress block-template API checks returned no active custom
+      `wp_template` or `wp_template_part` sources;
+    - local Lightning CSS compile succeeded;
+    - pre-change Playwright visual suite passed 51 of 51.
 - Phase 4B width-token simplification landed:
-  - `--pns--layout--wide-breakout-size` was removed;
-  - `theme.json` now owns the wide-size math directly;
-  - copy-width helpers read `--wp--style--global--content-size` with the same
-    `44rem` fallback;
-  - section/frame/footer/shop wrappers now use the renamed
-    `--pns--layout--site-frame-size` token.
+    - `--pns--layout--wide-breakout-size` was removed;
+    - `theme.json` now owns the wide-size math directly;
+    - copy-width helpers read `--wp--style--global--content-size` with the same
+      `44rem` fallback;
+    - section/frame/footer/shop wrappers now use the renamed
+      `--pns--layout--site-frame-size` token.
 - Phase 4D broad layout override reduction landed for one proven no-behavior
   rule:
-  - removed `body .is-layout-flex { position: relative; }`;
-  - isolated full visual suite passed 51 of 51 after removal.
+    - removed `body .is-layout-flex { position: relative; }`;
+    - isolated full visual suite passed 51 of 51 after removal.
 - Phase 4F first attempt was audited and rejected:
-  - narrowing `.wp-block-group.has-background { padding: 0 !important; }` to
-    PNS section/header/footer/shop surfaces caused broad desktop snapshot drift;
-  - the attempted change was reverted because the drift was not pre-approved;
-  - the failed run proved the selector was missing semantic ownership hooks, not
-    that the broad override was correct.
+    - narrowing `.wp-block-group.has-background { padding: 0 !important; }` to
+      PNS section/header/footer/shop surfaces caused broad desktop snapshot drift;
+    - the attempted change was reverted because the drift was not pre-approved;
+    - the failed run proved the selector was missing semantic ownership hooks, not
+      that the broad override was correct.
 - Phase 4F semantic-hook pass landed on 2026-06-28:
-  - added the source-owned `pns-header__surface` hook and removed the header
-    surface's inline block-support padding;
-  - normalized `shop-intro-copy` source markup with explicit PNS synced-section
-    hooks;
-  - added `scripts/migrate-background-section-hooks.php` for the specific saved
-    background groups on home, Mary Barbour, Shop, Edu Giveaway, and the
-    `shop-intro-copy` reusable block;
-  - applied the migration with rollback exports and reports in
-    `docs/jobs/live-adoption-db-backups/`;
-  - replaced the broad `.wp-block-group.has-background` `!important` reset with
-    a scoped non-`!important` selector for `.pns-section`,
-    `.pns-header__surface`, `.pns-footer`, and `.pns-footer-bottom-bar`.
+    - added the source-owned `pns-header__surface` hook and removed the header
+      surface's inline block-support padding;
+    - normalized `shop-intro-copy` source markup with explicit PNS synced-section
+      hooks;
+    - added `scripts/migrate-background-section-hooks.php` for the specific saved
+      background groups on home, Mary Barbour, Shop, Edu Giveaway, and the
+      `shop-intro-copy` reusable block;
+    - applied the migration with rollback exports and reports in
+      `docs/jobs/live-adoption-db-backups/`;
+    - replaced the broad `.wp-block-group.has-background` `!important` reset with
+      a scoped non-`!important` selector for `.pns-section`,
+      `.pns-header__surface`, `.pns-footer`, and `.pns-footer-bottom-bar`.
 - Phase 4F missed-page repair landed after user review:
-  - the first semantic-hook pass covered the original Playwright routes but
-    missed ordinary saved page content on `/herstories/`, `/artworks/`,
-    `/shenanigans/`,
-    `/shenanigans/workshop-unleashing-the-suffragette-spirit/`,
-    `/shenanigans/glasgow-herstory-workshops/`, and
-    `/educational-resources/`;
-  - those routes contained 21 backgrounded `core/group` sections without
-    `pns-*` hooks, causing the scoped reset to leave WordPress-generated
-    background padding in place;
-  - `scripts/migrate-background-section-hooks.php` now supports exact parsed
-    block-path matching for saved-content backfills and adds semantic
-    `pns-section pns-saved-section ...` classes for those 21 groups;
-  - the repair was applied with rollback export and migration report:
-    `docs/jobs/live-adoption-db-backups/2026-06-28-222048-background-section-hooks-before.json`
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-28-222048-background-section-hooks-after-report.json`;
-  - `tests/visual/frontend.spec.ts` now includes a computed-style regression
-    contract requiring saved background groups on those six routes to have a
-    `pns-*` hook and zero computed padding.
+    - the first semantic-hook pass covered the original Playwright routes but
+      missed ordinary saved page content on `/herstories/`, `/artworks/`,
+      `/shenanigans/`,
+      `/shenanigans/workshop-unleashing-the-suffragette-spirit/`,
+      `/shenanigans/glasgow-herstory-workshops/`, and
+      `/educational-resources/`;
+    - those routes contained 21 backgrounded `core/group` sections without
+      `pns-*` hooks, causing the scoped reset to leave WordPress-generated
+      background padding in place;
+    - `scripts/migrate-background-section-hooks.php` now supports exact parsed
+      block-path matching for saved-content backfills and adds semantic
+      `pns-section pns-saved-section ...` classes for those 21 groups;
+    - the repair was applied with rollback export and migration report:
+      `docs/jobs/live-adoption-db-backups/2026-06-28-222048-background-section-hooks-before.json`
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-28-222048-background-section-hooks-after-report.json`;
+    - `tests/visual/frontend.spec.ts` now includes a computed-style regression
+      contract requiring saved background groups on those six routes to have a
+      `pns-*` hook and zero computed padding.
 - Published-page pattern reproducibility follow-up started after the 4F repair:
-  - the new standard is that existing published pages should be reproducible
-    from the provided standalone patterns and synced patterns;
-  - saved sections that clearly match a pattern should carry that pattern's
-    identity classes, for example red-line quote covers should carry
-    `pns-section pns-quotes pns-blockquote-with-red-line`;
-  - `scripts/migrate-semantic-wrapper-classes.php` is the preferred migration
-    surface for recognized pattern copies. It now writes both rollback and
-    after-report JSON files;
-  - the first recognized backfill was applied on 2026-06-28 with rollback and
-    report files
-    `docs/jobs/live-adoption-db-backups/2026-06-28-230522-semantic-wrapper-classes-before.json`
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-28-230522-semantic-wrapper-classes-after-report.json`;
-  - the backfill normalized existing recognized pattern copies including
-    `pns/blockquote-with-red-line`, `pns/blockquote-cover`,
-    `pns/previous-next`, page hero patterns, synced-section wrappers, and the
-    saved education-pack template wrapper where the script matched them;
-  - remaining anonymous saved content sections, especially generic text/image
-    content on `/about/`, `/shenanigans/`, and policy/work-with-us pages, need
-    a pattern-catalog decision before migration: map to an existing reusable
-    pattern, create a new generic pattern, or mark as an intentional one-off.
+    - the new standard is that existing published pages should be reproducible
+      from the provided standalone patterns and synced patterns;
+    - saved sections that clearly match a pattern should carry that pattern's
+      identity classes, for example red-line quote covers should carry
+      `pns-section pns-quotes pns-blockquote-with-red-line`;
+    - `scripts/migrate-semantic-wrapper-classes.php` is the preferred migration
+      surface for recognized pattern copies. It now writes both rollback and
+      after-report JSON files;
+    - the first recognized backfill was applied on 2026-06-28 with rollback and
+      report files
+      `docs/jobs/live-adoption-db-backups/2026-06-28-230522-semantic-wrapper-classes-before.json`
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-28-230522-semantic-wrapper-classes-after-report.json`;
+    - the backfill normalized existing recognized pattern copies including
+      `pns/blockquote-with-red-line`, `pns/blockquote-cover`,
+      `pns/previous-next`, page hero patterns, synced-section wrappers, and the
+      saved education-pack template wrapper where the script matched them;
+    - remaining anonymous saved content sections, especially generic text/image
+      content on `/about/`, `/shenanigans/`, and policy/work-with-us pages, need
+      a pattern-catalog decision before migration: map to an existing reusable
+      pattern, create a new generic pattern, or mark as an intentional one-off.
 - Phase 4G page pattern audit completed on 2026-06-29:
-  - `scripts/audit-published-page-patterns.php` now audits `publish`,
-    `private`, and `draft` page section candidates against the standalone
-    pattern/synced-pattern library, while intentionally skipping the unsettled
-    `news` page;
-  - `patterns/page-hero.php` and `patterns/full-width-image-strip.php` were
-    added so existing `pns-page-hero` and full-width separator image content
-    have code-owned source patterns;
-  - `scripts/migrate-semantic-wrapper-classes.php` backfilled reusable pattern
-    identity classes for basic centred content, generic two-column sections,
-    Mary Barbour style Herstory sections, image strips, and full-width image
-    strips while preserving existing compatibility hooks;
-  - the backup-backed apply wrote
-    `docs/jobs/live-adoption-db-backups/2026-06-29-124122-semantic-wrapper-classes-before.json`
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-124122-semantic-wrapper-classes-after-report.json`;
-  - a second backup-backed pass added deterministic pattern classes to
-    draft/private page copies and wrote
-    `docs/jobs/live-adoption-db-backups/2026-06-29-133236-semantic-wrapper-classes-before.json`
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-133236-semantic-wrapper-classes-after-report.json`;
-  - the post-apply audit reported `215` page section candidates and `0`
-    needing review;
-  - intentional one-offs still visible in the page audit are the Ecwid
-    storefront wrapper, legacy draft/private scaffold sections, and private
-    test/editor fixtures.
+    - `scripts/audit-published-page-patterns.php` now audits `publish`,
+      `private`, and `draft` page section candidates against the standalone
+      pattern/synced-pattern library, while intentionally skipping the unsettled
+      `news` page;
+    - `patterns/page-hero.php` and `patterns/full-width-image-strip.php` were
+      added so existing `pns-page-hero` and full-width separator image content
+      have code-owned source patterns;
+    - `scripts/migrate-semantic-wrapper-classes.php` backfilled reusable pattern
+      identity classes for basic centred content, generic two-column sections,
+      Mary Barbour style Herstory sections, image strips, and full-width image
+      strips while preserving existing compatibility hooks;
+    - the backup-backed apply wrote
+      `docs/jobs/live-adoption-db-backups/2026-06-29-124122-semantic-wrapper-classes-before.json`
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-124122-semantic-wrapper-classes-after-report.json`;
+    - a second backup-backed pass added deterministic pattern classes to
+      draft/private page copies and wrote
+      `docs/jobs/live-adoption-db-backups/2026-06-29-133236-semantic-wrapper-classes-before.json`
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-133236-semantic-wrapper-classes-after-report.json`;
+    - the post-apply audit reported `215` page section candidates and `0`
+      needing review;
+    - intentional one-offs still visible in the page audit are the Ecwid
+      storefront wrapper, legacy draft/private scaffold sections, and private
+      test/editor fixtures.
 - Interim proof before Phase 5:
-  - Dex task `01n5msi3` tracks a rebuild proof for Mary Barbour and the front
-    page before legacy utility retirement begins;
-  - create draft/private rebuild fixtures using only core blocks, available
-    plugin blocks, registered standalone patterns, and synced patterns;
-  - record each section as one of: single existing pattern, synced pattern,
-    composed block/pattern combination, missing reusable pattern, or intentional
-    one-off;
-  - combinations that must be repeated by an editor should become candidate
-    prebuilt patterns before Phase 5, especially two-column sections where the
-    media visually expands to the section edge;
-  - the front-page proof confirmed that several Mary-era gap names were too
-    narrow: `text-only`, split media/text left/right, edge media/text
-    left/right, slideshow/text, uneven image strip, and muted quote-band
-    patterns should be treated as general site-wide primitives, not
-    `activist-*` patterns;
-  - the four proposed split media variants may indicate inconsistent historical
-    implementation rather than four true patterns. Before building them, compare
-    the live block tree, responsive behavior, edge-bleed needs, and editor
-    controls to decide whether the replacement should be one base split-section
-    pattern with theme-published block styles, two orientation patterns plus
-    edge/non-edge styles, or four explicit patterns;
-  - block styles are allowed as theme-owned deliverables when the block tree is
-    stable and only the presentation/layout variant changes. Full patterns are
-    required when the editor needs a prebuilt nested block structure, required
-    plugin block, starter content, fixed semantic hook, or fragile arrangement;
-  - reserve profile-specific naming for genuinely biographical shapes, such as
-    `profile-facts-media-left` and `profile-further-reading`;
-  - `pns-two-columns` is currently overloaded. It maps ordinary split sections,
-    slideshow split sections, and edge-to-edge media sections. Treat it as a
-    compatibility class, not the future editor-facing primitive; Phase 5 should
-    migrate/remove it only after explicit reusable patterns or block style
-    variants exist and saved content has been backfilled;
-  - do not replace live page markup during the proof. Live page replacement is a
-    separate decision after visual comparison and editor review.
+    - Dex task `01n5msi3` tracks a rebuild proof for Mary Barbour and the front
+      page before legacy utility retirement begins;
+    - create draft/private rebuild fixtures using only core blocks, available
+      plugin blocks, registered standalone patterns, and synced patterns;
+    - record each section as one of: single existing pattern, synced pattern,
+      composed block/pattern combination, missing reusable pattern, or intentional
+      one-off;
+    - combinations that must be repeated by an editor should become candidate
+      prebuilt patterns before Phase 5, especially two-column sections where the
+      media visually expands to the section edge;
+    - the front-page proof confirmed that several Mary-era gap names were too
+      narrow: `text-only`, split media/text left/right, edge media/text
+      left/right, slideshow/text, uneven image strip, and muted quote-band
+      patterns should be treated as general site-wide primitives, not
+      `activist-*` patterns;
+    - the four proposed split media variants may indicate inconsistent historical
+      implementation rather than four true patterns. Before building them, compare
+      the live block tree, responsive behavior, edge-bleed needs, and editor
+      controls to decide whether the replacement should be one base split-section
+      pattern with theme-published block styles, two orientation patterns plus
+      edge/non-edge styles, or four explicit patterns;
+    - block styles are allowed as theme-owned deliverables when the block tree is
+      stable and only the presentation/layout variant changes. Full patterns are
+      required when the editor needs a prebuilt nested block structure, required
+      plugin block, starter content, fixed semantic hook, or fragile arrangement;
+    - reserve profile-specific naming for genuinely biographical shapes, such as
+      `profile-facts-media-left` and `profile-further-reading`;
+    - `pns-two-columns` is currently overloaded. It maps ordinary split sections,
+      slideshow split sections, and edge-to-edge media sections. Treat it as a
+      compatibility class, not the future editor-facing primitive; Phase 5 should
+      migrate/remove it only after explicit reusable patterns or block style
+      variants exist and saved content has been backfilled;
+    - do not replace live page markup during the proof. Live page replacement is a
+      separate decision after visual comparison and editor review.
 - Phase 4E block-gap/content-rhythm decision landed on 2026-07-01:
-  - `theme.json` now sets global `styles.spacing.blockGap` to
-    `var(--wp--custom--spacing--compact)`, making the WordPress block-gap
-    default meaningful instead of permanently zero;
-  - established PNS surfaces preserve their previous rhythm with scoped owners:
-    top-level `main`, saved/editor flow content, direct `pns-section` children,
-    Pattern QA labels, `.no-gap`, navigation, button groups, social links,
-    columns, and split-section columns;
-  - `styles/page-types/content-rhythm.css` owns saved/editor flow compatibility
-    so generated block-gap margins do not stack on top of explicit paragraph,
-    heading, component, and pattern rhythm;
-  - stale comments that described this model as "after theme.json blockGap
-    moved to zero" were corrected;
-  - the homepage cascade contract now asserts the nonzero root/body block gap
-    plus zero margins/gaps for preserved PNS surfaces;
-  - focused regression passed: `content typography rhythm`, `homepage cascade
-contracts`, and `saved background groups use semantic section hooks` passed
-    30/30 across desktop, tablet, and mobile;
-  - full visual snapshots still fail on existing route baselines/overflow
-    surfaces, especially Pattern QA and Edu Giveaway screenshot dimensions, so
-    do not treat those snapshot diffs as accepted design drift for Phase 4E.
-    The computed-style contracts are the acceptance evidence for this batch.
+    - `theme.json` now sets global `styles.spacing.blockGap` to
+      `var(--wp--custom--spacing--compact)`, making the WordPress block-gap
+      default meaningful instead of permanently zero;
+    - established PNS surfaces preserve their previous rhythm with scoped owners:
+      top-level `main`, saved/editor flow content, direct `pns-section` children,
+      Pattern QA labels, `.no-gap`, navigation, button groups, social links,
+      columns, and split-section columns;
+    - `styles/page-types/content-rhythm.css` owns saved/editor flow compatibility
+      so generated block-gap margins do not stack on top of explicit paragraph,
+      heading, component, and pattern rhythm;
+    - stale comments that described this model as "after theme.json blockGap
+      moved to zero" were corrected;
+    - the homepage cascade contract now asserts the nonzero root/body block gap
+      plus zero margins/gaps for preserved PNS surfaces;
+    - focused regression passed: `content typography rhythm`, `homepage cascade contracts`, and `saved background groups use semantic section hooks` passed
+      30/30 across desktop, tablet, and mobile;
+    - full visual snapshots still fail on existing route baselines/overflow
+      surfaces, especially Pattern QA and Edu Giveaway screenshot dimensions, so
+      do not treat those snapshot diffs as accepted design drift for Phase 4E.
+      The computed-style contracts are the acceptance evidence for this batch.
 - Phase 4E manual-control refinement added on 2026-07-01:
-  - the compatibility layer that preserves saved/editor rhythm can still make
-    some WordPress manual spacing controls misleading where CSS zeros generated
-    flow margins or forces flex/grid gaps;
-  - highest-risk surfaces are generated flow/constrained margins inside
-    `.entry-content` and `.pns-section`, forced zero gaps on buttons, columns,
-    social links, and navigation, `theme.json` important margins for spacer and
-    query pagination blocks, shop/vendor important spacing, and explicit
-    utilities such as `mt0`, `no-gap`, and `mb05`;
-  - inline block-support styles usually win over normal CSS, but not over
-    `!important` rules and not when WordPress serializes a control to generated
-    class/container CSS that a stronger theme selector beats;
-  - follow-up task `yyqsfqf5` should prove manual block gap, margin, and
-    padding controls remain meaningful outside documented PNS fixed-layout
-    surfaces, then narrow or document any intentional overrides.
+    - the compatibility layer that preserves saved/editor rhythm can still make
+      some WordPress manual spacing controls misleading where CSS zeros generated
+      flow margins or forces flex/grid gaps;
+    - highest-risk surfaces are generated flow/constrained margins inside
+      `.entry-content` and `.pns-section`, forced zero gaps on buttons, columns,
+      social links, and navigation, `theme.json` important margins for spacer and
+      query pagination blocks, shop/vendor important spacing, and explicit
+      utilities such as `mt0`, `no-gap`, and `mb05`;
+    - inline block-support styles usually win over normal CSS, but not over
+      `!important` rules and not when WordPress serializes a control to generated
+      class/container CSS that a stronger theme selector beats;
+    - follow-up task `yyqsfqf5` should prove manual block gap, margin, and
+      padding controls remain meaningful outside documented PNS fixed-layout
+      surfaces, then narrow or document any intentional overrides.
 - Phase 4E documentation note satisfied on 2026-07-01:
-  - `docs/css/README.md` now documents the nonzero global block-gap default and
-    the saved/editor/PNS-section compatibility owners, so it no longer reads as
-    a permanent endorsement of global `blockGap: 0`.
+    - `docs/css/README.md` now documents the nonzero global block-gap default and
+      the saved/editor/PNS-section compatibility owners, so it no longer reads as
+      a permanent endorsement of global `blockGap: 0`.
 - Dex follow-ups:
-  - `0zyaaybo` resolved the group background padding realignment with semantic
-    hooks and a scoped non-`!important` reset.
-  - `01n5msi3` tracks the Mary Barbour/front-page rebuild proof before Phase 5.
-  - `yyqsfqf5` tracks the manual-spacing-control honesty refinement that follows
-    the Phase 4E `blockGap` change.
-  - `yvdzp2xw` tracks restoration of the full visual snapshot gate after the
-    Phase 4E targeted contract pass exposed existing route baseline, fixture,
-    and overflow failures.
-  - `cynp3u0k` tracks split-section pattern/block-style normalization and the
-    eventual `pns-two-columns` compatibility migration. The first implementation
-    slice added theme-owned split-section block styles plus
-    `pns/split-section-image`, `pns/split-section-slideshow`, and
-    `pns/text-only-section` under child task `or591vkb`. Child task `6ck02c9j`
-    then migrated the saved `pns-two-columns` sections on the front page,
-    about, artworks, herstories, educational resources, shenanigans, the two
-    shenanigans child pages, edu giveaway, and the local pattern QA page to
-    `pns-split-section` plus explicit normal/edge media-left/media-right block
-    styles. `/news/` remains excluded by policy.
-  - `6ck02c9j` migration evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-153156-split-section-classes-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-153156-split-section-classes-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-153501-split-section-classes-before.json`,
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-153501-split-section-classes-after-report.json`.
-    The second pass repaired saved static block HTML so frontend markup no
-    longer retained old `pns-two-columns`, `grid`, `m-auto`, `no-gap`,
-    `vw-100`, `w-100`, or `lh0` layout classes inside migrated split-section
-    wrappers. Post-apply dry-run reported `0` records and `0` section
-    candidates; direct DB query found no non-news `pns-two-columns` page
-    content; the page-pattern audit reported `232` checked candidates and
-    `0` needing review.
-    Full Playwright visual regression passed after accepting the expected mobile
-    spacing/height change from the split-section utility cleanup by refreshing
-    only `home-mobile-darwin.png` and `edu-giveaway-mobile-darwin.png`
-    (`142` passed, `2` skipped).
-  - `bt71qkpe` aligns disposable template drafts before Phase 5 utility
-    retirement. It preserves top-level semantic `pns-*` owners, fixes the live
-    `Connect With Us` and `Stay in Touch` heading-to-paragraph rhythm with a
-    scoped synced-section rule, and bulk-copies only the three `**TEMPLATE*`
-    drafts from canonical pattern-backed source pages: `1758 <- 49`,
-    `1761 <- 1066`, and `1828 <- 42`. Migration evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-170456-recognized-draft-pages-before.json`
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-170456-recognized-draft-pages-after-report.json`.
-    The original-content draft pages `2874`, `1833`, `1848`, `1855`, `1869`,
-    and `1797` were accidentally included in the first pass, then immediately
-    restored from the pre-copy backup. Restore evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-172437-recognized-draft-pages-original-content-restore-before.json`
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-172437-recognized-draft-pages-original-content-restore-after-report.json`.
-    The corrected align script targets only the three `**TEMPLATE*` drafts, and
-    post-restore dry-run reported those three targets `changed=no`. The six
-    restored original-content drafts remain a manual alignment queue where text
-    and images must be preserved while section wrappers are brought onto the new
-    pattern identities. Dex task `xvr5eg5y` records the rollback correction;
-    pending task `97p9lsc4` tracks the preservation-first manual pass. Targeted
-    Playwright passed `12` checks after accepting the expected home
-    tablet/mobile snapshot height change from the rhythm fix.
-  - `97p9lsc4` then aligned the six restored original-content drafts by
-    parser-backed, ID-scoped migration rather than bulk-copying source pages.
-    Profile drafts `2874`, `1833`, `1848`, `1855`, and `1869` now use
-    `pns-activist-hero` cover structure and current Herstories section
-    identities; draft `1797` now uses `pns-page-hero` and `pns-split-section`
-    identities while preserving the Wikipedia hero focal point `82% 35%`.
-    Evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-174655-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-174655-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-175104-original-draft-pattern-identities-before.json`,
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-175104-original-draft-pattern-identities-after-report.json`.
-    Final dry-run reported all six targets `changed=no`; page pattern audit
-    checked `224` section candidates with `0` needing review. Five profile
-    drafts still contain missing reusable block ref `1391`; keep that as a
-    separate content cleanup because prior audit guidance says to clean it up,
-    not silently migrate it.
-  - `rnl1f0yo` corrected restored draft sections that had identity classes but
-    still used old wide/full nested wrappers. User review then clarified that
-    the first correction was still too wide because `pns-section-inner` is the
-    site-frame wrapper, not the canonical `44rem` `contentSize` column.
-  - `h4s3yx7w` corrects that content-size framing contract. Source patterns
-    `pns/suffragette-stats` and `pns/previous-next` now use
-    `pns-content-frame` for stat/control content. Saved restored drafts now
-    frame mapped `SUFFRAGETTE STATS` sections and previous/next controls with
-    `pns-content-frame`, while Herstories text/media and facts sections keep
-    `pns-section-inner` so they match the live profile-page layout contract.
-    Evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-180814-original-draft-pattern-identities-before.json`
-    ,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-180814-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-184200-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-184200-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-185815-original-draft-pattern-identities-before.json`,
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-185815-original-draft-pattern-identities-after-report.json`.
-    A follow-up shape-based pass then split the profile sections more precisely:
-    copy-only profile sections now use `pns-text-only-section`; copy+media
-    profile sections now use `pns-split-section is-style-pns-media-right`;
-    facts, stats, previous/next, image strips, and the Wikipedia split sections
-    keep their own pattern contracts. Additional evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-190816-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-190816-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-191226-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-191226-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-191651-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-191651-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-192301-original-draft-pattern-identities-before.json`,
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-192301-original-draft-pattern-identities-after-report.json`.
-    A final serialization pass rebuilt migrated split-section column shells so
-    saved HTML matches the reusable `pns/split-section-image` contract:
-    direct spacer blocks were removed, columns are `alignfull`, and inherited
-    `66/33` column widths were cleared. Final evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-193923-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-193923-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-194615-original-draft-pattern-identities-before.json`,
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-194615-original-draft-pattern-identities-after-report.json`.
-    Final dry-run reported all six targets `changed=no`; page pattern audit
-    checked `224` candidates with `0` needing review before the correction, and
-    authenticated draft `2874` evidence showed the text-only sections at
-    contentSize and `Background` as the intended full-width split-section image
-    shape.
-  - `lcg0ij6i` follows up user review of draft `1833`. The Agnes facts section
-    still carried saved spacer/empty-paragraph hacks, inherited `66/33` column
-    widths, and no `m-auto pns-copy-column` wrapper; the "quote here? - as no
-    suffragette stats?" section was neither a valid stats pattern nor a quote
-    pattern. The migration now normalizes restored draft facts sections to the
-    `pns/activist-facts` source shape, strips empty spacer/`<br>` blocks,
-    preserves real images, and removes the invalid Agnes placeholder section.
-    An initial apply exposed an empty-attrs serializer bug and was restored from
-    `docs/jobs/live-adoption-db-backups/2026-06-29-215935-original-draft-pattern-identities-before.json`
-    before the corrected migration was reapplied. Final evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-220600-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-220600-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-221014-original-draft-pattern-identities-before.json`,
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-221014-original-draft-pattern-identities-after-report.json`.
-    Final dry-run again reported all six restored draft targets `changed=no`;
-    saved block inspection for `1833` showed `More about agnes` as
-    `pns-split-section` and `Fun Facts about agnes` as `pns-activist-facts`
-    with the expected copy wrapper and preserved image column.
-    User editor review then exposed invalid-block warnings across the touched
-    Agnes sections. The migration now also removes stale generated block attrs
-    from migrated sections (`wp-block-heading` comment attrs, empty
-    `style.color` arrays, empty `animationsForBlocks`, stale split-column style
-    attrs), preserves nested child cleanup instead of discarding it at the
-    parent, and rebuilds normalized hero heading/active-date markup so block
-    comments match saved HTML. Evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-224451-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-224451-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-224758-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-224758-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-225102-original-draft-pattern-identities-before.json`,
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-225102-original-draft-pattern-identities-after-report.json`.
-    Independent verifier review then found two remaining wrapper-shell issues:
-    nested `pns-split-section__copy` and `pns-text-only-section__inner` groups
-    had block comments but no saved wrapper `<div>`. The migration now rebuilds
-    nested `core/group`, `core/columns`, and `core/column` shells for migrated
-    sections, with column widths preserved as `flex-basis`. Final wrapper
-    evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-225713-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-225713-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-225833-original-draft-pattern-identities-before.json`,
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-225833-original-draft-pattern-identities-after-report.json`.
-    Final dry-run reported all six targets `changed=no`; Agnes saved-content
-    checks found the split copy wrapper, text-only inner wrapper, facts copy
-    wrapper, and corrected `h1` hero heading present; a targeted WP-CLI scan
-    checked `46` migrated draft sections with `0` stale serialization markers;
-    page-pattern audit checked `223` candidates with `0` needing review. A
-    final safety pass applied the same serialization cleanup to the
-    profile-draft `pns-shop-intro` sections so the editor page is not left with
-    stale generated attrs in the legacy shop block. Evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-29-230632-original-draft-pattern-identities-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-230632-original-draft-pattern-identities-after-report.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-29-230844-original-draft-pattern-identities-before.json`,
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-29-230844-original-draft-pattern-identities-after-report.json`.
-    Final post-shop verification: migration dry-run reported all six targets
-    `changed=no`; Agnes raw saved content had no stale heading-class,
-    empty-style, empty-animation, or empty-`br` paragraph markers; targeted
-    WP-CLI scan checked `51` migrated/shop-intro draft sections with `0` stale
-    serialization markers; page-pattern audit checked `223` candidates with
-    `0` needing review.
-  - 2026-06-30 correction: the prior PHP `parse_blocks()`/`serialize_blocks()`
-    and marker scans did not prove Gutenberg editor validity. User editor
-    review showed the touched draft sections still appeared as unexpected or
-    invalid content. A JavaScript validator using WordPress core's bundled
-    `block-serialization-spec-parser`, `wp.blocks.parse()`, registered core
-    blocks, and `wp.blocks.validateBlock()` found `159` invalid blocks across
-    the six current restored drafts. The current state was backed up to
-    `docs/jobs/live-adoption-db-backups/2026-06-30-restore-editor-invalid-drafts-current-before.json`
-    and the six draft pages were restored to
-    `docs/jobs/live-adoption-db-backups/2026-06-29-174655-original-draft-pattern-identities-before.json`,
-    reducing editor-invalid blocks to `32`.
-  - The unsafe PHP migration
-    `app/public/wp-content/themes/protestsandsuffragettes-standalone/scripts/migrate-original-draft-pattern-identities.php`
-    is retired and now fails closed. Future saved-content migrations must use
-    the WordPress JavaScript parser/validator workflow before DB writes.
-    Reusable validation tooling lives at
-    `app/public/wp-content/themes/protestsandsuffragettes-standalone/scripts/validate-editor-block-content.mjs`
-    and `pnpm check:editor-content`. Restored validation evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-30-restored-draft-editor-validation.json`.
-  - Follow-up parser-backed repair corrected source pattern save output for
-    `pns/activist-hero`, `pns/page-hero`, and `pns/activist-facts`, then used
-    `scripts/repair-editor-block-content.mjs` to remove inherited legacy
-    serialization drift without reconstructing text-bearing blocks. The six
-    restored drafts reached `0` invalid blocks under
-    `pnpm check:editor-content`.
-  - `scripts/repair-draft-layout-classes.mjs` then applied the current layout
-    contracts with WordPress core's JS parser/serializer: profile/page heroes,
-    text-only sections, text/media sections, facts, stats, previous/next rows,
-    image strips, and Wikipedia split sections now carry the corresponding
-    semantic wrappers. Live DB validation after apply remained `0` invalid
-    blocks across `2874`, `1833`, `1848`, `1855`, `1869`, and `1797`.
-    Evidence:
-    `docs/jobs/live-adoption-db-backups/2026-06-30-editor-valid-repair-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-30-editor-valid-repair-after-validation.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-30-draft-layout-class-repair-before.json`,
-    `docs/jobs/live-adoption-db-backups/2026-06-30-draft-layout-class-repair-report.json`,
-    and
-    `docs/jobs/live-adoption-db-backups/2026-06-30-draft-layout-class-repair-after-validation.json`.
-  - Remaining manual judgement before Phase 5: one Helen Fraser section has a
-    non-empty side column that the script refused to flatten, and one Wikipedia
-    split section lacks a separate inner copy group. Both are editor-valid but
-    should be visually reviewed before utility retirement.
-  - Phase 5 should keep the text-plus-media transition explicit:
-    `pns/activist-text-media` and `pns/activist-facts` still behave like wider
-    media layouts even though they predate the new `pns-split-section` source
-    API. Before retiring supporting utilities, either convert those shapes to
-    split-section variants or replace them with clearer generic/profile
-    primitives.
-  - `ue9g85h7` tracks the global `blockGap` and content-rhythm realignment
-    decision.
+    - `0zyaaybo` resolved the group background padding realignment with semantic
+      hooks and a scoped non-`!important` reset.
+    - `01n5msi3` tracks the Mary Barbour/front-page rebuild proof before Phase 5.
+    - `yyqsfqf5` tracks the manual-spacing-control honesty refinement that follows
+      the Phase 4E `blockGap` change.
+    - `yvdzp2xw` tracks restoration of the full visual snapshot gate after the
+      Phase 4E targeted contract pass exposed existing route baseline, fixture,
+      and overflow failures.
+    - `cynp3u0k` tracks split-section pattern/block-style normalization and the
+      eventual `pns-two-columns` compatibility migration. The first implementation
+      slice added theme-owned split-section block styles plus
+      `pns/split-section-image`, `pns/split-section-slideshow`, and
+      `pns/text-only-section` under child task `or591vkb`. Child task `6ck02c9j`
+      then migrated the saved `pns-two-columns` sections on the front page,
+      about, artworks, herstories, educational resources, shenanigans, the two
+      shenanigans child pages, edu giveaway, and the local pattern QA page to
+      `pns-split-section` plus explicit normal/edge media-left/media-right block
+      styles. `/news/` remains excluded by policy.
+    - `6ck02c9j` migration evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-153156-split-section-classes-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-153156-split-section-classes-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-153501-split-section-classes-before.json`,
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-153501-split-section-classes-after-report.json`.
+      The second pass repaired saved static block HTML so frontend markup no
+      longer retained old `pns-two-columns`, `grid`, `m-auto`, `no-gap`,
+      `vw-100`, `w-100`, or `lh0` layout classes inside migrated split-section
+      wrappers. Post-apply dry-run reported `0` records and `0` section
+      candidates; direct DB query found no non-news `pns-two-columns` page
+      content; the page-pattern audit reported `232` checked candidates and
+      `0` needing review.
+      Full Playwright visual regression passed after accepting the expected mobile
+      spacing/height change from the split-section utility cleanup by refreshing
+      only `home-mobile-darwin.png` and `edu-giveaway-mobile-darwin.png`
+      (`142` passed, `2` skipped).
+    - `bt71qkpe` aligns disposable template drafts before Phase 5 utility
+      retirement. It preserves top-level semantic `pns-*` owners, fixes the live
+      `Connect With Us` and `Stay in Touch` heading-to-paragraph rhythm with a
+      scoped synced-section rule, and bulk-copies only the three `**TEMPLATE*`
+      drafts from canonical pattern-backed source pages: `1758 <- 49`,
+      `1761 <- 1066`, and `1828 <- 42`. Migration evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-170456-recognized-draft-pages-before.json`
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-170456-recognized-draft-pages-after-report.json`.
+      The original-content draft pages `2874`, `1833`, `1848`, `1855`, `1869`,
+      and `1797` were accidentally included in the first pass, then immediately
+      restored from the pre-copy backup. Restore evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-172437-recognized-draft-pages-original-content-restore-before.json`
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-172437-recognized-draft-pages-original-content-restore-after-report.json`.
+      The corrected align script targets only the three `**TEMPLATE*` drafts, and
+      post-restore dry-run reported those three targets `changed=no`. The six
+      restored original-content drafts remain a manual alignment queue where text
+      and images must be preserved while section wrappers are brought onto the new
+      pattern identities. Dex task `xvr5eg5y` records the rollback correction;
+      pending task `97p9lsc4` tracks the preservation-first manual pass. Targeted
+      Playwright passed `12` checks after accepting the expected home
+      tablet/mobile snapshot height change from the rhythm fix.
+    - `97p9lsc4` then aligned the six restored original-content drafts by
+      parser-backed, ID-scoped migration rather than bulk-copying source pages.
+      Profile drafts `2874`, `1833`, `1848`, `1855`, and `1869` now use
+      `pns-activist-hero` cover structure and current Herstories section
+      identities; draft `1797` now uses `pns-page-hero` and `pns-split-section`
+      identities while preserving the Wikipedia hero focal point `82% 35%`.
+      Evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-174655-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-174655-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-175104-original-draft-pattern-identities-before.json`,
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-175104-original-draft-pattern-identities-after-report.json`.
+      Final dry-run reported all six targets `changed=no`; page pattern audit
+      checked `224` section candidates with `0` needing review. Five profile
+      drafts still contain missing reusable block ref `1391`; keep that as a
+      separate content cleanup because prior audit guidance says to clean it up,
+      not silently migrate it.
+    - `rnl1f0yo` corrected restored draft sections that had identity classes but
+      still used old wide/full nested wrappers. User review then clarified that
+      the first correction was still too wide because `pns-section-inner` is the
+      site-frame wrapper, not the canonical `44rem` `contentSize` column.
+    - `h4s3yx7w` corrects that content-size framing contract. Source patterns
+      `pns/suffragette-stats` and `pns/previous-next` now use
+      `pns-content-frame` for stat/control content. Saved restored drafts now
+      frame mapped `SUFFRAGETTE STATS` sections and previous/next controls with
+      `pns-content-frame`, while Herstories text/media and facts sections keep
+      `pns-section-inner` so they match the live profile-page layout contract.
+      Evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-180814-original-draft-pattern-identities-before.json`
+      ,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-180814-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-184200-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-184200-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-185815-original-draft-pattern-identities-before.json`,
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-185815-original-draft-pattern-identities-after-report.json`.
+      A follow-up shape-based pass then split the profile sections more precisely:
+      copy-only profile sections now use `pns-text-only-section`; copy+media
+      profile sections now use `pns-split-section is-style-pns-media-right`;
+      facts, stats, previous/next, image strips, and the Wikipedia split sections
+      keep their own pattern contracts. Additional evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-190816-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-190816-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-191226-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-191226-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-191651-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-191651-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-192301-original-draft-pattern-identities-before.json`,
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-192301-original-draft-pattern-identities-after-report.json`.
+      A final serialization pass rebuilt migrated split-section column shells so
+      saved HTML matches the reusable `pns/split-section-image` contract:
+      direct spacer blocks were removed, columns are `alignfull`, and inherited
+      `66/33` column widths were cleared. Final evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-193923-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-193923-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-194615-original-draft-pattern-identities-before.json`,
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-194615-original-draft-pattern-identities-after-report.json`.
+      Final dry-run reported all six targets `changed=no`; page pattern audit
+      checked `224` candidates with `0` needing review before the correction, and
+      authenticated draft `2874` evidence showed the text-only sections at
+      contentSize and `Background` as the intended full-width split-section image
+      shape.
+    - `lcg0ij6i` follows up user review of draft `1833`. The Agnes facts section
+      still carried saved spacer/empty-paragraph hacks, inherited `66/33` column
+      widths, and no `m-auto pns-copy-column` wrapper; the "quote here? - as no
+      suffragette stats?" section was neither a valid stats pattern nor a quote
+      pattern. The migration now normalizes restored draft facts sections to the
+      `pns/activist-facts` source shape, strips empty spacer/`<br>` blocks,
+      preserves real images, and removes the invalid Agnes placeholder section.
+      An initial apply exposed an empty-attrs serializer bug and was restored from
+      `docs/jobs/live-adoption-db-backups/2026-06-29-215935-original-draft-pattern-identities-before.json`
+      before the corrected migration was reapplied. Final evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-220600-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-220600-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-221014-original-draft-pattern-identities-before.json`,
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-221014-original-draft-pattern-identities-after-report.json`.
+      Final dry-run again reported all six restored draft targets `changed=no`;
+      saved block inspection for `1833` showed `More about agnes` as
+      `pns-split-section` and `Fun Facts about agnes` as `pns-activist-facts`
+      with the expected copy wrapper and preserved image column.
+      User editor review then exposed invalid-block warnings across the touched
+      Agnes sections. The migration now also removes stale generated block attrs
+      from migrated sections (`wp-block-heading` comment attrs, empty
+      `style.color` arrays, empty `animationsForBlocks`, stale split-column style
+      attrs), preserves nested child cleanup instead of discarding it at the
+      parent, and rebuilds normalized hero heading/active-date markup so block
+      comments match saved HTML. Evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-224451-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-224451-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-224758-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-224758-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-225102-original-draft-pattern-identities-before.json`,
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-225102-original-draft-pattern-identities-after-report.json`.
+      Independent verifier review then found two remaining wrapper-shell issues:
+      nested `pns-split-section__copy` and `pns-text-only-section__inner` groups
+      had block comments but no saved wrapper `<div>`. The migration now rebuilds
+      nested `core/group`, `core/columns`, and `core/column` shells for migrated
+      sections, with column widths preserved as `flex-basis`. Final wrapper
+      evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-225713-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-225713-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-225833-original-draft-pattern-identities-before.json`,
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-225833-original-draft-pattern-identities-after-report.json`.
+      Final dry-run reported all six targets `changed=no`; Agnes saved-content
+      checks found the split copy wrapper, text-only inner wrapper, facts copy
+      wrapper, and corrected `h1` hero heading present; a targeted WP-CLI scan
+      checked `46` migrated draft sections with `0` stale serialization markers;
+      page-pattern audit checked `223` candidates with `0` needing review. A
+      final safety pass applied the same serialization cleanup to the
+      profile-draft `pns-shop-intro` sections so the editor page is not left with
+      stale generated attrs in the legacy shop block. Evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-29-230632-original-draft-pattern-identities-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-230632-original-draft-pattern-identities-after-report.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-29-230844-original-draft-pattern-identities-before.json`,
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-29-230844-original-draft-pattern-identities-after-report.json`.
+      Final post-shop verification: migration dry-run reported all six targets
+      `changed=no`; Agnes raw saved content had no stale heading-class,
+      empty-style, empty-animation, or empty-`br` paragraph markers; targeted
+      WP-CLI scan checked `51` migrated/shop-intro draft sections with `0` stale
+      serialization markers; page-pattern audit checked `223` candidates with
+      `0` needing review.
+    - 2026-06-30 correction: the prior PHP `parse_blocks()`/`serialize_blocks()`
+      and marker scans did not prove Gutenberg editor validity. User editor
+      review showed the touched draft sections still appeared as unexpected or
+      invalid content. A JavaScript validator using WordPress core's bundled
+      `block-serialization-spec-parser`, `wp.blocks.parse()`, registered core
+      blocks, and `wp.blocks.validateBlock()` found `159` invalid blocks across
+      the six current restored drafts. The current state was backed up to
+      `docs/jobs/live-adoption-db-backups/2026-06-30-restore-editor-invalid-drafts-current-before.json`
+      and the six draft pages were restored to
+      `docs/jobs/live-adoption-db-backups/2026-06-29-174655-original-draft-pattern-identities-before.json`,
+      reducing editor-invalid blocks to `32`.
+    - The unsafe PHP migration
+      `app/public/wp-content/themes/protestsandsuffragettes-standalone/scripts/migrate-original-draft-pattern-identities.php`
+      is retired and now fails closed. Future saved-content migrations must use
+      the WordPress JavaScript parser/validator workflow before DB writes.
+      Reusable validation tooling lives at
+      `app/public/wp-content/themes/protestsandsuffragettes-standalone/scripts/validate-editor-block-content.mjs`
+      and `pnpm check:editor-content`. Restored validation evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-30-restored-draft-editor-validation.json`.
+    - Follow-up parser-backed repair corrected source pattern save output for
+      `pns/activist-hero`, `pns/page-hero`, and `pns/activist-facts`, then used
+      `scripts/repair-editor-block-content.mjs` to remove inherited legacy
+      serialization drift without reconstructing text-bearing blocks. The six
+      restored drafts reached `0` invalid blocks under
+      `pnpm check:editor-content`.
+    - `scripts/repair-draft-layout-classes.mjs` then applied the current layout
+      contracts with WordPress core's JS parser/serializer: profile/page heroes,
+      text-only sections, text/media sections, facts, stats, previous/next rows,
+      image strips, and Wikipedia split sections now carry the corresponding
+      semantic wrappers. Live DB validation after apply remained `0` invalid
+      blocks across `2874`, `1833`, `1848`, `1855`, `1869`, and `1797`.
+      Evidence:
+      `docs/jobs/live-adoption-db-backups/2026-06-30-editor-valid-repair-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-30-editor-valid-repair-after-validation.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-30-draft-layout-class-repair-before.json`,
+      `docs/jobs/live-adoption-db-backups/2026-06-30-draft-layout-class-repair-report.json`,
+      and
+      `docs/jobs/live-adoption-db-backups/2026-06-30-draft-layout-class-repair-after-validation.json`.
+    - Remaining manual judgement before Phase 5: one Helen Fraser section has a
+      non-empty side column that the script refused to flatten, and one Wikipedia
+      split section lacks a separate inner copy group. Both are editor-valid but
+      should be visually reviewed before utility retirement.
+    - Phase 5 should keep the text-plus-media transition explicit:
+      `pns/activist-text-media` and `pns/activist-facts` still behave like wider
+      media layouts even though they predate the new `pns-split-section` source
+      API. Before retiring supporting utilities, either convert those shapes to
+      split-section variants or replace them with clearer generic/profile
+      primitives.
+    - `ue9g85h7` tracks the global `blockGap` and content-rhythm realignment
+      decision.
 
 Initial rejected 4F visual references:
 
@@ -1764,19 +1763,19 @@ Vendor work:
   `.emailoctopus-form .form-control:focus`; Ecwid and EmailOctopus runtime
   overrides remain classified as scoped vendor CSS, not Site Editor controls.
 - Validation completed:
-  - CSS compile passed.
-  - CSS lint and Prettier checks passed.
-  - Focused overflow probe passed on `/`, `/herstories/mary-barbour/`,
-    `/edu-giveaway/`, `/shop/`, `/pns-pattern-qa/`, `/artworks/`,
-    `/herstories/`, `/educational-resources/`, and `/shenanigans/` at `390px`,
-    `768px`, `900px`, `950px`, `1000px`, and `1440px`.
-  - Focused Playwright checks for homepage cascade contracts, header visual
-    column, and header navigation overlap passed.
-  - The full visual suite is not currently a reliable closeout signal because
-    concurrent Our Shop/Ecwid shared-block work is changing shared page
-    snapshots during validation. The final full-suite attempt failed on moving
-    visual snapshots for shared-block pages and intermittent saved-background
-    hook checks that pass on focused rerun/direct DOM probe.
+    - CSS compile passed.
+    - CSS lint and Prettier checks passed.
+    - Focused overflow probe passed on `/`, `/herstories/mary-barbour/`,
+      `/edu-giveaway/`, `/shop/`, `/pns-pattern-qa/`, `/artworks/`,
+      `/herstories/`, `/educational-resources/`, and `/shenanigans/` at `390px`,
+      `768px`, `900px`, `950px`, `1000px`, and `1440px`.
+    - Focused Playwright checks for homepage cascade contracts, header visual
+      column, and header navigation overlap passed.
+    - The full visual suite is not currently a reliable closeout signal because
+      concurrent Our Shop/Ecwid shared-block work is changing shared page
+      snapshots during validation. The final full-suite attempt failed on moving
+      visual snapshots for shared-block pages and intermittent saved-background
+      hook checks that pass on focused rerun/direct DOM probe.
 
 Acceptance checks:
 
@@ -1823,17 +1822,17 @@ Closeout evidence, 2026-07-06:
 - `52311232` is complete. The final vendor override ledger is recorded in
   `docs/jobs/2026-07-06-vendor-override-debt-final-reevaluation-plan.md`.
 - Theme checks passed:
-  - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone run check`
-  - `php app/public/wp-content/themes/protestsandsuffragettes-standalone/scripts/validate-block-templates.php`
-  - `git diff --check`
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone run check`
+    - `php app/public/wp-content/themes/protestsandsuffragettes-standalone/scripts/validate-block-templates.php`
+    - `git diff --check`
 - Editor validation passed:
-  - `pnpm exec node scripts/validate-editor-block-content.mjs templates/*.html parts/*.html`
-    reported `0 invalid` blocks for all 14 filesystem templates and both
-    template parts after rerunning elevated for the known Chromium macOS sandbox
-    issue.
-  - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone run test:editor`
-    passed `8/8`, including the private fixture, light-surface editor contract,
-    real page smokes, and split-section editor controls.
+    - `pnpm exec node scripts/validate-editor-block-content.mjs templates/*.html parts/*.html`
+      reported `0 invalid` blocks for all 14 filesystem templates and both
+      template parts after rerunning elevated for the known Chromium macOS sandbox
+      issue.
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone run test:editor`
+      passed `8/8`, including the private fixture, light-surface editor contract,
+      real page smokes, and split-section editor controls.
 - WP-CLI source checks confirmed the active stylesheet and template are both
   `protestsandsuffragettes-standalone`; front page is page `49`; active plugins
   include `animations-for-blocks`, `ecwid-shopping-cart`, `emailoctopus`,

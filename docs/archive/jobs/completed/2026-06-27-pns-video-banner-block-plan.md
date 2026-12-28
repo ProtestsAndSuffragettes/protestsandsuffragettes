@@ -71,18 +71,18 @@ commerce/Ecwid data helpers, renderers, or release assumptions.
 
 These choices are locked for v1 implementation:
 
-| Question | Decision |
-| --- | --- |
-| First rollout target | Build and verify on a test page or test pattern first, then migrate the Educational Resources banner after the block is proven. Do not migrate all banners in the first pass. |
-| Source of truth | Audit with WP-CLI before editing. Do not mutate page content, synced patterns, templates, or template parts until the live owner is confirmed and exported for rollback. |
-| Media requirements | Require uploaded MP4 plus poster/still image for v1. WebM can be added later if performance testing justifies it. Treat GIF as a legacy source, not as a fallback path. |
-| Reduced motion behavior | For `prefers-reduced-motion: reduce`, show the poster/still state and keep the video paused unless the visitor explicitly presses play. |
-| Text model | Use `InnerBlocks` with a light template: heading plus optional paragraph/hook text. Editors may add another paragraph or button when a banner legitimately needs it. |
-| Rendering model | Use a PHP-rendered dynamic wrapper plus frontend `view.js`. Implementation found a concrete normalization requirement: the live Cover-to-video migration needs server-owned wrapper markup while preserving nested content as saved `InnerBlocks`. |
-| Colour wash | Support theme palette colours, custom colour picker values, and a separate opacity slider. Do not add gradient support in v1. |
-| Pause/play positioning | Default bottom right. Provide preset positions plus inset controls for exact block/inline positioning. |
-| Styling ownership | Plugin owns self-contained block styles using WordPress/theme.json design artifacts. Do not require global theme CSS for the component to work. |
-| Button treatment | Use a custom icon-style pause/play button with an accessible label. Do not use native video controls/chrome. |
+| Question                | Decision                                                                                                                                                                                                                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| First rollout target    | Build and verify on a test page or test pattern first, then migrate the Educational Resources banner after the block is proven. Do not migrate all banners in the first pass.                                                                      |
+| Source of truth         | Audit with WP-CLI before editing. Do not mutate page content, synced patterns, templates, or template parts until the live owner is confirmed and exported for rollback.                                                                           |
+| Media requirements      | Require uploaded MP4 plus poster/still image for v1. WebM can be added later if performance testing justifies it. Treat GIF as a legacy source, not as a fallback path.                                                                            |
+| Reduced motion behavior | For `prefers-reduced-motion: reduce`, show the poster/still state and keep the video paused unless the visitor explicitly presses play.                                                                                                            |
+| Text model              | Use `InnerBlocks` with a light template: heading plus optional paragraph/hook text. Editors may add another paragraph or button when a banner legitimately needs it.                                                                               |
+| Rendering model         | Use a PHP-rendered dynamic wrapper plus frontend `view.js`. Implementation found a concrete normalization requirement: the live Cover-to-video migration needs server-owned wrapper markup while preserving nested content as saved `InnerBlocks`. |
+| Colour wash             | Support theme palette colours, custom colour picker values, and a separate opacity slider. Do not add gradient support in v1.                                                                                                                      |
+| Pause/play positioning  | Default bottom right. Provide preset positions plus inset controls for exact block/inline positioning.                                                                                                                                             |
+| Styling ownership       | Plugin owns self-contained block styles using WordPress/theme.json design artifacts. Do not require global theme CSS for the component to work.                                                                                                    |
+| Button treatment        | Use a custom icon-style pause/play button with an accessible label. Do not use native video controls/chrome.                                                                                                                                       |
 
 ## Current Evidence
 
@@ -150,25 +150,25 @@ Initial attributes:
 
 ```json
 {
-  "videoId": 0,
-  "videoUrl": "",
-  "posterId": 0,
-  "posterUrl": "",
-  "focalPoint": {
-    "x": 0.5,
-    "y": 0.5
-  },
-  "minHeight": 80,
-  "minHeightUnit": "vh",
-  "contentPosition": "center left",
-  "overlayColor": "background",
-  "customOverlayColor": "",
-  "overlayOpacity": 70,
-  "pauseControl": true,
-  "pauseControlPosition": "bottom right",
-  "pauseControlInsetBlock": "1rem",
-  "pauseControlInsetInline": "1rem",
-  "className": ""
+	"videoId": 0,
+	"videoUrl": "",
+	"posterId": 0,
+	"posterUrl": "",
+	"focalPoint": {
+		"x": 0.5,
+		"y": 0.5
+	},
+	"minHeight": 80,
+	"minHeightUnit": "vh",
+	"contentPosition": "center left",
+	"overlayColor": "background",
+	"customOverlayColor": "",
+	"overlayOpacity": 70,
+	"pauseControl": true,
+	"pauseControlPosition": "bottom right",
+	"pauseControlInsetBlock": "1rem",
+	"pauseControlInsetInline": "1rem",
+	"className": ""
 }
 ```
 
@@ -176,9 +176,9 @@ The default inner block template should be:
 
 ```js
 [
-  [ 'core/heading', { level: 1, placeholder: 'Banner heading' } ],
-  [ 'core/paragraph', { placeholder: 'Optional hook text' } ],
-]
+	['core/heading', { level: 1, placeholder: 'Banner heading' }],
+	['core/paragraph', { placeholder: 'Optional hook text' }],
+];
 ```
 
 Use light locking only if editor testing proves it is needed. Editors should be
@@ -194,26 +194,26 @@ Target rendered front-end shape:
 
 ```html
 <section
-  class="wp-block-pns-video-banner pns-video-banner"
-  style="--pns-video-banner-wash: var(--wp--preset--color--background); --pns-video-banner-wash-opacity: .7;"
+	class="wp-block-pns-video-banner pns-video-banner"
+	style="--pns-video-banner-wash: var(--wp--preset--color--background); --pns-video-banner-wash-opacity: .7;"
 >
-  <video
-    class="pns-video-banner__media"
-    autoplay
-    muted
-    loop
-    playsinline
-    poster="..."
-  >
-    <source src="..." type="video/mp4">
-  </video>
-  <span class="pns-video-banner__wash" aria-hidden="true"></span>
-  <div class="pns-video-banner__content">
-    <!-- InnerBlocks content -->
-  </div>
-  <button class="pns-video-banner__toggle" type="button" aria-pressed="false">
-    <span class="pns-video-banner__toggle-label">Pause animation</span>
-  </button>
+	<video
+		class="pns-video-banner__media"
+		autoplay
+		muted
+		loop
+		playsinline
+		poster="..."
+	>
+		<source src="..." type="video/mp4" />
+	</video>
+	<span class="pns-video-banner__wash" aria-hidden="true"></span>
+	<div class="pns-video-banner__content">
+		<!-- InnerBlocks content -->
+	</div>
+	<button class="pns-video-banner__toggle" type="button" aria-pressed="false">
+		<span class="pns-video-banner__toggle-label">Pause animation</span>
+	</button>
 </section>
 ```
 

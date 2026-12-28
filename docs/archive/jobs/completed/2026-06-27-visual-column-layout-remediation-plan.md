@@ -37,11 +37,11 @@ Verification:
 - Frontend and editor CSS compiled with the local Lightning CSS binary.
 - Direct local Stylelint passed after selector-order cleanup.
 - Frontend geometry probe at 1920px confirmed:
-  - front-page Cover inner container: `1920px`;
-  - front-page `.pns-section-inner`: `1664px`;
-  - front-page `.pns-copy-column`: `704px`;
-  - footer bottom bar: `1920px`;
-  - footer inner content: `1664px`.
+    - front-page Cover inner container: `1920px`;
+    - front-page `.pns-section-inner`: `1664px`;
+    - front-page `.pns-copy-column`: `704px`;
+    - footer bottom bar: `1920px`;
+    - footer inner content: `1664px`.
 
 Editor verification note:
 
@@ -136,12 +136,12 @@ Current mismatch:
 Keep existing semantic section classes, and add layout-role classes where a
 wrapper has a specific layout job.
 
-| Class | Owner | Purpose |
-| ----- | ----- | ------- |
-| `pns-section` | Existing outer PNS section wrapper | Full-width section/background ownership. Already used widely. |
-| `pns-section-inner` | Inner wrapper inside a `pns-section` | Visual column frame. Constrains section content to the site visual column while allowing the outer section to remain full width. |
-| `pns-copy-column` | Group around written copy | Written-copy alignment and measure inside a section. Should not force media/image width. |
-| `pns-media-breakout` | Optional media/image wrapper | Explicit marker for media allowed to exceed the copy column. Use only where `alignfull`, `alignwide`, `vw-100`, or full-width columns are not already clear enough. |
+| Class                | Owner                                | Purpose                                                                                                                                                             |
+| -------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pns-section`        | Existing outer PNS section wrapper   | Full-width section/background ownership. Already used widely.                                                                                                       |
+| `pns-section-inner`  | Inner wrapper inside a `pns-section` | Visual column frame. Constrains section content to the site visual column while allowing the outer section to remain full width.                                    |
+| `pns-copy-column`    | Group around written copy            | Written-copy alignment and measure inside a section. Should not force media/image width.                                                                            |
+| `pns-media-breakout` | Optional media/image wrapper         | Explicit marker for media allowed to exceed the copy column. Use only where `alignfull`, `alignwide`, `vw-100`, or full-width columns are not already clear enough. |
 
 Existing semantic classes remain the route/pattern identity:
 
@@ -227,14 +227,14 @@ Database scope:
 Survey outputs:
 
 - Table of sections with:
-  - source path or post ID;
-  - section semantic class;
-  - current outer wrapper;
-  - current inner visual-column wrapper, if any;
-  - current copy-column wrapper, if any;
-  - current media-breakout wrapper, if any;
-  - proposed class additions;
-  - migration risk.
+    - source path or post ID;
+    - section semantic class;
+    - current outer wrapper;
+    - current inner visual-column wrapper, if any;
+    - current copy-column wrapper, if any;
+    - current media-breakout wrapper, if any;
+    - proposed class additions;
+    - migration risk.
 - Specific identification of the Welcome Header wrapper that should receive
   `pns-section-inner` and the copy wrapper that should receive
   `pns-copy-column`.
@@ -265,16 +265,16 @@ Expected source changes:
 
 Likely first targets:
 
-| Source | Likely update |
-| ------ | ------------- |
-| `patterns/welcome-header.php` | Add a visual-column wrapper/class so hero copy aligns to the central column. Add `pns-copy-column` to the intro copy group. |
-| `patterns/activist-hero.php` | Keep current media behavior. Add/confirm `pns-copy-column` on copy wrapper if it should follow the same model. |
-| `patterns/activist-text-media.php` | Add/confirm `pns-copy-column` on text column; keep image side wide. |
-| `patterns/activist-facts.php` | Add/confirm `pns-copy-column` where written facts occupy the visual column. |
-| `synced-patterns/connect-social.html` | Add/confirm copy-column role for the text column; leave media/image area wide. |
-| `synced-patterns/shop-intro.html` | Treat as baseline/reference; only add role classes if they document existing behavior without changing layout. |
-| `parts/header.html` | Treat as baseline/reference; add role classes only if they do not change current behavior. |
-| `parts/footer.html` | Treat as baseline/reference; add role classes only if they do not change current behavior. |
+| Source                                | Likely update                                                                                                               |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `patterns/welcome-header.php`         | Add a visual-column wrapper/class so hero copy aligns to the central column. Add `pns-copy-column` to the intro copy group. |
+| `patterns/activist-hero.php`          | Keep current media behavior. Add/confirm `pns-copy-column` on copy wrapper if it should follow the same model.              |
+| `patterns/activist-text-media.php`    | Add/confirm `pns-copy-column` on text column; keep image side wide.                                                         |
+| `patterns/activist-facts.php`         | Add/confirm `pns-copy-column` where written facts occupy the visual column.                                                 |
+| `synced-patterns/connect-social.html` | Add/confirm copy-column role for the text column; leave media/image area wide.                                              |
+| `synced-patterns/shop-intro.html`     | Treat as baseline/reference; only add role classes if they document existing behavior without changing layout.              |
+| `parts/header.html`                   | Treat as baseline/reference; add role classes only if they do not change current behavior.                                  |
+| `parts/footer.html`                   | Treat as baseline/reference; add role classes only if they do not change current behavior.                                  |
 
 Gate before Phase 2:
 
@@ -387,16 +387,16 @@ Required checks:
 - Frontend CSS compiles.
 - Editor CSS compiles.
 - Browser checks at exaggerated `contentSize`, such as `20rem`, prove:
-  - section backgrounds remain full width;
-  - images/media remain wide where intended;
-  - written copy aligns to the visual column;
-  - Welcome Header copy no longer starts flush to viewport edge;
-  - shop/header/footer remain correct.
+    - section backgrounds remain full width;
+    - images/media remain wide where intended;
+    - written copy aligns to the visual column;
+    - Welcome Header copy no longer starts flush to viewport edge;
+    - shop/header/footer remain correct.
 - Browser checks at normal `contentSize`, such as `44rem`, prove:
-  - homepage remains visually coherent;
-  - Mary Barbour remains coherent;
-  - shop remains coherent;
-  - footer bottom bar remains full width with constrained inner content.
+    - homepage remains visually coherent;
+    - Mary Barbour remains coherent;
+    - shop remains coherent;
+    - footer bottom bar remains full width with constrained inner content.
 
 Suggested routes:
 

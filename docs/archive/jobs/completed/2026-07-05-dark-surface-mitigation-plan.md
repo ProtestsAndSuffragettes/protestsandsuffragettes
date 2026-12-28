@@ -56,10 +56,10 @@ to infer arbitrary custom colors as "dark" in CSS.
 ## In Scope
 
 - Audit the current dark-surface trigger model in:
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/components/section-theme.css`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/components/light-surface.css`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/theme.json`
-  - rendered saved page/template content.
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/components/section-theme.css`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/components/light-surface.css`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/theme.json`
+    - rendered saved page/template content.
 - Preserve the pre-light-surface front page visual reference as the pass/fail
   gate for this mitigation, if Phase 0 confirms it is still usable.
 - Define a dark/brand surface contract parallel to `pns-light-surface`.
@@ -70,10 +70,10 @@ to infer arbitrary custom colors as "dark" in CSS.
 - Remove or narrow fragile `!important` surface rules wherever the cascade can
   be made honest.
 - Add tests that prove:
-  - default text/headings/buttons invert on supported dark surfaces,
-  - explicit user-selected text colors are not overwritten,
-  - the old front-page visual reference is preserved or every diff is named and
-    accepted before snapshot refresh.
+    - default text/headings/buttons invert on supported dark surfaces,
+    - explicit user-selected text colors are not overwritten,
+    - the old front-page visual reference is preserved or every diff is named and
+      accepted before snapshot refresh.
 - Apply explicit dark background classes or surface classes to only the blocks,
   templates, or saved content that should visually remain purple/brand-led.
 
@@ -97,9 +97,9 @@ to infer arbitrary custom colors as "dark" in CSS.
 - The background color picker is allowed to imply a surface only for supported
   containers and known palette classes.
 - Known dark palette triggers are currently expected to include:
-  - `has-brand-purple-background-color`
-  - `has-deep-purple-background-color`
-  - `has-dark-grey-background-color`
+    - `has-brand-purple-background-color`
+    - `has-deep-purple-background-color`
+    - `has-dark-grey-background-color`
 - Known light palette/background choices should keep light-surface readable
   defaults.
 - Remaining `!important` clauses must be treated as debt unless they are needed
@@ -135,16 +135,16 @@ standalone `wp_global_styles` row:
 
 ```json
 {
-  "styles": {
-    "color": { "background": "var:preset|color|light-grey" },
-    "elements": {
-      "link": { "color": { "text": "var:preset|color|deep-purple" } },
-      "heading": { "color": { "text": "var:preset|color|dark-grey" } },
-      "button": { "color": { "text": "var:preset|color|foreground" } }
-    }
-  },
-  "isGlobalStylesUserThemeJSON": true,
-  "version": 3
+	"styles": {
+		"color": { "background": "var:preset|color|light-grey" },
+		"elements": {
+			"link": { "color": { "text": "var:preset|color|deep-purple" } },
+			"heading": { "color": { "text": "var:preset|color|dark-grey" } },
+			"button": { "color": { "text": "var:preset|color|foreground" } }
+		}
+	},
+	"isGlobalStylesUserThemeJSON": true,
+	"version": 3
 }
 ```
 
@@ -268,16 +268,16 @@ Tasks:
 
 - Name the dark/brand surface contract.
 - Define variables for:
-  - background,
-  - text,
-  - heading,
-  - muted text,
-  - link,
-  - link hover,
-  - separator,
-  - button background,
-  - button text,
-  - button shadow/accent.
+    - background,
+    - text,
+    - heading,
+    - muted text,
+    - link,
+    - link hover,
+    - separator,
+    - button background,
+    - button text,
+    - button shadow/accent.
 - Define supported trigger classes.
 - Define supported wrappers/containers.
 - Define nested surface behavior.
@@ -298,10 +298,10 @@ Tasks:
 - Review `section-theme.css`, `buttons.css`, and related surface rules.
 - Remove or narrow `!important` rules that override explicit text color.
 - Keep `!important` only where required by:
-  - WordPress inline block-support styles,
-  - core block CSS that cannot be beaten safely by order/specificity,
-  - third-party runtime CSS,
-  - documented legacy compatibility.
+    - WordPress inline block-support styles,
+    - core block CSS that cannot be beaten safely by order/specificity,
+    - third-party runtime CSS,
+    - documented legacy compatibility.
 - Add computed-style tests for explicit color winning on dark sections.
 
 Acceptance:
@@ -352,28 +352,28 @@ Result, 2026-07-06:
 
 - No additional source-template or saved-content mutation was required for this
   phase. The current explicit ownership model is already present:
-  - dark section defaults are limited to supported PNS section wrappers carrying
-    known dark palette classes: `has-brand-purple-background-color`,
-    `has-deep-purple-background-color`, or `has-dark-grey-background-color`;
-  - footer and `PNS - Connect Social` carry explicit `brand-purple` /
-    `foreground` ownership;
-  - home/news and Herstories archive cover heroes carry explicit foreground copy
-    over cover overlays;
-  - readable templates and store/search surfaces carry `pns-light-surface`,
-    `white`, `light-grey`, or explicit dark-grey text ownership;
-  - shop/cart Ecwid surfaces remain light and scoped to the light-surface/store
-    contract.
+    - dark section defaults are limited to supported PNS section wrappers carrying
+      known dark palette classes: `has-brand-purple-background-color`,
+      `has-deep-purple-background-color`, or `has-dark-grey-background-color`;
+    - footer and `PNS - Connect Social` carry explicit `brand-purple` /
+      `foreground` ownership;
+    - home/news and Herstories archive cover heroes carry explicit foreground copy
+      over cover overlays;
+    - readable templates and store/search surfaces carry `pns-light-surface`,
+      `white`, `light-grey`, or explicit dark-grey text ownership;
+    - shop/cart Ecwid surfaces remain light and scoped to the light-surface/store
+      contract.
 - The retired `has-background-background-color` trigger was removed from this
   plan after the color-token cleanup migrated `background` to `brand-purple`.
 - Validation passed:
-  - CSS compile.
-  - CSS lint.
-  - Block-template validation for 16 files.
-  - Focused Playwright dark/light gate: `51/51` passed across desktop, tablet,
-    and mobile for home snapshots, generic light-surface templates, light
-    surface leak checks, shop/cart light surfaces, light-surface button
-    readability, PNS dark section inversion, homepage cascade, and Herstory
-    cascade.
+    - CSS compile.
+    - CSS lint.
+    - Block-template validation for 16 files.
+    - Focused Playwright dark/light gate: `51/51` passed across desktop, tablet,
+      and mobile for home snapshots, generic light-surface templates, light
+      surface leak checks, shop/cart light surfaces, light-surface button
+      readability, PNS dark section inversion, homepage cascade, and Herstory
+      cascade.
 
 ## Phase 5 - Gate Against Old Home Snapshots And Explicit-Color Tests
 
@@ -385,10 +385,10 @@ Required checks:
 - CSS lint.
 - Block-template validation for touched templates.
 - Focused computed-style tests for:
-  - dark-surface defaults,
-  - explicit text colors winning,
-  - nested light cards,
-  - buttons on dark and light surfaces.
+    - dark-surface defaults,
+    - explicit text colors winning,
+    - nested light cards,
+    - buttons on dark and light surfaces.
 - Focused browser checks for front page and any touched saved-content routes.
 - Playwright visual run using existing home snapshots as the pass/fail gate.
 
@@ -450,12 +450,12 @@ Closeout evidence:
 - `anc67n6s` confirmed no additional block/template mutation was required after
   the current explicit surface ownership audit.
 - Validation passed after the final alignment check:
-  - CSS compile.
-  - CSS lint.
-  - Block-template validation for 16 files.
-  - Focused dark/light Playwright gate: `51/51`.
-  - Full Playwright visual suite from the parent closeout: `235 passed`,
-    `2 skipped`.
+    - CSS compile.
+    - CSS lint.
+    - Block-template validation for 16 files.
+    - Focused dark/light Playwright gate: `51/51`.
+    - Full Playwright visual suite from the parent closeout: `235 passed`,
+      `2 skipped`.
 
 ## Test Plan
 
