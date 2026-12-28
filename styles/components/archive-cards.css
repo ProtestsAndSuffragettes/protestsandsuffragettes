@@ -27,9 +27,8 @@
 
 .pns-featured-post--herstory .pns-post-meta,
 .pns-featured-post--herstory .pns-featured-post__meta {
-	display: none!important;
+	display: none !important;
 }
-
 
 .pns-herstories-more-section .pns-archive-card > .pns-post-card__meta {
 	/* Core's generated .is-layout-flex rule is unlayered, so this scoped omission must remain authoritative. */
