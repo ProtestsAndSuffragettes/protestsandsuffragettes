@@ -2550,7 +2550,7 @@ for (const contract of fullWidthNewsPostContracts) {
 			);
 			const heroPostMeta = heroMetadata.locator('.pns-post-meta');
 			const heroTerms = heroDetails.locator('.pns-single-terms');
-			const heroMedia = pageHero.locator('.ran-video-cover__media');
+			const heroMedia = pageHero.locator('.ran-enhanced-cover__media');
 			const postContent = main.locator('.wp-block-post-content');
 			const firstColumns = main
 				.locator('.pns-split-section__columns')

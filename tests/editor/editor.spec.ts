@@ -2458,7 +2458,7 @@ test.describe('editor CSS regression harness', () => {
 			const rootRect = root.getBoundingClientRect();
 			const heroRect = hero.getBoundingClientRect();
 			const videoContent = hero.querySelector<HTMLElement>(
-				':scope > .ran-video-cover__content'
+				':scope > .ran-enhanced-cover__content'
 			);
 			const videoContentRect = videoContent?.getBoundingClientRect();
 			const videoContentStyles = videoContent
@@ -2886,7 +2886,7 @@ test.describe('editor CSS regression harness', () => {
 			heroFixture.className =
 				'wp-block-ran-enhanced-cover pns-section pns-page-hero';
 			heroFixture.innerHTML =
-				'<div class="ran-video-cover__content"><div class="block-editor-inner-blocks"><div class="block-editor-block-list__layout"><div class="block-list-appender"><div class="block-editor-default-block-appender"><p class="block-editor-default-block-appender__content">Type / to choose a block</p></div></div></div></div></div>';
+				'<div class="ran-enhanced-cover__content"><div class="block-editor-inner-blocks"><div class="block-editor-block-list__layout"><div class="block-list-appender"><div class="block-editor-default-block-appender"><p class="block-editor-default-block-appender__content">Type / to choose a block</p></div></div></div></div></div>';
 			rootEmptyParagraph.className =
 				'block-editor-rich-text__editable wp-block-paragraph';
 			rootEmptyParagraph.dataset.empty = 'true';

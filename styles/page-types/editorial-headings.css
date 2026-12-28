@@ -16,11 +16,11 @@
 }
 
 /*
- * Tuck .ran-video-cover under the top of the entry content area,
+ * Tuck .ran-enhanced-cover under the top of the entry content area,
  * so that it visually aligns with the top of the post title.
  * But only when the CTA banner is present.
  */
 .wp-site-blocks:has(.pns-cross-site-banner-cta)
-    > .pns-template-single .entry-content:has(> .ran-video-cover:first-child) {
+    > .pns-template-single .entry-content:has(> .ran-enhanced-cover:first-child) {
     margin-block-start: -2.5em;
 }
