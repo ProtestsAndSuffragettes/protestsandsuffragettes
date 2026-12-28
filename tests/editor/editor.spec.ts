@@ -2175,10 +2175,10 @@ test.describe('editor CSS regression harness', () => {
 		);
 
 		const editorLayout = await editor.evaluate(() => {
-			const hero = document.querySelector(
+			const heroElement = document.querySelector(
 				'.is-root-container > .wp-block-ran-enhanced-cover.pns-page-hero:first-child'
 			);
-			const firstBodyBlock = hero?.nextElementSibling;
+			const firstBodyBlock = heroElement?.nextElementSibling;
 
 			return {
 				bodyMarginBlockStart: firstBodyBlock
@@ -3115,18 +3115,21 @@ test.describe('editor CSS regression harness', () => {
 				const videoEmbed = section.querySelector<HTMLElement>(
 					'.pns-split-section__media-column--video > .wp-block-embed.wp-has-aspect-ratio'
 				);
+				let mediaType = 'unknown';
+
+				if (videoEmbed) {
+					mediaType = 'video';
+				} else if (slideshowImage) {
+					mediaType = 'slideshow';
+				} else if (image) {
+					mediaType = 'image';
+				}
 
 				return {
 					image: read(image),
 					mediaColumn: read(mediaColumn),
 					slideshowImage: read(slideshowImage),
-					type: videoEmbed
-						? 'video'
-						: slideshowImage
-							? 'slideshow'
-							: image
-								? 'image'
-								: 'unknown',
+					type: mediaType,
 					videoEmbed: read(videoEmbed),
 				};
 			});
@@ -3261,6 +3264,8 @@ test.describe('editor CSS regression harness', () => {
 				};
 			};
 
+			let result;
+
 			try {
 				for (const section of [imageSection, slideshowSection]) {
 					const copy = section.querySelector<HTMLElement>(
@@ -3272,7 +3277,7 @@ test.describe('editor CSS regression harness', () => {
 					}
 				}
 
-				return {
+				result = {
 					edge: measurePair('edge-media-left', 'edge-media-right'),
 					standard: measurePair('media-left', 'media-right'),
 				};
@@ -3289,6 +3294,8 @@ test.describe('editor CSS regression harness', () => {
 					}
 				});
 			}
+
+			return result;
 		});
 
 		expect(desktopMediaGeometry).not.toBeNull();
@@ -3456,6 +3463,14 @@ test.describe('editor CSS regression harness', () => {
 						return null;
 					}
 
+					let videoType = 'unknown';
+
+					if (nativeVideo) {
+						videoType = 'native';
+					} else if (embed) {
+						videoType = 'youtube';
+					}
+
 					return {
 						copy: readRect(copy),
 						embed: embed ? readRect(embed) : null,
@@ -3472,11 +3487,7 @@ test.describe('editor CSS regression harness', () => {
 										getComputedStyle(nativeVideo).objectFit,
 								}
 							: null,
-						type: nativeVideo
-							? 'native'
-							: embed
-								? 'youtube'
-								: 'unknown',
+						type: videoType,
 						variant: layoutVariant.replace('is-style-pns-', ''),
 					};
 				})
