@@ -228,27 +228,27 @@ Actions:
 2. Record current dirty standalone work before editing token files.
 3. Re-run the source inventory for:
 
-   ```text
-   theme.json
-   parts/header.html
-   parts/footer.html
-   styles/shared/settings.css
-   styles/base/elements.css
-   styles/layout/index.css
-   styles/blocks/
-   styles/components/
-   styles/page-types/
-   styles/vendor-overrides/
-   ```
+    ```text
+    theme.json
+    parts/header.html
+    parts/footer.html
+    styles/shared/settings.css
+    styles/base/elements.css
+    styles/layout/index.css
+    styles/blocks/
+    styles/components/
+    styles/page-types/
+    styles/vendor-overrides/
+    ```
 
 4. Verify runtime ownership before changing source-of-truth files:
 
-   ```bash
-   wp option get stylesheet
-   wp option get template
-   wp post list --post_type=wp_global_styles --post_status=any --fields=ID,post_name,post_status --format=table
-   wp post term list <global-styles-record-id> wp_theme --format=json
-   ```
+    ```bash
+    wp option get stylesheet
+    wp option get template
+    wp post list --post_type=wp_global_styles --post_status=any --fields=ID,post_name,post_status --format=table
+    wp post term list <global-styles-record-id> wp_theme --format=json
+    ```
 
 Exit criteria:
 
@@ -263,10 +263,10 @@ Purpose: define names and ownership before changing rendered behavior.
 Actions:
 
 1. Decide the body type contract:
-   - child baseline: `1rem` body size and current paragraph line-height
-     `1.26666667`;
-   - standalone spike: `0.875rem` body size and `1.6` token line-height;
-   - or a third explicit choice after visual review.
+    - child baseline: `1rem` body size and current paragraph line-height
+      `1.26666667`;
+    - standalone spike: `0.875rem` body size and `1.6` token line-height;
+    - or a third explicit choice after visual review.
 2. Rename font-size presets if needed so they describe use, not only size:
    `body`, `medium`, `display`, `display-large` or similar.
 3. Expand `theme.json.settings.custom.spacing` only enough to represent the
@@ -308,13 +308,13 @@ Actions:
 
 1. Keep global `blockGap: 0`.
 2. Use layout CSS to apply the central gutter values:
-   - `1rem` on narrow screens;
-   - `2rem` on wider screens.
+    - `1rem` on narrow screens;
+    - `2rem` on wider screens.
 3. Use `page-types/content-rhythm.css` or equivalent for ordinary editorial
    pages/posts:
-   - heading bottom rhythm;
-   - paragraph bottom rhythm;
-   - exceptions for graphic/template-composed routes.
+    - heading bottom rhythm;
+    - paragraph bottom rhythm;
+    - exceptions for graphic/template-composed routes.
 4. Replace repeated literal gutter values in footer/shop/layout utilities only
    after Playwright proves no drift.
 
@@ -364,10 +364,10 @@ Actions:
 3. Reconcile inline template-part navigation values such as header/footer
    `blockGap: 1.6em` with the selected nav rhythm before changing nav CSS.
 4. Standardize only the stable primitives:
-   - nav text size;
-   - nav text weight;
-   - basic submenu padding;
-   - mobile drawer padding.
+    - nav text size;
+    - nav text weight;
+    - basic submenu padding;
+    - mobile drawer padding.
 5. Replace layout compensation only after header markup/template ownership is
    file-owned and stable.
 
@@ -407,10 +407,10 @@ Actions:
 1. Leave structural block composition in `parts/header.html` and
    `parts/footer.html`.
 2. Replace repeated inline values with presets when a matching preset exists:
-   - preset padding instead of hard-coded custom padding;
-   - preset color instead of custom footer background `#170145`, if it is a real
-     brand color;
-   - spacing preset instead of social `8px` gap, if the visual survives.
+    - preset padding instead of hard-coded custom padding;
+    - preset color instead of custom footer background `#170145`, if it is a real
+      brand color;
+    - spacing preset instead of social `8px` gap, if the visual survives.
 3. Do not replace structural values such as footer `33%` columns unless the
    layout itself is being changed.
 
@@ -514,9 +514,9 @@ Validation:
 - Prettier passed for touched theme files and this plan.
 - Stylelint passed for `styles/**/*.css`.
 - Focused Playwright checks passed after scoping exceptions:
-  - homepage cascade contracts passed across desktop, tablet, and mobile;
-  - Mary Barbour desktop snapshot passed;
-  - Giveaway form cascade contracts passed across desktop, tablet, and mobile.
+    - homepage cascade contracts passed across desktop, tablet, and mobile;
+    - Mary Barbour desktop snapshot passed;
+    - Giveaway form cascade contracts passed across desktop, tablet, and mobile.
 - Full elevated Playwright visual suite: 36 passed, 3 Giveaway snapshots failed
   because the `/edu-giveaway/` hero background image loaded in the actual
   screenshots while the stored baselines show the same hero region as flat
@@ -537,9 +537,9 @@ Requested scope:
 
 - Complete the first two navigation-hardening steps before larger nav-system
   work begins:
-  1. confirm navigation ownership across filesystem, database, and rendered
-     markup;
-  2. inventory the nav-specific values and decide what is safe to centralize.
+    1. confirm navigation ownership across filesystem, database, and rendered
+       markup;
+    2. inventory the nav-specific values and decide what is safe to centralize.
 
 Ownership findings:
 
@@ -552,17 +552,17 @@ Ownership findings:
   `1027` (`Header`). Footer template composition is database-owned by
   `wp_template_part` record `1026` (`Footer`).
 - Filesystem parts mirror the same core navigation references:
-  - `parts/header.html` references nav `1035` with inline `blockGap: 1.6em`;
-  - `parts/footer.html` references nav `1032` with inline `blockGap: 1.6em`,
-    `fontSize: small`, and vertical layout.
+    - `parts/header.html` references nav `1035` with inline `blockGap: 1.6em`;
+    - `parts/footer.html` references nav `1032` with inline `blockGap: 1.6em`,
+      `fontSize: small`, and vertical layout.
 - CSS ownership is split across:
-  - `theme.json` `core/navigation`, currently declaring `1.25rem` nav type and
-    primary text color;
-  - `styles/blocks/core-navigation.css`, registered as the `core/navigation`
-    block style and holding legacy/header/drawer mechanics;
-  - `styles/blocks/core-navigation-frontend.css`, holding current frontend nav
-    primitives;
-  - `styles/components/footer-layout.css`, holding footer nav typography.
+    - `theme.json` `core/navigation`, currently declaring `1.25rem` nav type and
+      primary text color;
+    - `styles/blocks/core-navigation.css`, registered as the `core/navigation`
+      block style and holding legacy/header/drawer mechanics;
+    - `styles/blocks/core-navigation-frontend.css`, holding current frontend nav
+      primitives;
+    - `styles/components/footer-layout.css`, holding footer nav typography.
 - The Playwright visual contracts encode the current rendered behavior for
   header nav, footer nav, submenu padding, and the mobile drawer. Treat those as
   the regression gate for any future nav cleanup.
@@ -582,26 +582,26 @@ Rendered behavior snapshot:
 Centralization decision:
 
 - Centralize stable nav primitives only:
-  - UI/nav type sizes: `0.8125rem` mobile and `1rem` desktop;
-  - UI/nav weight: `600`;
-  - submenu link padding: `0.5rem`;
-  - footer nav line-height: `1.6`.
+    - UI/nav type sizes: `0.8125rem` mobile and `1rem` desktop;
+    - UI/nav weight: `600`;
+    - submenu link padding: `0.5rem`;
+    - footer nav line-height: `1.6`.
 - Do not centralize layout compensation or generated-class values:
-  - `166px`;
-  - `2.8125rem`;
-  - `2em`;
-  - `25px`;
-  - `-12px`;
-  - `.wp-container-*` selectors.
+    - `166px`;
+    - `2.8125rem`;
+    - `2em`;
+    - `25px`;
+    - `-12px`;
+    - `.wp-container-*` selectors.
 - Resolve the `theme.json` contradiction before further nav work. Either make
   `theme.json` truthfully declare the rendered nav font size, or remove the
   block-level nav font-size declaration and let the header/footer component CSS
   own nav typography.
 - Before major nav-system work, choose a template ownership model:
-  1. export/sync the saved `Header`, `Footer`, `Top Nav`, and `Navigation`
-     records into the standalone theme and make files the primary source; or
-  2. keep database ownership explicit and treat filesystem parts as fallback
-     scaffolding only.
+    1. export/sync the saved `Header`, `Footer`, `Top Nav`, and `Navigation`
+       records into the standalone theme and make files the primary source; or
+    2. keep database ownership explicit and treat filesystem parts as fallback
+       scaffolding only.
 
 Navigation handoff:
 

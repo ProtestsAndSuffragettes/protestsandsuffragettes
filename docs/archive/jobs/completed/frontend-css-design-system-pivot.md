@@ -93,22 +93,22 @@ design system.
 - Existing Playwright contracts cover quote padding/border/font behavior and
   separator margins.
 - Dex tracking:
-  - Parent pivot task: `7ggy4ipm`
-  - Phase 3 task: `ig0rnw94`
-  - Completed quote/separator pilot: `dzhff19s`
-  - Open visual gate: `socg6l88`
+    - Parent pivot task: `7ggy4ipm`
+    - Phase 3 task: `ig0rnw94`
+    - Completed quote/separator pilot: `dzhff19s`
+    - Open visual gate: `socg6l88`
 - Initial verification on 2026-06-23:
-  - Local Lightning CSS frontend/editor compile passed through
-    `node_modules/.bin/lightningcss`.
-  - `pnpm compile:css` could not run because pnpm's version switch to
-    `10.14.0` failed registry signature verification in this environment.
-  - PHP syntax check passed for `functions.php`.
-  - Prettier check passed for touched docs/CSS.
-  - Elevated Playwright run: 25 passed, 5 full-page screenshot failures.
-    Homepage separator and Herstories quote computed-style contracts passed.
-  - This was a pre-heading/AOS-stabilization checkpoint. The failures matched
-    the checkpoint's known unstable/drift patterns: mobile home height,
-    desktop/mobile Mary Barbour, and tablet/mobile edu-giveaway.
+    - Local Lightning CSS frontend/editor compile passed through
+      `node_modules/.bin/lightningcss`.
+    - `pnpm compile:css` could not run because pnpm's version switch to
+      `10.14.0` failed registry signature verification in this environment.
+    - PHP syntax check passed for `functions.php`.
+    - Prettier check passed for touched docs/CSS.
+    - Elevated Playwright run: 25 passed, 5 full-page screenshot failures.
+      Homepage separator and Herstories quote computed-style contracts passed.
+    - This was a pre-heading/AOS-stabilization checkpoint. The failures matched
+      the checkpoint's known unstable/drift patterns: mobile home height,
+      desktop/mobile Mary Barbour, and tablet/mobile edu-giveaway.
 
 ### Phase 3 Follow-Up: Heading Weight And AOS Stabilization
 
@@ -125,12 +125,12 @@ design system.
   scroll reveal runs.
 - Only the accepted desktop Mary Barbour local baseline was refreshed.
 - Dex tracking:
-  - Completed heading/AOS follow-up: `njpy3rgv`
-  - Completed Phase 3 visual gate: `socg6l88`
+    - Completed heading/AOS follow-up: `njpy3rgv`
+    - Completed Phase 3 visual gate: `socg6l88`
 - Verification on 2026-06-23:
-  - Targeted heading/form contracts passed.
-  - Edu Giveaway visual snapshots passed across desktop, tablet, and mobile.
-  - Full frontend Playwright visual suite passed: 30/30.
+    - Targeted heading/form contracts passed.
+    - Edu Giveaway visual snapshots passed across desktop, tablet, and mobile.
+    - Full frontend Playwright visual suite passed: 30/30.
 
 ### Phase 4 Complete: Harder Core Block Ownership
 
@@ -150,17 +150,17 @@ design system.
   later component/theme.json pass should decide which subset belongs to
   `core/button`.
 - Dex tracking:
-  - Completed non-navigation block migration: `heteh5yg`
-  - Completed navigation duplicate-import removal: `3e1zyydq`
-  - Completed Phase 4: `8w11u7r0`
+    - Completed non-navigation block migration: `heteh5yg`
+    - Completed navigation duplicate-import removal: `3e1zyydq`
+    - Completed Phase 4: `8w11u7r0`
 - Verification on 2026-06-23:
-  - Local Lightning CSS frontend/editor compile passed through
-    `node_modules/.bin/lightningcss`.
-  - PHP syntax check passed for `functions.php`.
-  - Non-navigation block contracts passed, and the full Playwright visual suite
-    passed: 30/30.
-  - Navigation contracts passed: 6/6.
-  - Final full frontend Playwright visual suite passed: 30/30.
+    - Local Lightning CSS frontend/editor compile passed through
+      `node_modules/.bin/lightningcss`.
+    - PHP syntax check passed for `functions.php`.
+    - Non-navigation block contracts passed, and the full Playwright visual suite
+      passed: 30/30.
+    - Navigation contracts passed: 6/6.
+    - Final full frontend Playwright visual suite passed: 30/30.
 
 ### Phase 5 Complete: Legacy Frontend Quarantine
 
@@ -168,31 +168,31 @@ design system.
 - Remaining historical selectors were audited against child-theme source,
   WordPress content, and covered rendered routes.
 - The release-watch comments now distinguish:
-  - selectors with no rendered/content hits, such as `.m-auto-wide`,
-    `.wide-img`, `.pt15`, and `.is-50vw`;
-  - selectors with content or rendered hits whose old declarations are
-    superseded, such as `.jumbo-header`, `.alignwide`, `.shop-intro`, and the
-    broad `alignfull` column pattern;
-  - selectors with only draft/custom-css or reusable-block evidence, such as
-    `.ml0`, `.mw-584`, and legacy `.contact-form` fields.
+    - selectors with no rendered/content hits, such as `.m-auto-wide`,
+      `.wide-img`, `.pt15`, and `.is-50vw`;
+    - selectors with content or rendered hits whose old declarations are
+      superseded, such as `.jumbo-header`, `.alignwide`, `.shop-intro`, and the
+      broad `alignfull` column pattern;
+    - selectors with only draft/custom-css or reusable-block evidence, such as
+      `.ml0`, `.mw-584`, and legacy `.contact-form` fields.
 - The file remained imported during the initial release-watch window until the
   Phase 7 owner override accepted removal on 2026-06-23.
 - Dex tracking:
-  - Completed release-watch verification: `89nlcxtn`
-  - Completed Phase 5: `05fe8tb3`
+    - Completed release-watch verification: `89nlcxtn`
+    - Completed Phase 5: `05fe8tb3`
 - Verification on 2026-06-23:
-  - Local rendered route probe confirmed zero matches for the no-hit legacy
-    classes on `/`, `/herstories/mary-barbour/`, `/edu-giveaway/`, and `/shop/`.
-  - WP-CLI content queries documented the remaining non-rendered content hits.
-  - `.jumbo-header` still appears in published pages/patterns, and the broad
-    `alignfull` column pattern still renders on covered routes; only the old
-    declarations are on release-watch.
-  - Full Playwright visual suite reached 29/30 twice when run with three
-    workers, both times on the desktop Mary Barbour full-page screenshot.
-    The same snapshot passed on isolated retry.
-  - Playwright visual tests now run with one worker to avoid cross-project
-    screenshot instability.
-  - Final full frontend Playwright visual suite passed: 30/30.
+    - Local rendered route probe confirmed zero matches for the no-hit legacy
+      classes on `/`, `/herstories/mary-barbour/`, `/edu-giveaway/`, and `/shop/`.
+    - WP-CLI content queries documented the remaining non-rendered content hits.
+    - `.jumbo-header` still appears in published pages/patterns, and the broad
+      `alignfull` column pattern still renders on covered routes; only the old
+      declarations are on release-watch.
+    - Full Playwright visual suite reached 29/30 twice when run with three
+      workers, both times on the desktop Mary Barbour full-page screenshot.
+      The same snapshot passed on isolated retry.
+    - Playwright visual tests now run with one worker to avoid cross-project
+      screenshot instability.
+    - Final full frontend Playwright visual suite passed: 30/30.
 
 ### Phase 6 Complete: Vendor Override Rationalization
 
@@ -213,13 +213,13 @@ design system.
   `styles/vendor-overrides/emailoctopus.css` for hosted hydrated form CSS; the
   focus styling carries a TODO to check the hosted EmailOctopus form editor.
 - Dex tracking:
-  - Completed vendor override documentation/isolation: `0jykuvxk`
-  - Completed Phase 6: `hdnzh8el`
+    - Completed vendor override documentation/isolation: `0jykuvxk`
+    - Completed Phase 6: `hdnzh8el`
 - Verification on 2026-06-23:
-  - Direct Lightning CSS frontend/editor compile passed through
-    `node_modules/.bin/lightningcss`.
-  - Targeted vendor computed-style contracts passed.
-  - Full frontend Playwright visual suite passed.
+    - Direct Lightning CSS frontend/editor compile passed through
+      `node_modules/.bin/lightningcss`.
+    - Targeted vendor computed-style contracts passed.
+    - Full frontend Playwright visual suite passed.
 
 ### Phase 7 Complete: Legacy Frontend Holding Area Removed
 
@@ -231,19 +231,19 @@ design system.
 - Rebuilt the frontend bundle with the local Lightning CSS binary after
   `pnpm compile:css` hung without output in this environment.
 - Verification on 2026-06-23:
-  - Prettier check passed for touched JSON, CSS entrypoints, and docs.
-  - Direct Lightning CSS frontend/editor compile passed.
-  - Wallace frontend metrics after removal: 13.2KB, 119 rules, 174 selectors,
-    350 declarations, 19 `!important` declarations.
-  - Full editor harness passed: 5/5.
-  - Full frontend visual suite reached 29/30 twice with the same desktop Home
-    screenshot stability timeout; the isolated desktop Home snapshot passed
-    between full runs. `frontend.min.css` had no content diff, only the source
-    map changed after deleting the comment-only import source.
-  - `git diff --check` passed.
-  - Full Stylelint still reports pre-existing issues in `buttons.css`,
-    `core-navigation.css`, and `settings.css`; no new selector lint failures
-    were introduced by the Phase 7 deletion.
+    - Prettier check passed for touched JSON, CSS entrypoints, and docs.
+    - Direct Lightning CSS frontend/editor compile passed.
+    - Wallace frontend metrics after removal: 13.2KB, 119 rules, 174 selectors,
+      350 declarations, 19 `!important` declarations.
+    - Full editor harness passed: 5/5.
+    - Full frontend visual suite reached 29/30 twice with the same desktop Home
+      screenshot stability timeout; the isolated desktop Home snapshot passed
+      between full runs. `frontend.min.css` had no content diff, only the source
+      map changed after deleting the comment-only import source.
+    - `git diff --check` passed.
+    - Full Stylelint still reports pre-existing issues in `buttons.css`,
+      `core-navigation.css`, and `settings.css`; no new selector lint failures
+      were introduced by the Phase 7 deletion.
 
 ## Phased Implementation Plan
 
@@ -283,9 +283,9 @@ Verification:
 - Pilot `wp_enqueue_block_style()` with low-to-medium-risk core blocks before
   migrating harder block families.
 - Initial candidates:
-  - `core/quote`
-  - `core/social-links`
-  - `core/separator`
+    - `core/quote`
+    - `core/social-links`
+    - `core/separator`
 - For each block, move only true block defaults into the block-owned stylesheet.
 - Resolve current duplication between block files bundled through
   `styles/blocks/index.css` and files registered through
@@ -306,12 +306,12 @@ Verification:
 - Apply the same native-block-style approach to higher-risk blocks only after
   the pilot is stable.
 - Likely candidates:
-  - `core/navigation`
-  - `core/buttons`
-  - `core/group`
-  - `core/columns`
-  - `core/image`
-  - `core/cover`
+    - `core/navigation`
+    - `core/buttons`
+    - `core/group`
+    - `core/columns`
+    - `core/image`
+    - `core/cover`
 - Keep page-context and component-context rules out of these files.
 - Prefer deleting or narrowing overreaching legacy rules instead of making block
   selectors increasingly specific.

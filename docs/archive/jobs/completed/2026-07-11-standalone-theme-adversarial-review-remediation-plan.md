@@ -246,34 +246,34 @@ enough evidence to delete compatibility selectors.
 ## Locked Decisions
 
 1. Start with a landing cut.
-   - Queue and execute Cut 0 first.
-   - Do not pre-authorize the full backlog as implementation work.
-   - Later cuts can run in tandem only after Cut 0 confirms their claims and
-     disjoint write scopes.
+    - Queue and execute Cut 0 first.
+    - Do not pre-authorize the full backlog as implementation work.
+    - Later cuts can run in tandem only after Cut 0 confirms their claims and
+      disjoint write scopes.
 
 2. Use subagents as part of the work model.
-   - Every implementation cut should include verifier subagents for claims that
-     can be checked independently.
-   - Worker subagents may implement in tandem only when file ownership is
-     explicit and non-overlapping.
-   - The main agent remains responsible for integration and validation.
+    - Every implementation cut should include verifier subagents for claims that
+      can be checked independently.
+    - Worker subagents may implement in tandem only when file ownership is
+      explicit and non-overlapping.
+    - The main agent remains responsible for integration and validation.
 
 3. Fix broken contracts before architecture polish.
-   - Undefined preset variables and malformed compiled selectors outrank layer
-     cleanup, token normalization, and selector deletion.
-   - Build/test guards should be added where the current tooling failed to catch
-     a broken contract.
+    - Undefined preset variables and malformed compiled selectors outrank layer
+      cleanup, token normalization, and selector deletion.
+    - Build/test guards should be added where the current tooling failed to catch
+      a broken contract.
 
 4. Treat DB-backed content as a first-class source of truth.
-   - Any task touching serialized classes, templates, patterns, navigation, or
-     token references must include DB-backed scans and backup/rollback criteria.
-   - File-backed fixtures alone are not deletion proof.
+    - Any task touching serialized classes, templates, patterns, navigation, or
+      token references must include DB-backed scans and backup/rollback criteria.
+    - File-backed fixtures alone are not deletion proof.
 
 5. Keep override tails honest.
-   - Vendor, core, and runtime overrides may remain unlayered when current
-     evidence proves they need normal author cascade priority.
-   - Retained unlayered CSS should be documented as an exception, not mistaken
-     for completed cascade-layer architecture.
+    - Vendor, core, and runtime overrides may remain unlayered when current
+      evidence proves they need normal author cascade priority.
+    - Retained unlayered CSS should be documented as an exception, not mistaken
+      for completed cascade-layer architecture.
 
 ## Dex Backing
 

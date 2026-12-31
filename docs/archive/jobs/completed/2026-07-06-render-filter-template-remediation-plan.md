@@ -134,22 +134,22 @@ Validation:
 - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual`
   passed the lean landing gate: desktop 35/35 and mobile 10/10.
 - Clear-button guard removal validation:
-  - current non-revision DB content has no `core/button.clear-button` blocks
-    with generated background classes,
-  - `php -l` passed for touched PHP includes,
-  - focused `herstory cascade contracts` Playwright test passed 3/3 after the
-    documented elevated rerun for Chromium sandbox permissions.
+    - current non-revision DB content has no `core/button.clear-button` blocks
+      with generated background classes,
+    - `php -l` passed for touched PHP includes,
+    - focused `herstory cascade contracts` Playwright test passed 3/3 after the
+      documented elevated rerun for Chromium sandbox permissions.
 
 - Active theme:
   `protestsandsuffragettes-standalone`.
 - `/shop/` page:
-  - page ID `565`,
-  - slug `shop`,
-  - `_wp_page_template=default`,
-  - rendered `body` includes `page-template-default`,
-  - rendered `<main>` uses `pns-template pns-template-page`,
-  - rendered `.wp-block-post-content` receives
-    `pns-light-surface pns-shop-surface` from PHP.
+    - page ID `565`,
+    - slug `shop`,
+    - `_wp_page_template=default`,
+    - rendered `body` includes `page-template-default`,
+    - rendered `<main>` uses `pns-template pns-template-page`,
+    - rendered `.wp-block-post-content` receives
+      `pns-light-surface pns-shop-surface` from PHP.
 - The render filter is
   `pns_standalone_add_shop_surface_classes()` in
   `app/public/wp-content/themes/protestsandsuffragettes-standalone/inc/block-filters.php`.
@@ -158,8 +158,8 @@ Validation:
   classes.
 - Existing selectable light-surface templates are registered in
   `theme.json`:
-  - `page-light-surface`
-  - `page-light-surface-no-contact-form`
+    - `page-light-surface`
+    - `page-light-surface-no-contact-form`
 - Existing light-surface template files are content-only; they do not include
   the default page template's synced `connect-social` or `contact-form` blocks,
   and they do not include the synced `shop-intro` / "Our Shop" section.
@@ -182,21 +182,21 @@ Validation:
 ## In Scope
 
 - Re-evaluate all active render filters in:
-  - `inc/block-filters.php`
-  - `inc/navigation.php`
-  - `inc/template-tags.php`
-  - `inc/search.php`
+    - `inc/block-filters.php`
+    - `inc/navigation.php`
+    - `inc/template-tags.php`
+    - `inc/search.php`
 - Decide which filters should remain runtime bridges and which should migrate
   to templates, patterns, blocks, content migration, or plugin ownership.
 - For `/shop/`, evaluate these remediation options in order:
-  1. Assign the existing `page-light-surface` template if it already satisfies
-     the content-only light surface contract.
-  2. Create or rename a clearer generic content-only light template, such as
-     `page-light-surface-content-only`, if the current template naming or
-     markup is ambiguous.
-  3. Create a shop-specific template only if Shop needs structural chrome that
-     a generic light template plus saved `pns-shop-storefront` content cannot
-     provide.
+    1. Assign the existing `page-light-surface` template if it already satisfies
+       the content-only light surface contract.
+    2. Create or rename a clearer generic content-only light template, such as
+       `page-light-surface-content-only`, if the current template naming or
+       markup is ambiguous.
+    3. Create a shop-specific template only if Shop needs structural chrome that
+       a generic light template plus saved `pns-shop-storefront` content cannot
+       provide.
 - Remove render-time surface class injection only after template/content
   ownership and tests prove the replacement.
 - Replace `.page-id-565` CSS with template, surface, or `pns-shop-storefront`
@@ -257,15 +257,15 @@ Validation:
 Goal: refresh the evidence immediately before edits.
 
 - Confirm active theme with WP-CLI:
-  - `wp theme list --status=active`
-  - `wp option get stylesheet`
-  - `wp option get template`
+    - `wp theme list --status=active`
+    - `wp option get stylesheet`
+    - `wp option get template`
 - Confirm `/shop/` page ID, template slug, and saved content.
 - Confirm current saved `wp_template` records for:
-  - `page`
-  - `page-light-surface`
-  - `page-light-surface-no-contact-form`
-  - any existing Shop-related template if one appears later.
+    - `page`
+    - `page-light-surface`
+    - `page-light-surface-no-contact-form`
+    - any existing Shop-related template if one appears later.
 - Render `/shop/`, `/shop/cart`, and a product detail route to verify the
   current class placement and Ecwid variable inheritance.
 
@@ -286,12 +286,12 @@ Evaluate:
 - Whether `page-light-surface-no-contact-form` should be retained, renamed, or
   narrowed to Contact-style content-frame needs.
 - Whether a new generic template is needed for readable pages that should have:
-  - header,
-  - `main.pns-light-surface`,
-  - post content,
-  - no contact form,
-  - no connect-social block,
-  - no shop-intro / "Our Shop" synced block.
+    - header,
+    - `main.pns-light-surface`,
+    - post content,
+    - no contact form,
+    - no connect-social block,
+    - no shop-intro / "Our Shop" synced block.
 - Whether Shop needs `pns-shop-surface` at all once `main.pns-light-surface`
   owns the surface and saved content keeps `pns-shop-storefront`.
 
@@ -314,9 +314,9 @@ Likely implementation path, pending Phase 1:
 4. Update saved template rows only if filesystem template changes are not the
    live source.
 5. Replace `.page-id-565 .entry-content` rules with semantic selectors such as:
-   - `.pns-template-page-light-surface .pns-shop-storefront`
-   - `.pns-shop-storefront`
-   - `.pns-light-surface .pns-shop-storefront`
+    - `.pns-template-page-light-surface .pns-shop-storefront`
+    - `.pns-shop-storefront`
+    - `.pns-light-surface .pns-shop-storefront`
 6. Remove `pns_standalone_add_shop_surface_classes()`.
 7. Update tests that currently assert post-content-only light-surface adoption.
 
@@ -335,10 +335,10 @@ Goal: decide whether `clear-button` normalization belongs in source markup.
 
 - Inventory every rendered and source-authored `clear-button` use.
 - Determine whether generated background classes come from:
-  - pattern markup,
-  - saved block content,
-  - block style defaults,
-  - editor user choices.
+    - pattern markup,
+    - saved block content,
+    - block style defaults,
+    - editor user choices.
 - Migrate controlled pattern/template cases to correct source attributes.
 - Remove the filter if current content does not need it; future drift should be
   fixed in source/DB content rather than hidden by a render guard.
@@ -362,10 +362,10 @@ defensible runtime bridges, dynamic-block candidates, or follow-up work.
 - Compare current `pns-herstory-entry-navigation` pattern usage against the
   Herstories plugin/content-model boundary.
 - Decide whether the right owner is:
-  - a theme dynamic block,
-  - a Herstories plugin dynamic block,
-  - retained PHP render callback on marked Group until the Herstories plugin
-    surface is ready.
+    - a theme dynamic block,
+    - a Herstories plugin dynamic block,
+    - retained PHP render callback on marked Group until the Herstories plugin
+      surface is ready.
 - If implementing now, add a dedicated block and migrate templates/patterns to
   that block.
 
@@ -380,9 +380,9 @@ Goal: avoid mixing Shop remediation with broader navigation architecture while
 still recording the risk.
 
 - Revisit:
-  - primary nav mobile drawer appended by render filter,
-  - submenu overview link injection,
-  - CTA navigation attr normalization.
+    - primary nav mobile drawer appended by render filter,
+    - submenu overview link injection,
+    - CTA navigation attr normalization.
 - Decide whether the next step is a dedicated navigation component/block
   project or a narrower editor-control hardening task.
 

@@ -293,13 +293,13 @@ Minimum checks:
 - CSS compile/lint when CSS changes land
 - DB usage search proving no current non-revision `wp:pns/previous-next`
 - focused Playwright coverage for:
-  - `/search/`
-  - `/?s=Protest`
-  - `/news/` and page 2
-  - `/herstories/` and page 2 if present
-  - a representative single post
-  - `/herstories/mary-barbour/`
-  - Pattern QA
+    - `/search/`
+    - `/?s=Protest`
+    - `/news/` and page 2
+    - `/herstories/` and page 2 if present
+    - a representative single post
+    - `/herstories/mary-barbour/`
+    - Pattern QA
 
 Run the full visual suite as the landing gate if CSS/template changes are broad.
 

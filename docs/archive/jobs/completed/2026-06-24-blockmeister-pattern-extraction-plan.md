@@ -107,9 +107,9 @@ can be deleted.
 - Updated Pattern QA to render all six `pns/*` patterns.
 - Unpublished the matching BlockMeister source posts by setting them to
   `draft`:
-  - `Basic Centred Content` (`#1451`);
-  - `Suffragette Stats` (`#2960`);
-  - `Previous Next` (`#2965`).
+    - `Basic Centred Content` (`#1451`);
+    - `Suffragette Stats` (`#2960`);
+    - `Previous Next` (`#2965`).
 - Kept `Two Columns`, `Individual Activist Page`, `Mary Barbour TEMPLATE PAGE
 -- June2023`, `Header w/nav`, and `Footer w/nav` out of this extraction
   slice because they require plugin-dependency, template, or global-chrome
@@ -120,11 +120,11 @@ can be deleted.
 - The unresolved BlockMeister source patterns were exported during the initial
   cleanup and then restored to `publish` after review, because they have not
   yet been adopted into code or explicitly retired:
-  - `Mary Barbour TEMPLATE PAGE -- June2023` (`#3227`);
-  - `Footer w/nav` (`#2850`);
-  - `Header w/nav` (`#2848`);
-  - `Individual Activist Page` (`#2267`);
-  - `Two Columns` (`#1506`).
+    - `Mary Barbour TEMPLATE PAGE -- June2023` (`#3227`);
+    - `Footer w/nav` (`#2850`);
+    - `Header w/nav` (`#2848`);
+    - `Individual Activist Page` (`#2267`);
+    - `Two Columns` (`#1506`).
 - The standalone theme now enforces a blessed registered pattern library after
   BlockMeister completes its category/pattern registration. The active registry
   allows `pns/*` theme-owned starter patterns plus those unresolved

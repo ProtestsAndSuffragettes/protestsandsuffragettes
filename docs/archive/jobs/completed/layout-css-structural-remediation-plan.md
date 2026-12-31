@@ -109,17 +109,17 @@ Record the current behavior before changing ownership.
 ### Work
 
 - Inventory rendered matches for:
-  - `body .is-layout-flex`
-  - `body .is-layout-flow > *`
-  - `body .wp-site-blocks > * + *`
-  - `body .is-layout-constrained > :where(...)`
-  - `body .is-layout-constrained > .alignwide`
-  - `.alignwide`
+    - `body .is-layout-flex`
+    - `body .is-layout-flow > *`
+    - `body .wp-site-blocks > * + *`
+    - `body .is-layout-constrained > :where(...)`
+    - `body .is-layout-constrained > .alignwide`
+    - `.alignwide`
 - Capture computed widths, gaps, margins, and scroll widths on:
-  - `/`
-  - `/herstories/mary-barbour/`
-  - `/edu-giveaway/`
-  - `/shop/`
+    - `/`
+    - `/herstories/mary-barbour/`
+    - `/edu-giveaway/`
+    - `/shop/`
 - Record whether each rule is affected by WordPress generated CSS, authored
   theme CSS, inline block support styles, or page content settings.
 
@@ -260,9 +260,9 @@ override.
 
 ```css
 body
-  .is-layout-constrained
-  > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
-  max-inline-size: 44rem !important;
+	.is-layout-constrained
+	> :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+	max-inline-size: 44rem !important;
 }
 ```
 
@@ -367,7 +367,7 @@ Inventory which flow children actually depend on:
 
 ```css
 body .is-layout-flow > * {
-  margin: auto !important;
+	margin: auto !important;
 }
 ```
 

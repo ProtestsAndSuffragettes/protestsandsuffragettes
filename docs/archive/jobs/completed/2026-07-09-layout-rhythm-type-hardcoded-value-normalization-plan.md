@@ -83,9 +83,9 @@ Current public/system layout owners:
 - `theme.json` `settings.layout.contentSize`
 - `theme.json` `settings.layout.wideSize`
 - `styles/shared/settings.css`
-  - `--pns--layout--content-size`
-  - `--pns--layout--wide-size`
-  - `--pns--layout--section-frame-size`
+    - `--pns--layout--content-size`
+    - `--pns--layout--wide-size`
+    - `--pns--layout--section-frame-size`
 
 `--pns--layout--section-frame-size` is currently defined as
 `calc(50vw + var(--pns--layout--content-size))`. It is a wide framing helper,
@@ -109,11 +109,11 @@ Current rhythm/type owners:
 
 Designer-facing width map:
 
-| Knob                             | Current value                                | Primary responsibility                                  | Typical consumers                                                                                      |
-| -------------------------------- | -------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `contentSize`                    | `44rem`                                      | Readable text/content column                            | constrained post content, `.pns-content-frame`, `.pns-copy-column`, comments, single-post header inner |
-| `wideSize`                       | `min(100%, calc(50vw + contentSize - 4rem))` | WordPress wide alignment and header-width framing       | `.alignwide`, header inner, wide featured images                                                       |
-| `--pns--layout--section-frame-size` | `calc(50vw + contentSize)`                   | PNS section wrapper geometry wider than `wideSize`      | `.pns-section-inner`, `.pns-section-frame`, footer frame, Shop frame, split-section/editor frame math  |
+| Knob                                | Current value                                | Primary responsibility                             | Typical consumers                                                                                      |
+| ----------------------------------- | -------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `contentSize`                       | `44rem`                                      | Readable text/content column                       | constrained post content, `.pns-content-frame`, `.pns-copy-column`, comments, single-post header inner |
+| `wideSize`                          | `min(100%, calc(50vw + contentSize - 4rem))` | WordPress wide alignment and header-width framing  | `.alignwide`, header inner, wide featured images                                                       |
+| `--pns--layout--section-frame-size` | `calc(50vw + contentSize)`                   | PNS section wrapper geometry wider than `wideSize` | `.pns-section-inner`, `.pns-section-frame`, footer frame, Shop frame, split-section/editor frame math  |
 
 Designer guidance:
 
@@ -141,27 +141,27 @@ not promotion decisions.
 - authored CSS files scanned outside `styles/dist`: 54;
 - unique CSS custom properties outside `theme.json`: 90;
 - current custom-property groups:
-  - navigation: 31;
-  - surface roles: 11;
-  - section bridge roles: 6;
-  - button primitives: 7;
-  - form primitives: 8;
-  - rhythm/type aliases: 7;
-  - layout aliases: 3;
-  - motion aliases: 3;
-  - vendor adapters: 10;
-  - component-local helpers: 10;
-  - WordPress generated-flow bridge: 1.
+    - navigation: 31;
+    - surface roles: 11;
+    - section bridge roles: 6;
+    - button primitives: 7;
+    - form primitives: 8;
+    - rhythm/type aliases: 7;
+    - layout aliases: 3;
+    - motion aliases: 3;
+    - vendor adapters: 10;
+    - component-local helpers: 10;
+    - WordPress generated-flow bridge: 1.
 - hard-coded declaration families are still present, but now classified as
   mostly component, vendor, generated-flow, or fallback behavior rather than
   obvious missing public tokens:
-  - spacing/layout-like values: 192;
-  - typography values: 48;
-  - line-height values: 6;
-  - layout mechanics: 16;
-  - motion mechanics: 4;
-  - color/shadow/opacity values: 25;
-  - other control keywords and geometry: 30.
+    - spacing/layout-like values: 192;
+    - typography values: 48;
+    - line-height values: 6;
+    - layout mechanics: 16;
+    - motion mechanics: 4;
+    - color/shadow/opacity values: 25;
+    - other control keywords and geometry: 30.
 
 Closeout classification:
 
@@ -239,12 +239,12 @@ Accepted direction:
 
 - Scan authored CSS outside `styles/dist`.
 - Bucket raw values by property family:
-  - layout;
-  - spacing;
-  - typography;
-  - rhythm/line-height;
-  - motion;
-  - vendor/runtime.
+    - layout;
+    - spacing;
+    - typography;
+    - rhythm/line-height;
+    - motion;
+    - vendor/runtime.
 - Count repeated values but do not treat count alone as priority.
 
 ### 2. Classify Layout Primitives
@@ -296,12 +296,12 @@ Accepted direction:
 ### 6. Update Tests And Style Guide
 
 - Keep or add visual/computed checks for:
-  - content width;
-  - alignwide width;
-  - paragraph baseline rhythm;
-  - heading scale defaults;
-  - representative line-height values;
-  - reduced-motion-safe behavior where touched.
+    - content width;
+    - alignwide width;
+    - paragraph baseline rhythm;
+    - heading scale defaults;
+    - representative line-height values;
+    - reduced-motion-safe behavior where touched.
 - Update the private style guide with the final public/private/vendor
   classification counts.
 

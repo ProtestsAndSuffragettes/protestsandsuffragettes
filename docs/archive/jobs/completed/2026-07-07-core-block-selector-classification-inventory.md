@@ -47,9 +47,9 @@ Active WordPress state:
 - Active global styles row:
   `wp-global-styles-protestsandsuffragettes-standalone` (`ID 5256`)
 - Active navigation rows include:
-  - `pns-primary-navigation` (`ID 1035`)
-  - `pns-footer-navigation` (`ID 1032`)
-  - `pns-banner-cta-navigation` (`ID 5259`)
+    - `pns-primary-navigation` (`ID 1035`)
+    - `pns-footer-navigation` (`ID 1032`)
+    - `pns-banner-cta-navigation` (`ID 5259`)
 - DB-backed template and pattern rows are present for active templates,
   template parts, and synced blocks, so selector narrowing must treat saved
   classes and block-support output as DB-backed risk.

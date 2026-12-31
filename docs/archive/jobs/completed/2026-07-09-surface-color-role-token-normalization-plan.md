@@ -24,8 +24,8 @@ redefining them independently.
 - `docs/jobs/2026-07-09-public-token-candidates-normalization-plan.md`
 - Grayscale ladder migration and DB refresh from Dex parent `k8yd3l0x`.
 - Completed light/dark surface history:
-  - `docs/jobs/__completed/2026-07-04-light-surface-theme-extraction-plan.md`
-  - `docs/jobs/__completed/2026-07-05-dark-surface-mitigation-plan.md`
+    - `docs/jobs/__completed/2026-07-04-light-surface-theme-extraction-plan.md`
+    - `docs/jobs/__completed/2026-07-05-dark-surface-mitigation-plan.md`
 
 ## Related Work
 
@@ -52,13 +52,13 @@ Current surface/color role ownership is split across:
 - `theme.json` palette colors and hidden `settings.custom.color` values;
 - `styles/shared/settings.css` private brand aliases;
 - `styles/components/section-theme.css` surface variables:
-  - `--pns-surface-text`
-  - `--pns-surface-heading`
-  - `--pns-surface-button-background`
-  - `--pns-surface-button-color`
-  - `--pns-surface-button-shadow`
-  - `--pns-surface-text-action-color`
-  - `--pns-section-*` aliases
+    - `--pns-surface-text`
+    - `--pns-surface-heading`
+    - `--pns-surface-button-background`
+    - `--pns-surface-button-color`
+    - `--pns-surface-button-shadow`
+    - `--pns-surface-text-action-color`
+    - `--pns-section-*` aliases
 - `styles/components/light-surface.css`;
 - `styles/components/buttons.css`;
 - vendor adapters such as Ecwid and EmailOctopus.
@@ -83,23 +83,23 @@ Follow-up evidence from the surface-role implementation:
 Use three layers:
 
 1. **Palette tokens**
-   - Raw author-facing color choices.
-   - Examples: brand colors and the neutral ladder.
-   - Stored in `settings.color.palette`.
+    - Raw author-facing color choices.
+    - Examples: brand colors and the neutral ladder.
+    - Stored in `settings.color.palette`.
 
 2. **Semantic role tokens**
-   - Reusable site-wide roles derived from palette tokens.
-   - Examples: default surface background, default text, muted text, link text,
-     separator border, inverse surface text, default button background, default
-     button shadow.
-   - Stored in a documented token layer, preferably `theme.json`
-     `settings.custom.color` only when the role is truly reusable.
+    - Reusable site-wide roles derived from palette tokens.
+    - Examples: default surface background, default text, muted text, link text,
+      separator border, inverse surface text, default button background, default
+      button shadow.
+    - Stored in a documented token layer, preferably `theme.json`
+      `settings.custom.color` only when the role is truly reusable.
 
 3. **Component-local aliases**
-   - CSS variables that express a component API or state.
-   - Examples: section current text, section current button background, vendor
-     storefront bridge variables.
-   - Stored near the owning CSS and derived from palette or semantic roles.
+    - CSS variables that express a component API or state.
+    - Examples: section current text, section current button background, vendor
+      storefront bridge variables.
+    - Stored near the owning CSS and derived from palette or semantic roles.
 
 ## Proposed Role Candidates
 
@@ -137,20 +137,20 @@ Accepted direction:
 Implementation decision:
 
 - Landed role names:
-  - `color.text.default`
-  - `color.text.heading`
-  - `color.text.muted`
-  - `color.text.inverse`
-  - `color.link.default`
-  - `color.link.hover`
-  - `color.surface.default`
-  - `color.surface.muted`
-  - `color.border.subtle`
-  - `color.button.background`
-  - `color.button.text`
-  - `color.button.shadow`
-  - `color.button.inverse-background`
-  - `color.button.inverse-text`
+    - `color.text.default`
+    - `color.text.heading`
+    - `color.text.muted`
+    - `color.text.inverse`
+    - `color.link.default`
+    - `color.link.hover`
+    - `color.surface.default`
+    - `color.surface.muted`
+    - `color.border.subtle`
+    - `color.button.background`
+    - `color.button.text`
+    - `color.button.shadow`
+    - `color.button.inverse-background`
+    - `color.button.inverse-text`
 - `color.surface.inverse` was deliberately not added in this pass because no
   source CSS consumed it. Inverse surface behavior currently means explicit dark
   background classes set inverse text/button roles; they do not need a fake
@@ -223,17 +223,17 @@ Current decision:
 - Keep WordPress default gradient and duotone presets disabled; expose only
   PNS-owned presets.
 - Base all future presets on the current public palette:
-  - `neutral-0`
-  - `neutral-50`
-  - `neutral-200`
-  - `neutral-700`
-  - `neutral-800`
-  - `neutral-950`
-  - `brand-purple`
-  - `deep-purple`
-  - `red`
-  - `accent-mint`
-  - `brand-yellow`
+    - `neutral-0`
+    - `neutral-50`
+    - `neutral-200`
+    - `neutral-700`
+    - `neutral-800`
+    - `neutral-950`
+    - `brand-purple`
+    - `deep-purple`
+    - `red`
+    - `accent-mint`
+    - `brand-yellow`
 - Do not expose semantic role tokens as editor gradient/duotone choices; the
   editor should expose palette-based visual choices.
 
@@ -268,11 +268,11 @@ Landing requirements:
 ### 7. Update Style Guide
 
 - Expand the Color Tokens section:
-  - brand palette;
-  - neutral ladder;
-  - semantic surface/color roles;
-  - gradient and duotone presets once they exist;
-  - vendor adapter notes.
+    - brand palette;
+    - neutral ladder;
+    - semantic surface/color roles;
+    - gradient and duotone presets once they exist;
+    - vendor adapter notes.
 - The style guide should make clear which tokens are editor-selectable palette
   values and which are theme role tokens.
 

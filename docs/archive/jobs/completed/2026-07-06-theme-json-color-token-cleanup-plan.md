@@ -51,12 +51,12 @@ The cleanup needs one source-of-truth rule before values are removed:
 ## In Scope
 
 - Audit and migrate color references in:
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/theme.json`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/templates/`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/parts/`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/`
-  - synced-pattern source files, if present.
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/theme.json`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/templates/`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/parts/`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/`
+    - synced-pattern source files, if present.
 - Reconfirm saved DB content before implementation.
 - Migrate live/current DB records only when source cleanup would otherwise
   strand serialized retired slugs.
@@ -121,62 +121,62 @@ content are DB-backed.
 
 Record these decisions before editing source:
 
-| Decision | Expected direction |
-| --- | --- |
-| Main purple | Prefer `brand-purple`; migrate/remove `background` if fresh scans confirm safety. |
-| Mint accent | Prefer `accent-mint`; migrate/remove `tertiary`. |
-| White/light text | Decide whether `foreground` or `white` is the author-facing slug; avoid duplicate names for the same author intent. |
-| Body background | Use the canonical brand surface token directly; do not keep a misleading generic `background` slug just for body color. |
-| Separator color | Either keep a real semantic custom token or point separator CSS to a canonical palette/private alias. |
-| Buttons | `theme.json` exposes honest defaults; component CSS owns the PNS button treatment and states. |
-| Navigation | `theme.json` owns basic nav text defaults; component CSS owns drawer, submenu, hover, marker, and responsive behavior. |
-| Sections/surfaces | Section and light-surface CSS can own derived roles, but all roles must point to canonical tokens. |
+| Decision          | Expected direction                                                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Main purple       | Prefer `brand-purple`; migrate/remove `background` if fresh scans confirm safety.                                       |
+| Mint accent       | Prefer `accent-mint`; migrate/remove `tertiary`.                                                                        |
+| White/light text  | Decide whether `foreground` or `white` is the author-facing slug; avoid duplicate names for the same author intent.     |
+| Body background   | Use the canonical brand surface token directly; do not keep a misleading generic `background` slug just for body color. |
+| Separator color   | Either keep a real semantic custom token or point separator CSS to a canonical palette/private alias.                   |
+| Buttons           | `theme.json` exposes honest defaults; component CSS owns the PNS button treatment and states.                           |
+| Navigation        | `theme.json` owns basic nav text defaults; component CSS owns drawer, submenu, hover, marker, and responsive behavior.  |
+| Sections/surfaces | Section and light-surface CSS can own derived roles, but all roles must point to canonical tokens.                      |
 
 ## Execution Phases
 
 1. Reconfirm live state.
-   - Confirm active theme is `protestsandsuffragettes-standalone`.
-   - Reconfirm active standalone `wp_global_styles`.
-   - Scan filesystem and scoped DB rows for `background`, `tertiary`,
-     `brand-purple`, `accent-mint`, `foreground`, and `white`.
-   - Export DB rollback files before mutation.
+    - Confirm active theme is `protestsandsuffragettes-standalone`.
+    - Reconfirm active standalone `wp_global_styles`.
+    - Scan filesystem and scoped DB rows for `background`, `tertiary`,
+      `brand-purple`, `accent-mint`, `foreground`, and `white`.
+    - Export DB rollback files before mutation.
 
 2. Lock the canonical map.
-   - Create a slug migration table with old slug, new slug, token type,
-     source hits, DB hits, and removal gate.
-   - Decide `foreground` versus `white`.
-   - Decide whether any existing custom color such as `primary`, `secondary`,
-     or separator-related values remains a real semantic custom token.
+    - Create a slug migration table with old slug, new slug, token type,
+      source hits, DB hits, and removal gate.
+    - Decide `foreground` versus `white`.
+    - Decide whether any existing custom color such as `primary`, `secondary`,
+      or separator-related values remains a real semantic custom token.
 
 3. Migrate source-owned color references.
-   - Update `theme.json` palette/custom color blocks.
-   - Update private aliases in `styles/shared/settings.css`.
-   - Update templates, parts, patterns, synced-pattern source, and tests.
-   - Update button, separator, navigation, section, light-surface, and vendor
-     override references.
+    - Update `theme.json` palette/custom color blocks.
+    - Update private aliases in `styles/shared/settings.css`.
+    - Update templates, parts, patterns, synced-pattern source, and tests.
+    - Update button, separator, navigation, section, light-surface, and vendor
+      override references.
 
 4. Migrate DB-owned serialized content only if required.
-   - Dry-run replacements for current `wp_template`, `wp_template_part`,
-     `wp_block`, and `wp_navigation` records.
-   - Apply sitewide/template/reusable records before ordinary content.
-   - Migrate published pages and Herstories after sitewide records.
-   - Migrate drafts only if they remain useful fixtures or editorial sources.
+    - Dry-run replacements for current `wp_template`, `wp_template_part`,
+      `wp_block`, and `wp_navigation` records.
+    - Apply sitewide/template/reusable records before ordinary content.
+    - Migrate published pages and Herstories after sitewide records.
+    - Migrate drafts only if they remain useful fixtures or editorial sources.
 
 5. Remove compatibility bridges.
-   - Remove retired palette slugs from `theme.json`.
-   - Remove compatibility CSS for retired classes such as
-     `has-background-background-color` or `has-tertiary-color` after live scans
-     are clean.
-   - Remove private aliases that only existed to bridge old slugs.
+    - Remove retired palette slugs from `theme.json`.
+    - Remove compatibility CSS for retired classes such as
+      `has-background-background-color` or `has-tertiary-color` after live scans
+      are clean.
+    - Remove private aliases that only existed to bridge old slugs.
 
 6. Validate.
-   - Run `pnpm compile:css`.
-   - Run the relevant CSS lint or focused CSS gate.
-   - Run source scans proving removed slugs are gone.
-   - Run WP-CLI DB scans proving removed slugs have no live/current hits.
-   - Run focused visual/computed checks for home, footer, light surfaces,
-     Herstories stats, navigation, buttons, and separators.
-   - Run the full visual suite before closing `sodx2jk4`.
+    - Run `pnpm compile:css`.
+    - Run the relevant CSS lint or focused CSS gate.
+    - Run source scans proving removed slugs are gone.
+    - Run WP-CLI DB scans proving removed slugs have no live/current hits.
+    - Run focused visual/computed checks for home, footer, light surfaces,
+      Herstories stats, navigation, buttons, and separators.
+    - Run the full visual suite before closing `sodx2jk4`.
 
 ## Done When
 
@@ -199,8 +199,8 @@ bridges.
 - Exported DB backup before mutation:
   `docs/jobs/color-token-db-backups/20260706-before-palette-token-canonicalization.sql`.
 - Canonical map:
-  - `background` -> `brand-purple`
-  - `tertiary` -> `accent-mint`
+    - `background` -> `brand-purple`
+    - `tertiary` -> `accent-mint`
 - Removed the public `background` and `tertiary` palette slugs from
   `theme.json`.
 - Kept canonical `brand-purple` at the accepted rendered purple `#3D207E` so

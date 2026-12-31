@@ -71,6 +71,14 @@
 	display: none;
 }
 
+.pns-archive-card > .wp-block-post-featured-image,
+.pns-archive-card > .wp-block-post-featured-image :is(a, img) {
+	/* Owner: archive-cards.css. External pressure: persisted Query Loop copies can retain the former inline auto ratio and 200px height after the code-owned card pattern changes. */
+	aspect-ratio: 4 / 3 !important;
+	block-size: auto !important;
+	height: auto !important;
+}
+
 .pns-featured-post
 	.pns-split-section__media-column
 	.wp-block-post-featured-image {
@@ -84,14 +92,6 @@
 	figcaption:not(.has-text-color) {
 	/* Owner: archive-cards.css. External pressure: the unlayered light-surface fallback otherwise gives a dark caption text over Core's dark translucent image overlay. Removal gate: delete when the featured-image block owns an accessible overlay-caption colour. */
 	color: var(--wp--preset--color--neutral-0);
-}
-
-.pns-archive-card > .wp-block-post-featured-image,
-.pns-archive-card > .wp-block-post-featured-image :is(a, img) {
-	/* Owner: archive-cards.css. External pressure: persisted Query Loop copies can retain the former inline auto ratio and 200px height after the code-owned card pattern changes. */
-	aspect-ratio: 4 / 3 !important;
-	block-size: auto !important;
-	height: auto !important;
 }
 
 .pns-archive-card > .pns-post-card__meta > * + *::before,

@@ -57,35 +57,35 @@ Actions:
 1. Settle or intentionally carry forward the current dirty worktree.
 2. Create a dedicated branch:
 
-   ```bash
-   git switch -c theme/standalone-pns-migration
-   ```
+    ```bash
+    git switch -c theme/standalone-pns-migration
+    ```
 
 3. Confirm active theme state:
 
-   ```bash
-   wp option get stylesheet
-   wp option get template
-   wp theme list --status=active
-   ```
+    ```bash
+    wp option get stylesheet
+    wp option get template
+    wp theme list --status=active
+    ```
 
 4. Compile current child-theme CSS:
 
-   ```bash
-   pnpm --dir app/public/wp-content/themes/protestsandsuffragettes compile:css
-   ```
+    ```bash
+    pnpm --dir app/public/wp-content/themes/protestsandsuffragettes compile:css
+    ```
 
 5. Run the current visual suite against `http://localhost:10008`:
 
-   ```bash
-   pnpm --dir app/public/wp-content/themes/protestsandsuffragettes test:visual
-   ```
+    ```bash
+    pnpm --dir app/public/wp-content/themes/protestsandsuffragettes test:visual
+    ```
 
 6. Record baseline CSS metrics:
 
-   ```bash
-   pnpm --dir app/public/wp-content/themes/protestsandsuffragettes analyze:css
-   ```
+    ```bash
+    pnpm --dir app/public/wp-content/themes/protestsandsuffragettes analyze:css
+    ```
 
 Exit criteria:
 
@@ -104,58 +104,58 @@ Actions:
 
 1. Discover Site Editor records before exporting individual IDs:
 
-   ```bash
-   wp post list --post_type=wp_template,wp_template_part,wp_global_styles,wp_navigation --post_status=any --fields=ID,post_type,post_name,post_title,post_status --format=table
-   ```
+    ```bash
+    wp post list --post_type=wp_template,wp_template_part,wp_global_styles,wp_navigation --post_status=any --fields=ID,post_type,post_name,post_title,post_status --format=table
+    ```
 
 2. Record which theme slug owns each template, template part, and global style
    record. Site Editor records are scoped through the `wp_theme` taxonomy, so
    `protestsandsuffragettes` records will not automatically belong to a new
    standalone theme slug:
 
-   ```bash
-   wp post term list <record-id> wp_theme --format=json
-   ```
+    ```bash
+    wp post term list <record-id> wp_theme --format=json
+    ```
 
 3. Capture source content for the child-owned template records discovered above.
    The IDs below were observed on 2026-06-22, but should be rediscovered before
    use:
 
-   ```bash
-   wp post get <header-template-part-id> --field=post_content
-   wp post get <footer-template-part-id> --field=post_content
-   wp post get <contact-form-template-part-id> --field=post_content
-   wp post get <page-template-id> --field=post_content
-   wp post get <home-template-id> --field=post_content
-   wp post get <404-template-id> --field=post_content
-   wp post get <custom-page-template-id> --field=post_content
-   ```
+    ```bash
+    wp post get <header-template-part-id> --field=post_content
+    wp post get <footer-template-part-id> --field=post_content
+    wp post get <contact-form-template-part-id> --field=post_content
+    wp post get <page-template-id> --field=post_content
+    wp post get <home-template-id> --field=post_content
+    wp post get <404-template-id> --field=post_content
+    wp post get <custom-page-template-id> --field=post_content
+    ```
 
-   Observed records from the initial audit:
+    Observed records from the initial audit:
 
-   | Type | IDs |
-   | --- | --- |
-   | `wp_template_part` | `1027` header, `1026` footer, `4666` contact form |
-   | `wp_template` | `1028` page, `1029` home, `3164` 404, `4689` page-no-contact-form, `4693` education-pack-giveaway |
-   | `wp_global_styles` | `1030` for `protestsandsuffragettes` |
-   | `wp_navigation` | `1035` top nav, `1032` footer nav |
+    | Type               | IDs                                                                                               |
+    | ------------------ | ------------------------------------------------------------------------------------------------- |
+    | `wp_template_part` | `1027` header, `1026` footer, `4666` contact form                                                 |
+    | `wp_template`      | `1028` page, `1029` home, `3164` 404, `4689` page-no-contact-form, `4693` education-pack-giveaway |
+    | `wp_global_styles` | `1030` for `protestsandsuffragettes`                                                              |
+    | `wp_navigation`    | `1035` top nav, `1032` footer nav                                                                 |
 
 4. Capture global styles and theme mods:
 
-   ```bash
-   wp post get <protestsandsuffragettes-global-styles-id> --field=post_content
-   wp option get theme_mods_protestsandsuffragettes --format=json
-   ```
+    ```bash
+    wp post get <protestsandsuffragettes-global-styles-id> --field=post_content
+    wp option get theme_mods_protestsandsuffragettes --format=json
+    ```
 
 5. Confirm plugin-owned dynamic block dependencies from
    `docs/2026-06-22-custom-blocks-patterns-audit.md`, especially:
 
-   - `epico/dynamic-year-block`
-   - `ecwid/store-block`
-   - `ecwid/product-block`
-   - `ec-store/minicart`
-   - `jetpack/slideshow`
-   - EmailOctopus shortcode/form markup
+    - `epico/dynamic-year-block`
+    - `ecwid/store-block`
+    - `ecwid/product-block`
+    - `ec-store/minicart`
+    - `jetpack/slideshow`
+    - EmailOctopus shortcode/form markup
 
 Exit criteria:
 
@@ -173,31 +173,31 @@ Actions:
 1. Add the new theme directory.
 2. Copy project-owned assets and tooling from the child theme:
 
-   ```text
-   fonts/
-   styles/
-   scripts/
-   tests/
-   package.json
-   pnpm-lock.yaml
-   pnpm-workspace.yaml
-   playwright.config.ts
-   .stylelintrc.json
-   .prettierignore
-   theme.json
-   ```
+    ```text
+    fonts/
+    styles/
+    scripts/
+    tests/
+    package.json
+    pnpm-lock.yaml
+    pnpm-workspace.yaml
+    playwright.config.ts
+    .stylelintrc.json
+    .prettierignore
+    theme.json
+    ```
 
 3. Create a standalone `style.css` theme header without `Template: estory`.
 4. Add the required minimal `index.php`.
 5. Add a standalone `functions.php` that owns:
 
-   - block style support
-   - editor style support
-   - frontend CSS enqueue
-   - editor CSS enqueue
-   - child-theme image sizes
-   - Ecwid render cleanup
-   - Gutenberg block blacklist
+    - block style support
+    - editor style support
+    - frontend CSS enqueue
+    - editor CSS enqueue
+    - child-theme image sizes
+    - Ecwid render cleanup
+    - Gutenberg block blacklist
 
 6. Update `.gitignore` allowlists so the new standalone theme path is tracked
    without tracking WordPress core, uploads, caches, parent themes, or plugins.
@@ -219,37 +219,37 @@ Actions:
 
 1. Copy existing child disk templates into the new theme:
 
-   ```text
-   templates/home.html
-   templates/archive.html
-   templates/search.html
-   templates/single.html
-   ```
+    ```text
+    templates/home.html
+    templates/archive.html
+    templates/search.html
+    templates/single.html
+    ```
 
 2. Export child-owned database templates into files:
 
-   ```text
-   templates/page.html
-   templates/404.html
-   templates/page-no-contact-form.html
-   templates/education-pack-giveaway-2.html
-   ```
+    ```text
+    templates/page.html
+    templates/404.html
+    templates/page-no-contact-form.html
+    templates/education-pack-giveaway-2.html
+    ```
 
 3. Export child-owned database template parts into files:
 
-   ```text
-   parts/header.html
-   parts/footer.html
-   parts/contact-form-octopus-tempate-part.html
-   ```
+    ```text
+    parts/header.html
+    parts/footer.html
+    parts/contact-form-octopus-tempate-part.html
+    ```
 
 4. Decide whether `home` should come from the existing child disk template or
    the database template. If they match, prefer the disk version.
 5. Add missing standalone fallbacks so no parent template is required:
 
-   ```text
-   templates/index.html
-   ```
+    ```text
+    templates/index.html
+    ```
 
 6. Remove `theme:"protestsandsuffragettes"` references inside new theme files
    where WordPress can resolve local parts by slug.
@@ -273,24 +273,24 @@ Actions:
 
 1. Recreate only the needed parent setup in the standalone theme:
 
-   - `add_theme_support( 'wp-block-styles' )`
-   - `add_theme_support( 'editor-styles' )`
-   - project-owned editor style registration
+    - `add_theme_support( 'wp-block-styles' )`
+    - `add_theme_support( 'editor-styles' )`
+    - project-owned editor style registration
 
 2. Do not carry forward ThemeGrill admin welcome/demo-importer behavior.
 3. Do not carry forward parent DM Sans/Marcellus font preloads unless a visual
    check proves they are still needed.
 4. Replace compatibility font-token aliases only where content still needs them:
 
-   - keep `dm-sans` mapped to Libre Franklin during parity
-   - keep `marcellus` mapped to Rubik during parity
-   - remove or rename after rendered content no longer references them
+    - keep `dm-sans` mapped to Libre Franklin during parity
+    - keep `marcellus` mapped to Rubik during parity
+    - remove or rename after rendered content no longer references them
 
 5. Replace remaining `estory` class coupling:
 
-   - rename `estory-comment` in `single.html`
-   - either port required styles into project-owned selectors or remove dead
-     parent-class styling
+    - rename `estory-comment` in `single.html`
+    - either port required styles into project-owned selectors or remove dead
+      parent-class styling
 
 Exit criteria:
 
@@ -308,37 +308,37 @@ Actions:
 
 1. Compile CSS in the new theme:
 
-   ```bash
-   pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone compile:css
-   ```
+    ```bash
+    pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone compile:css
+    ```
 
 2. Activate the new theme locally:
 
-   ```bash
-   wp theme activate protestsandsuffragettes-standalone
-   ```
+    ```bash
+    wp theme activate protestsandsuffragettes-standalone
+    ```
 
 3. Confirm active state:
 
-   ```bash
-   wp option get stylesheet
-   wp option get template
-   wp theme list --status=active
-   ```
+    ```bash
+    wp option get stylesheet
+    wp option get template
+    wp theme list --status=active
+    ```
 
 4. Smoke-check core frontend routes in the browser:
 
-   - `/`
-   - `/herstories/mary-barbour/`
-   - `/shop/`
-   - `/educational-resources/`
-   - `/not-a-real-page-for-404-check/`
+    - `/`
+    - `/herstories/mary-barbour/`
+    - `/shop/`
+    - `/educational-resources/`
+    - `/not-a-real-page-for-404-check/`
 
 5. If activation breaks the site, immediately roll back:
 
-   ```bash
-   wp theme activate protestsandsuffragettes
-   ```
+    ```bash
+    wp theme activate protestsandsuffragettes
+    ```
 
 Exit criteria:
 
@@ -356,27 +356,27 @@ Actions:
 
 1. Run the existing visual suite from the new theme:
 
-   ```bash
-   pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual
-   ```
+    ```bash
+    pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual
+    ```
 
 2. If tests fail, inspect the report:
 
-   ```bash
-   pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual:report
-   ```
+    ```bash
+    pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual:report
+    ```
 
 3. For unintended differences, fix the new theme and rerun.
 4. For intentional differences, document the reason before any snapshot update.
 5. Add or extend visual coverage before migration is considered complete:
 
-   - home page
-   - Mary Barbour herstory page
-   - shop page with Ecwid output
-   - page template with footer contact form
-   - news archive/search route
-   - 404 route
-   - mobile navigation open state
+    - home page
+    - Mary Barbour herstory page
+    - shop page with Ecwid output
+    - page template with footer contact form
+    - news archive/search route
+    - 404 route
+    - mobile navigation open state
 
 Exit criteria:
 
@@ -401,9 +401,9 @@ Actions:
    batches.
 4. Use Wallace metrics to track whether cleanup is reducing size and complexity:
 
-   ```bash
-   pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone analyze:css
-   ```
+    ```bash
+    pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone analyze:css
+    ```
 
 Exit criteria:
 
@@ -422,25 +422,25 @@ Actions:
 1. Confirm the new theme is active and stable locally.
 2. Run final checks:
 
-   ```bash
-   pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone check
-   pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual
-   ```
+    ```bash
+    pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone check
+    pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual
+    ```
 
 3. Confirm WordPress active state:
 
-   ```bash
-   wp theme list --status=active
-   wp option get stylesheet
-   wp option get template
-   ```
+    ```bash
+    wp theme list --status=active
+    wp option get stylesheet
+    wp option get template
+    ```
 
 4. Decide whether to:
 
-   - keep both themes in the repo temporarily
-   - rename the standalone theme directory after cutover
-   - leave old child/parent themes on disk as rollback only
-   - remove old child theme from tracked scope in a later cleanup branch
+    - keep both themes in the repo temporarily
+    - rename the standalone theme directory after cutover
+    - leave old child/parent themes on disk as rollback only
+    - remove old child theme from tracked scope in a later cleanup branch
 
 Exit criteria:
 
@@ -470,15 +470,15 @@ are only valid when the visual change is intentional and documented.
 
 ## Key Risks
 
-| Risk | Mitigation |
-| --- | --- |
-| Site Editor templates are database-owned and theme-slug scoped | Export live templates and parts into the new theme before activation. |
-| Parent enqueue currently provides the runtime CSS handle | New standalone theme must enqueue its own frontend/editor CSS directly. |
-| Parent font preloads may still affect perceived rendering | Remove only after visual comparison; keep project font aliases during parity. |
-| Navigation is stored as `wp_navigation` posts | Keep existing navigation refs during parity; code-owned navigation can be a later decision. |
-| Plugin dynamic blocks may fail if plugin state changes | Keep plugin inventory in the test matrix and include shop/slideshow/footer routes. |
-| Generated WordPress classes may change | Replace generated-class selectors after parity with stable theme-scoped selectors. |
-| Old child theme remains tracked while new theme is added | Update `.gitignore` allowlists deliberately and keep commit scope narrow. |
+| Risk                                                           | Mitigation                                                                                  |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Site Editor templates are database-owned and theme-slug scoped | Export live templates and parts into the new theme before activation.                       |
+| Parent enqueue currently provides the runtime CSS handle       | New standalone theme must enqueue its own frontend/editor CSS directly.                     |
+| Parent font preloads may still affect perceived rendering      | Remove only after visual comparison; keep project font aliases during parity.               |
+| Navigation is stored as `wp_navigation` posts                  | Keep existing navigation refs during parity; code-owned navigation can be a later decision. |
+| Plugin dynamic blocks may fail if plugin state changes         | Keep plugin inventory in the test matrix and include shop/slideshow/footer routes.          |
+| Generated WordPress classes may change                         | Replace generated-class selectors after parity with stable theme-scoped selectors.          |
+| Old child theme remains tracked while new theme is added       | Update `.gitignore` allowlists deliberately and keep commit scope narrow.                   |
 
 ## Recommended Commit Slices
 
@@ -581,7 +581,7 @@ Final cutover resolution from 2026-06-24:
 - Footer parity was corrected after screenshot review: the contact separator now
   spans the contact block, footer social links match production services/order,
   and footer navigation uses the production `font-variation-settings: "wght"
-  600` rhythm.
+600` rhythm.
 - Mobile visual baselines were intentionally updated for the footer content and
   rhythm changes.
 - Final standalone visual gate: elevated Playwright suite passed 39/39.

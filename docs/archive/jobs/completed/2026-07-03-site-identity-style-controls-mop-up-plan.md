@@ -422,42 +422,40 @@ Acceptance checks:
 Result, 2026-07-06:
 
 - Live WP-CLI state confirmed:
-  - `stylesheet` and `template` are both
-    `protestsandsuffragettes-standalone`.
-  - Site Logo and Site Icon both point at attachment `1052`.
-  - Site Title is `Protests & Suffragettes`.
-  - Tagline remains populated as site metadata:
-    `A creative project & new social enterprise led by a team of artists,
-activists, & local historians working to recover and re-voice the histories
-of women activists in Scotland.`
-  - Front page mode is `page`, with page `49` as the front page.
-  - Standalone `wp_global_styles` row `5256` is minimal:
-    `{"version":3,"isGlobalStylesUserThemeJSON":true}`.
-  - Saved template/template-part rows were recorded; Blog Home `6186` and
-    Search Results `6221` were already resynced during the `5koa559i` closeout
-    after invalid saved serialization was found.
+    - `stylesheet` and `template` are both
+      `protestsandsuffragettes-standalone`.
+    - Site Logo and Site Icon both point at attachment `1052`.
+    - Site Title is `Protests & Suffragettes`.
+    - Tagline remains populated as site metadata:
+      `A creative project & new social enterprise led by a team of artists, activists, & local historians working to recover and re-voice the histories of women activists in Scotland.`
+    - Front page mode is `page`, with page `49` as the front page.
+    - Standalone `wp_global_styles` row `5256` is minimal:
+      `{"version":3,"isGlobalStylesUserThemeJSON":true}`.
+    - Saved template/template-part rows were recorded; Blog Home `6186` and
+      Search Results `6221` were already resynced during the `5koa559i` closeout
+      after invalid saved serialization was found.
 - Site Identity behavior remains intentional:
-  - header/footer chrome renders logo-only;
-  - Site Title and Tagline stay available as core metadata and for deliberate
-    future `core/site-title` / `core/site-tagline` placement;
-  - title/tagline are not added to header/footer by default.
+    - header/footer chrome renders logo-only;
+    - Site Title and Tagline stay available as core metadata and for deliberate
+      future `core/site-title` / `core/site-tagline` placement;
+    - title/tagline are not added to header/footer by default.
 - Supported style-control contract remains:
-  - paragraphs, headings, links, buttons, navigation, spacing, palette choices,
-    and light/dark surfaces are wired where the theme explicitly supports them;
-  - captions stay core-compatible until a formal PNS caption design exists;
-  - `core/image` styling remains registered as block-scoped CSS, not imported
-    bundle CSS;
-  - fixed PNS layout components and vendor/runtime output remain scoped CSS or
-    vendor override territory rather than generic Global Styles controls.
+    - paragraphs, headings, links, buttons, navigation, spacing, palette choices,
+      and light/dark surfaces are wired where the theme explicitly supports them;
+    - captions stay core-compatible until a formal PNS caption design exists;
+    - `core/image` styling remains registered as block-scoped CSS, not imported
+      bundle CSS;
+    - fixed PNS layout components and vendor/runtime output remain scoped CSS or
+      vendor override territory rather than generic Global Styles controls.
 - Validation passed:
-  - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone run check`
-  - Block-template validation for 16 files.
-  - Editor suite: `8/8` passed in `5koa559i`.
-  - Focused frontend parity gate: `18/18` passed across desktop, tablet, and
-    mobile for readable buttons, PNS dark section inversion, captions,
-    navigation controls, header logo positioning, and logo-only Site Identity.
-  - Full visual suite from the final parent closeout passed `235` with `2`
-    expected skips.
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone run check`
+    - Block-template validation for 16 files.
+    - Editor suite: `8/8` passed in `5koa559i`.
+    - Focused frontend parity gate: `18/18` passed across desktop, tablet, and
+      mobile for readable buttons, PNS dark section inversion, captions,
+      navigation controls, header logo positioning, and logo-only Site Identity.
+    - Full visual suite from the final parent closeout passed `235` with `2`
+      expected skips.
 
 No source edits or snapshot refresh were required for this phase.
 

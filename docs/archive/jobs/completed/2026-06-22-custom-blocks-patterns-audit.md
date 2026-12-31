@@ -142,13 +142,13 @@ These live in the WordPress database as `wp_block` posts.
 
 Observed `core/block` references:
 
-| Referenced `wp_block` ID | Title                             | Observed use count | Notes                                                                                                                                                                      |
-| -----------------------: | --------------------------------- | -----------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Referenced `wp_block` ID | Title                             | Observed use count | Notes                                                                                                                                                                                                      |
+| -----------------------: | --------------------------------- | -----------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |                   `1509` | `Shop Intro`                      |                 12 | Used on multiple published pages, including the home page, ArtWorks, Herstories, Educational Resources, Glasgow Herstory Workshops, Workshop, Education Pack Giveaway, and the Mary Barbour template page. |
-|                   `1494` | `Connect Social`                  |                  2 | Used in the Page template and one private test page.                                                                                                                       |
-|                   `1504` | `Read all about it`               |                  3 | Used in draft/test content.                                                                                                                                                |
-|                   `3816` | `Shop Intro (Using Ecwid Blocks)` |                  1 | Used on `Store BLOCK TEST`.                                                                                                                                                |
-|                   `1391` | missing                           |                  6 | Stale reference in draft activist/template pages. The referenced `wp_block` no longer exists.                                                                              |
+|                   `1494` | `Connect Social`                  |                  2 | Used in the Page template and one private test page.                                                                                                                                                       |
+|                   `1504` | `Read all about it`               |                  3 | Used in draft/test content.                                                                                                                                                                                |
+|                   `3816` | `Shop Intro (Using Ecwid Blocks)` |                  1 | Used on `Store BLOCK TEST`.                                                                                                                                                                                |
+|                   `1391` | missing                           |                  6 | Stale reference in draft activist/template pages. The referenced `wp_block` no longer exists.                                                                                                              |
 
 ## BlockMeister Patterns
 
@@ -300,35 +300,35 @@ BlockMeister set that still needs explicit adoption or retention decisions.
 
 Allowed registered starter patterns:
 
-| Slug                             | Title                             | Category                | Source of truth                                                                                                  |
-| -------------------------------- | --------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `pns/welcome-header`             | `PNS - Welcome Header`            | `pns-layout`            | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/welcome-header.php`                    |
-| `pns/blockquote-cover`           | `PNS - Blockquote Cover`          | `pns-quotes`            | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/blockquote-cover.php`                  |
-| `pns/blockquote-with-red-line`   | `PNS - Blockquote With Red Line`  | `pns-quotes`            | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/blockquote-with-red-line.php`          |
-| `pns/basic-centred-content`      | `PNS - Basic Centred Content`     | `pns-layout`            | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/basic-centred-content.php`             |
-| `pns/suffragette-stats`          | `PNS - Suffragette Stats`         | `pns-layout`            | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/suffragette-stats.php`                 |
-| `pns/previous-next`              | `PNS - Previous Next`             | `pns-layout`            | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/previous-next.php`                     |
-| `pns/two-columns`                | `PNS - Two Columns`               | `pns-layout`            | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/two-columns.php`                       |
-| `pns/activist-hero`              | `PNS - Activist Hero`             | `pns-herstories`        | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/activist-hero.php`                     |
-| `pns/activist-text-media`        | `PNS - Activist Text and Media`   | `pns-herstories`        | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/activist-text-media.php`               |
-| `pns/activist-facts`             | `PNS - Activist Facts`            | `pns-herstories`        | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/activist-facts.php`                    |
-| `pns/activist-image-strip`       | `PNS - Activist Image Strip`      | `pns-herstories`        | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/activist-image-strip.php`              |
+| Slug                           | Title                            | Category         | Source of truth                                                                                         |
+| ------------------------------ | -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------- |
+| `pns/welcome-header`           | `PNS - Welcome Header`           | `pns-layout`     | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/welcome-header.php`           |
+| `pns/blockquote-cover`         | `PNS - Blockquote Cover`         | `pns-quotes`     | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/blockquote-cover.php`         |
+| `pns/blockquote-with-red-line` | `PNS - Blockquote With Red Line` | `pns-quotes`     | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/blockquote-with-red-line.php` |
+| `pns/basic-centred-content`    | `PNS - Basic Centred Content`    | `pns-layout`     | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/basic-centred-content.php`    |
+| `pns/suffragette-stats`        | `PNS - Suffragette Stats`        | `pns-layout`     | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/suffragette-stats.php`        |
+| `pns/previous-next`            | `PNS - Previous Next`            | `pns-layout`     | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/previous-next.php`            |
+| `pns/two-columns`              | `PNS - Two Columns`              | `pns-layout`     | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/two-columns.php`              |
+| `pns/activist-hero`            | `PNS - Activist Hero`            | `pns-herstories` | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/activist-hero.php`            |
+| `pns/activist-text-media`      | `PNS - Activist Text and Media`  | `pns-herstories` | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/activist-text-media.php`      |
+| `pns/activist-facts`           | `PNS - Activist Facts`           | `pns-herstories` | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/activist-facts.php`           |
+| `pns/activist-image-strip`     | `PNS - Activist Image Strip`     | `pns-herstories` | `app/public/wp-content/themes/protestsandsuffragettes-standalone/patterns/activist-image-strip.php`     |
 
 Transitional BlockMeister starter patterns:
 
-| Slug                                    | Title                                  | Category                    | Current source of truth          |
-| --------------------------------------- | -------------------------------------- | --------------------------- | -------------------------------- |
-| `/mary-barbour-template-page-june2023`  | `Mary Barbour TEMPLATE PAGE -- June2023` | `default`                   | DB `blockmeister_pattern #3227`  |
-| `/footer-w-nav`                         | `Footer w/nav`                         | `default`                   | DB `blockmeister_pattern #2850`  |
-| `/header-w-nav`                         | `Header w/nav`                         | `default`                   | DB `blockmeister_pattern #2848`  |
+| Slug                                   | Title                                    | Category  | Current source of truth         |
+| -------------------------------------- | ---------------------------------------- | --------- | ------------------------------- |
+| `/mary-barbour-template-page-june2023` | `Mary Barbour TEMPLATE PAGE -- June2023` | `default` | DB `blockmeister_pattern #3227` |
+| `/footer-w-nav`                        | `Footer w/nav`                           | `default` | DB `blockmeister_pattern #2850` |
+| `/header-w-nav`                        | `Header w/nav`                           | `default` | DB `blockmeister_pattern #2848` |
 
 Allowed registered pattern categories:
 
-| Slug         | Label         | Source of truth                                                                                     |
-| ------------ | ------------- | --------------------------------------------------------------------------------------------------- |
-| `pns-layout` | `PNS Layouts` | `app/public/wp-content/themes/protestsandsuffragettes-standalone/inc/patterns.php`                  |
-| `pns-quotes` | `PNS Quotes`  | `app/public/wp-content/themes/protestsandsuffragettes-standalone/inc/patterns.php`                  |
-| `default`    | `Protests and Suffragettes` | DB BlockMeister `pattern_category` term for unresolved transition items                 |
+| Slug         | Label                       | Source of truth                                                                    |
+| ------------ | --------------------------- | ---------------------------------------------------------------------------------- |
+| `pns-layout` | `PNS Layouts`               | `app/public/wp-content/themes/protestsandsuffragettes-standalone/inc/patterns.php` |
+| `pns-quotes` | `PNS Quotes`                | `app/public/wp-content/themes/protestsandsuffragettes-standalone/inc/patterns.php` |
+| `default`    | `Protests and Suffragettes` | DB BlockMeister `pattern_category` term for unresolved transition items            |
 
 This cleanup removes generic core/plugin starter pattern categories such as
 `Call to action`, `Footers`, `Forms`, `Gallery`, `Headers`, and `Posts` from
@@ -412,19 +412,19 @@ markup.
 
 ## BlockMeister Pattern Migration Triage
 
-| BlockMeister pattern                     | Recommendation                                                                              | Reasoning                                                                                                                                                                                            |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Welcome Header`                         | Move to child-theme code                                                                    | Canonical reusable layout scaffold; good fit for a versioned inserter pattern.                                                                                                                       |
-| `Basic Centred Content`                  | Move to child-theme code after cleanup                                                      | Generic content scaffold; likely stable, but should use neutral starter copy before becoming a canonical coded pattern.                                                                              |
-| `Blockquote Cover`                       | Move to child-theme code                                                                    | Reusable visual layout; simple enough to maintain as code.                                                                                                                                           |
-| `Blockquote with red line`               | Move to child-theme code                                                                    | Site-specific visual convention; better versioned with the child theme.                                                                                                                              |
-| `Two Columns`                            | Moved to child-theme code as `pns/two-columns`                               | Mostly layout scaffold. The coded pattern intentionally replaces the original `jetpack/slideshow` with a core image placeholder to avoid a plugin dependency in the blessed pattern set.              |
-| `Suffragette Stats`                      | Move to child-theme code if this is a recurring page section                                | Appears like a site-specific content module; code is useful if editors reuse the structure.                                                                                                          |
-| `Previous Next`                          | Move to child-theme code if still used as a manual navigation section                       | Reusable section pattern; code it if editors still insert it manually. Consider replacing with query/navigation blocks if the behavior should be automatic.                                          |
-| `Individual Activist Page`               | Converted to assignable template plus smaller `pns-herstories` section patterns             | The original giant BlockMeister page pattern is too large as one inserter item. The coded replacement separates the page template from reusable hero, text/media, facts, and image-strip sections.     |
-| `Mary Barbour TEMPLATE PAGE -- June2023` | Do not move as-is; use only as source material                                              | Looks like a page-specific template snapshot. Fold reusable structure into `Individual Activist Page` instead of preserving a dated duplicate.                                                       |
-| `Header w/nav`                           | Prefer template part governance over coded inserter pattern                                 | Header structure should usually live as a template part, not as an editor-inserted content pattern.                                                                                                  |
-| `Footer w/nav`                           | Prefer template part governance over coded inserter pattern                                 | Footer structure should usually live as a template part. Current footer also has site-editor state and `epico/dynamic-year-block`.                                                                   |
+| BlockMeister pattern                     | Recommendation                                                                  | Reasoning                                                                                                                                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Welcome Header`                         | Move to child-theme code                                                        | Canonical reusable layout scaffold; good fit for a versioned inserter pattern.                                                                                                                     |
+| `Basic Centred Content`                  | Move to child-theme code after cleanup                                          | Generic content scaffold; likely stable, but should use neutral starter copy before becoming a canonical coded pattern.                                                                            |
+| `Blockquote Cover`                       | Move to child-theme code                                                        | Reusable visual layout; simple enough to maintain as code.                                                                                                                                         |
+| `Blockquote with red line`               | Move to child-theme code                                                        | Site-specific visual convention; better versioned with the child theme.                                                                                                                            |
+| `Two Columns`                            | Moved to child-theme code as `pns/two-columns`                                  | Mostly layout scaffold. The coded pattern intentionally replaces the original `jetpack/slideshow` with a core image placeholder to avoid a plugin dependency in the blessed pattern set.           |
+| `Suffragette Stats`                      | Move to child-theme code if this is a recurring page section                    | Appears like a site-specific content module; code is useful if editors reuse the structure.                                                                                                        |
+| `Previous Next`                          | Move to child-theme code if still used as a manual navigation section           | Reusable section pattern; code it if editors still insert it manually. Consider replacing with query/navigation blocks if the behavior should be automatic.                                        |
+| `Individual Activist Page`               | Converted to assignable template plus smaller `pns-herstories` section patterns | The original giant BlockMeister page pattern is too large as one inserter item. The coded replacement separates the page template from reusable hero, text/media, facts, and image-strip sections. |
+| `Mary Barbour TEMPLATE PAGE -- June2023` | Do not move as-is; use only as source material                                  | Looks like a page-specific template snapshot. Fold reusable structure into `Individual Activist Page` instead of preserving a dated duplicate.                                                     |
+| `Header w/nav`                           | Prefer template part governance over coded inserter pattern                     | Header structure should usually live as a template part, not as an editor-inserted content pattern.                                                                                                |
+| `Footer w/nav`                           | Prefer template part governance over coded inserter pattern                     | Footer structure should usually live as a template part. Current footer also has site-editor state and `epico/dynamic-year-block`.                                                                 |
 
 ## Native `wp_block` Migration Triage
 
@@ -483,11 +483,11 @@ markup.
 
 - `wp_block #1509` remains the intentionally synced owner for `Shop Intro`.
 - Current live counts used for extraction closeout are:
-  - `#1509` / `Shop Intro`: 12;
-  - `#1494` / `Connect Social`: 2;
-  - `#1504` / `Read all about it`: 3;
-  - `#3816` / `Shop Intro (Using Ecwid Blocks)`: 1;
-  - `#4654` / `Contact Form (original) (Copy)`: 0.
+    - `#1509` / `Shop Intro`: 12;
+    - `#1494` / `Connect Social`: 2;
+    - `#1504` / `Read all about it`: 3;
+    - `#3816` / `Shop Intro (Using Ecwid Blocks)`: 1;
+    - `#4654` / `Contact Form (original) (Copy)`: 0.
 - Plugin dependency reduction is deferred until a later proof-backed task; the
   live dependency map still includes BlockMeister, Ecwid, Jetpack, Dynamic Year,
   and Animations for Blocks.

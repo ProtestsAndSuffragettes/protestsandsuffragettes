@@ -21,6 +21,7 @@
  * But only when the CTA banner is present.
  */
 .wp-site-blocks:has(.pns-cross-site-banner-cta)
-    > .pns-template-single .entry-content:has(> .ran-video-cover:first-child) {
-    margin-block-start: -2.5em;
+	> .pns-template-single
+	.entry-content:has(> .ran-video-cover:first-child) {
+	margin-block-start: -2.5em;
 }

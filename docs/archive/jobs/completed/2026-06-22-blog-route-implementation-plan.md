@@ -47,9 +47,9 @@ templates.
 - No CSS files were changed for this phase.
 - Local fixture content is seeded by:
 
-  ```bash
-  wp eval-file app/public/wp-content/themes/protestsandsuffragettes/scripts/seed-news-fixtures.php
-  ```
+    ```bash
+    wp eval-file app/public/wp-content/themes/protestsandsuffragettes/scripts/seed-news-fixtures.php
+    ```
 
 - The fixture script is intentionally smaller than the official WordPress Theme
   Test Data import. It is modeled on that project's edge-case coverage, but it
@@ -61,16 +61,16 @@ templates.
 
 Fixture posts:
 
-| Slug | Purpose |
-| --- | --- |
-| `fixture-community-update-with-comments` | Open comments and nested replies |
-| `fixture-very-long-news-title-that-wraps-across-multiple-lines` | Long title wrapping |
-| `fixture-block-coverage-headings-lists-table-buttons` | Common block content |
-| `fixture-no-featured-image` | Listing/single behavior without thumbnail |
-| `fixture-comments-closed` | Closed comments with an existing comment |
-| `fixture-manual-excerpt` | Manual excerpt output |
-| `fixture-category-and-tag-links` | Multiple category/tag links |
-| `fixture-pagination-01` through `fixture-pagination-05` | Pagination coverage |
+| Slug                                                            | Purpose                                   |
+| --------------------------------------------------------------- | ----------------------------------------- |
+| `fixture-community-update-with-comments`                        | Open comments and nested replies          |
+| `fixture-very-long-news-title-that-wraps-across-multiple-lines` | Long title wrapping                       |
+| `fixture-block-coverage-headings-lists-table-buttons`           | Common block content                      |
+| `fixture-no-featured-image`                                     | Listing/single behavior without thumbnail |
+| `fixture-comments-closed`                                       | Closed comments with an existing comment  |
+| `fixture-manual-excerpt`                                        | Manual excerpt output                     |
+| `fixture-category-and-tag-links`                                | Multiple category/tag links               |
+| `fixture-pagination-01` through `fixture-pagination-05`         | Pagination coverage                       |
 
 ## Dex Tracking
 
@@ -102,14 +102,14 @@ Parent task:
 
 Phase tasks:
 
-| Phase | Dex ID | Task |
-| --- | --- | --- |
-| 0 | `3xwuwvc5` | Confirm blog route, naming, and content policy |
-| 1 | `apig9494` | Configure WordPress blog landing route |
-| 2 | `ikxohpv6` | Add child-theme blog templates and parts |
-| 3 | `gseojzz1` | Fill blog UI element gaps |
-| 4 | `rp8b5oce` | Style blog surfaces in child CSS |
-| 5 | `3jcqjste` | Seed, verify, and document blog behavior |
+| Phase | Dex ID     | Task                                           |
+| ----- | ---------- | ---------------------------------------------- |
+| 0     | `3xwuwvc5` | Confirm blog route, naming, and content policy |
+| 1     | `apig9494` | Configure WordPress blog landing route         |
+| 2     | `ikxohpv6` | Add child-theme blog templates and parts       |
+| 3     | `gseojzz1` | Fill blog UI element gaps                      |
+| 4     | `rp8b5oce` | Style blog surfaces in child CSS               |
+| 5     | `3jcqjste` | Seed, verify, and document blog behavior       |
 
 ## Phase 0 - Confirm Route And Content Policy
 

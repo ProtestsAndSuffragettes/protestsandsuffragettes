@@ -21,8 +21,8 @@ custom post type whether that content type is created by plugin or code.
 - The live theme already has a filesystem search template at
   `templates/search.html`.
 - The current search UI is effectively a news search:
-  - the search block placeholder is `Search news`
-  - the query loop is hard-coded to `post`
+    - the search block placeholder is `Search news`
+    - the query loop is hard-coded to `post`
 - The current header template part exposes the site logo and primary navigation
   but no obvious search entry point.
 - Store/catalog content is powered separately and should remain out of native
@@ -45,10 +45,10 @@ custom post type whether that content type is created by plugin or code.
 - The public search landing route is `/find/`, not a literal page slug of
   `/search/`.
 - The baseline user flow is:
-  1. Enter search from the `/find/` route. Navigation wiring is deferred.
-  2. Land on a dedicated search screen with a prominent field.
-  3. Submit a native WordPress search query.
-  4. View thumbnail-forward results below the field.
+    1. Enter search from the `/find/` route. Navigation wiring is deferred.
+    2. Land on a dedicated search screen with a prominent field.
+    3. Submit a native WordPress search query.
+    4. View thumbnail-forward results below the field.
 - The v1 entry point label is `Search` in the primary navigation.
 - The v1 interaction model is a dedicated landing page with server-rendered
   results below the field after submit. Live-updating search is deferred.
