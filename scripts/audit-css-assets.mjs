@@ -256,7 +256,7 @@ for (const [blockName, file] of mapEntries(blockRegistered)) {
 }
 
 for (const file of [...blockRegisteredFiles]
-	.filter((file) => allReachable.has(file))
+	.filter((registeredFile) => allReachable.has(registeredFile))
 	.sort()) {
 	if (!(file in allowedDuplicateLoadPaths)) {
 		failures.push(

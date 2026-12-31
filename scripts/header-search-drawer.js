@@ -1,6 +1,11 @@
 (function () {
 	const desktopQuery = window.matchMedia('(min-width: 1200px)');
 
+	/**
+	 * Bind interactive disclosure behaviour to a header search drawer.
+	 *
+	 * @param {HTMLElement} searchDrawer Header search wrapper element.
+	 */
 	function initialiseSearchDrawer(searchDrawer) {
 		if (searchDrawer.dataset.pnsHeaderSearchInitialised === 'true') {
 			return;
@@ -22,6 +27,9 @@
 		let closeTimer;
 		let closeTransitionHandler;
 
+		/**
+		 * Cancel any pending drawer close transition or fallback timer.
+		 */
 		function clearClosing() {
 			window.clearTimeout(closeTimer);
 
@@ -34,6 +42,11 @@
 			}
 		}
 
+		/**
+		 * Sync disclosure ARIA attributes on the search toggle for desktop viewports.
+		 *
+		 * @param {boolean} enabled Whether desktop drawer disclosure is active.
+		 */
 		function setToggleDisclosure(enabled) {
 			if (enabled) {
 				toggle.setAttribute('aria-controls', drawer.id);
@@ -45,6 +58,9 @@
 			toggle.removeAttribute('aria-expanded');
 		}
 
+		/**
+		 * Hide the drawer once its close transition completes.
+		 */
 		function finishClosing() {
 			clearClosing();
 
@@ -54,6 +70,13 @@
 			}
 		}
 
+		/**
+		 * Open or close the header search drawer.
+		 *
+		 * @param {boolean} open           Whether the drawer should be open.
+		 * @param {boolean} [restoreFocus] Whether to return focus to the toggle when closing.
+		 * @param {boolean} [immediately]  Whether to skip the closing transition.
+		 */
 		function setOpen(open, restoreFocus = false, immediately = false) {
 			const shouldOpen = open && desktopQuery.matches;
 			clearClosing();
@@ -128,7 +151,9 @@
 			window.setTimeout(() => {
 				if (
 					!drawer.hidden &&
-					!searchDrawer.contains(document.activeElement)
+					!searchDrawer.contains(
+						searchDrawer.ownerDocument.activeElement
+					)
 				) {
 					setOpen(false);
 				}

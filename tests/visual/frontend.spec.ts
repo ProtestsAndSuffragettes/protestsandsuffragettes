@@ -926,11 +926,11 @@ test(
 					const title = card.querySelector<HTMLElement>(
 						':scope > .pns-membership-tier__introduction .pns-membership-tier__title'
 					);
-					const benefits = card.querySelector<HTMLElement>(
+					const benefitsElement = card.querySelector<HTMLElement>(
 						':scope > .pns-membership-tier__benefits'
 					);
 					const firstBenefit =
-						benefits?.querySelector<HTMLElement>('li');
+						benefitsElement?.querySelector<HTMLElement>('li');
 					const textStart = (
 						element: HTMLElement | null | undefined
 					) => {
@@ -1793,6 +1793,7 @@ test(
 				return !!(
 					hero &&
 					featured &&
+					// eslint-disable-next-line no-bitwise -- compareDocumentPosition() returns a DOM bitmask.
 					hero.compareDocumentPosition(featured) &
 						Node.DOCUMENT_POSITION_FOLLOWING
 				);
@@ -2327,11 +2328,11 @@ test(
 			const colors = await page
 				.locator(`${route.template} .pns-query-pagination`)
 				.evaluate((element) => {
-					const page = element.closest<HTMLElement>('main');
+					const mainElement = element.closest<HTMLElement>('main');
 
 					return {
-						page: page
-							? getComputedStyle(page).backgroundColor
+						page: mainElement
+							? getComputedStyle(mainElement).backgroundColor
 							: null,
 						pagination: getComputedStyle(element, '::before')
 							.backgroundColor,
@@ -2837,6 +2838,7 @@ test(
 				return !!(
 					hero &&
 					featured &&
+					// eslint-disable-next-line no-bitwise -- compareDocumentPosition() returns a DOM bitmask.
 					hero.compareDocumentPosition(featured) &
 						Node.DOCUMENT_POSITION_FOLLOWING
 				);
@@ -4731,23 +4733,23 @@ test(
 		await expect(title).toHaveCount(1);
 
 		const dimensions = await page.evaluate(() => {
-			const hero = document.querySelector<HTMLElement>(
+			const heroElement = document.querySelector<HTMLElement>(
 				'.pns-welcome-header'
 			);
-			const title = hero?.querySelector<HTMLElement>('h1');
+			const titleElement = heroElement?.querySelector<HTMLElement>('h1');
 
-			if (!hero || !title) {
+			if (!heroElement || !titleElement) {
 				return null;
 			}
 
 			const titleRange = document.createRange();
-			titleRange.selectNodeContents(title);
+			titleRange.selectNodeContents(titleElement);
 
 			return {
 				viewportWidth: window.innerWidth,
 				documentScrollWidth: document.documentElement.scrollWidth,
-				hero: hero.getBoundingClientRect(),
-				title: title.getBoundingClientRect(),
+				hero: heroElement.getBoundingClientRect(),
+				title: titleElement.getBoundingClientRect(),
 				titleLineRects: Array.from(titleRange.getClientRects()).map(
 					({ left, right }) => ({ left, right })
 				),
@@ -6076,7 +6078,7 @@ test(
 				const columns = section.querySelector<HTMLElement>(
 					'.pns-split-section__columns'
 				);
-				const copyColumn = section.querySelector<HTMLElement>(
+				const splitCopyColumn = section.querySelector<HTMLElement>(
 					'.pns-split-section__copy-column'
 				);
 				const copy = section.querySelector<HTMLElement>(
@@ -6096,7 +6098,7 @@ test(
 					columns: rect(columns),
 					columnGap: columnsStyles?.columnGap ?? null,
 					copy: rect(copy),
-					copyColumn: rect(copyColumn),
+					copyColumn: rect(splitCopyColumn),
 					gridTemplateColumns:
 						columnsStyles?.gridTemplateColumns ?? null,
 					heading: rect(heading),
@@ -7440,9 +7442,6 @@ test(
 				);
 				const logoBlock =
 					document.querySelector<HTMLElement>('.pands-logo');
-				const primaryNavigation = document.querySelector<HTMLElement>(
-					'.pns-header__inner .pns-primary-navigation'
-				);
 				const logoImage = document.querySelector<HTMLElement>(
 					'.pands-logo .custom-logo'
 				);
@@ -7450,6 +7449,10 @@ test(
 				if (!headerInner || !logoBlock || !logoImage) {
 					return null;
 				}
+
+				const primaryNavigation = document.querySelector<HTMLElement>(
+					'.pns-header__inner .pns-primary-navigation'
+				);
 
 				const headerInnerRect = headerInner.getBoundingClientRect();
 				const logoBlockRect = logoBlock.getBoundingClientRect();
@@ -8447,16 +8450,17 @@ test(
 		const openButton = page.locator(
 			'header .pns-primary-navigation > .wp-block-navigation__responsive-container-open'
 		);
+
+		if (!(await openButton.isVisible())) {
+			return;
+		}
+
 		const drawer = page.locator(
 			'header .pns-primary-navigation > .wp-block-navigation__responsive-container'
 		);
 		const closeButton = drawer.locator(
 			'.wp-block-navigation__responsive-container-close'
 		);
-
-		if (!(await openButton.isVisible())) {
-			return;
-		}
 
 		await expect(page.locator('header .pns-mobile-navigation')).toHaveCount(
 			0
@@ -8490,7 +8494,7 @@ test(
 		);
 
 		const focusIsInsideDrawer = await drawer.evaluate((element) =>
-			element.contains(document.activeElement)
+			element.contains(element.ownerDocument.activeElement)
 		);
 
 		expect(focusIsInsideDrawer).toBe(true);
@@ -9612,12 +9616,13 @@ for (const route of relatedProductRoutes) {
 				const firstRowRight = Math.max(
 					...firstRowRects.map((rect) => rect.right)
 				);
-				const maxColumns =
-					window.innerWidth <= 600
-						? 1
-						: window.innerWidth <= 999
-							? 2
-							: 4;
+				let maxColumns = 4;
+
+				if (window.innerWidth <= 600) {
+					maxColumns = 1;
+				} else if (window.innerWidth <= 999) {
+					maxColumns = 2;
+				}
 
 				return {
 					cardCount: products.length,
@@ -9837,12 +9842,13 @@ test(
 				const firstRowLeft = Math.min(
 					...firstRowRects.map((rect) => rect.left)
 				);
-				const maxColumns =
-					window.innerWidth <= 600
-						? 1
-						: window.innerWidth <= 999
-							? 2
-							: 4;
+				let maxColumns = 4;
+
+				if (window.innerWidth <= 600) {
+					maxColumns = 1;
+				} else if (window.innerWidth <= 999) {
+					maxColumns = 2;
+				}
 
 				return {
 					cardCount: products.length,

@@ -21,6 +21,12 @@
 	let loadingSafetyTimer = 0;
 	let initialized = false;
 
+	/**
+	 * Extract the Ecwid product ID from a storefront URL.
+	 *
+	 * @param {string} url Candidate product URL.
+	 * @return {string} Product ID, or an empty string when absent.
+	 */
 	function getProductIdFromUrl(url) {
 		const productUrl = new URL(url, window.location.href);
 		const match =
@@ -31,18 +37,39 @@
 		return match ? match[1] : '';
 	}
 
+	/**
+	 * Read the Ecwid product ID for the current page location.
+	 *
+	 * @return {string} Product ID, or an empty string on non-product routes.
+	 */
 	function getCurrentProductId() {
 		return getProductIdFromUrl(window.location.href);
 	}
 
+	/**
+	 * Resolve the product card container for a product link wrapper.
+	 *
+	 * @param {Element} cardWrap Product link or card wrapper element.
+	 * @return {Element} Product card element.
+	 */
 	function getCardElement(cardWrap) {
 		return cardWrap.closest('.grid-product') || cardWrap;
 	}
 
+	/**
+	 * Locate the active Ecwid storefront root element.
+	 *
+	 * @return {Element|null} Storefront element, if present.
+	 */
 	function getStoreElement() {
 		return document.querySelector('.pns-shop-storefront, .ec-store');
 	}
 
+	/**
+	 * Find a visible, rendered Ecwid product title element.
+	 *
+	 * @return {Element|undefined} Visible product title element when hydrated.
+	 */
 	function getReadyProductTitle() {
 		return Array.from(document.querySelectorAll(productReadySelector)).find(
 			(element) => {
@@ -80,6 +107,11 @@
 		);
 	}
 
+	/**
+	 * Return or create the shared live-region loading status element.
+	 *
+	 * @return {HTMLElement} Loading status container.
+	 */
 	function ensureLoadingStatus() {
 		let status = document.querySelector(`.${loadingStatusClass}`);
 
@@ -107,6 +139,9 @@
 		return status;
 	}
 
+	/**
+	 * Clear all active product loading timers, attributes, and status text.
+	 */
 	function clearProductLoading() {
 		window.clearTimeout(loadingIntentTimer);
 		window.clearTimeout(loadingSafetyTimer);
@@ -143,6 +178,12 @@
 		}
 	}
 
+	/**
+	 * Read the visible product title from a product card wrapper.
+	 *
+	 * @param {Element} cardWrap Product card wrapper element.
+	 * @return {string} Trimmed product name, or an empty string.
+	 */
 	function getProductName(cardWrap) {
 		return (
 			getCardElement(cardWrap)
@@ -151,6 +192,9 @@
 		);
 	}
 
+	/**
+	 * Synchronise loading stage and busy attributes onto the active storefront.
+	 */
 	function syncLoadingSurface() {
 		if (!loadingProductId) {
 			return;
@@ -184,6 +228,9 @@
 		}
 	}
 
+	/**
+	 * Poll animation frames until the target product finishes hydrating.
+	 */
 	function monitorProductReadiness() {
 		if (!loadingProductId) {
 			return;
@@ -198,6 +245,12 @@
 		}
 	}
 
+	/**
+	 * Enter the loading state for a product navigation or hydration.
+	 *
+	 * @param {string}       productId  Target Ecwid product ID.
+	 * @param {Element|null} [cardWrap] Initiating product card wrapper, if any.
+	 */
 	function startProductLoading(productId, cardWrap) {
 		if (!document.body || !productId) {
 			return;
@@ -261,6 +314,12 @@
 		);
 	}
 
+	/**
+	 * Start provisional loading feedback on pointer or keyboard intent.
+	 *
+	 * @param {string}       productId  Target Ecwid product ID.
+	 * @param {Element|null} [cardWrap] Initiating product card wrapper, if any.
+	 */
 	function startProductIntent(productId, cardWrap) {
 		startProductLoading(productId, cardWrap);
 		loadingIntentProductId = productId;
@@ -272,6 +331,12 @@
 		}, loadingIntentTimeout);
 	}
 
+	/**
+	 * Commit loading feedback when a product link click completes.
+	 *
+	 * @param {string}       productId  Target Ecwid product ID.
+	 * @param {Element|null} [cardWrap] Initiating product card wrapper, if any.
+	 */
 	function commitProductLoading(productId, cardWrap) {
 		window.clearTimeout(loadingIntentTimer);
 		loadingIntentTimer = 0;
@@ -282,6 +347,11 @@
 		}
 	}
 
+	/**
+	 * Clear loading feedback once the destination product title is visible.
+	 *
+	 * @return {boolean} True when loading finished and was cleared.
+	 */
 	function maybeFinishProductLoading() {
 		const readyElement = getReadyProductTitle();
 		const readyTitle = readyElement?.textContent?.trim() || '';
@@ -301,6 +371,9 @@
 		return false;
 	}
 
+	/**
+	 * Start loading feedback when landing directly on an unhydrated product route.
+	 */
 	function startCurrentProductLoading() {
 		const productId = getCurrentProductId();
 
@@ -309,6 +382,14 @@
 		}
 	}
 
+	/**
+	 * Determine whether a user interaction on a product link should trigger feedback.
+	 *
+	 * @param {MouseEvent|KeyboardEvent} event     Originating DOM event.
+	 * @param {HTMLAnchorElement}        link      Activated anchor element.
+	 * @param {string}                   productId Extracted Ecwid product ID.
+	 * @return {boolean} True when the link navigates in-page to another product.
+	 */
 	function shouldHandleProductLink(event, link, productId) {
 		if (
 			(event.button !== undefined && event.button !== 0) ||
@@ -332,6 +413,12 @@
 		);
 	}
 
+	/**
+	 * Extract the product ID and card wrapper from a link interaction event.
+	 *
+	 * @param {Event} event Pointer, keyboard, or click event.
+	 * @return {{cardWrap: Element|null, productId: string}|null} Product context, or null.
+	 */
 	function getProductLinkContext(event) {
 		const target = event.target;
 
@@ -361,6 +448,11 @@
 		};
 	}
 
+	/**
+	 * Handle early pointerdown or Enter key intent on a product link.
+	 *
+	 * @param {Event} event Pointer or keyboard event.
+	 */
 	function handleProductIntent(event) {
 		if (event.type === 'keydown' && event.key !== 'Enter') {
 			return;
@@ -375,6 +467,11 @@
 		startProductIntent(context.productId, context.cardWrap);
 	}
 
+	/**
+	 * Handle committed clicks on Ecwid product links.
+	 *
+	 * @param {Event} event Click event.
+	 */
 	function handleProductClick(event) {
 		const context = getProductLinkContext(event);
 
@@ -385,12 +482,18 @@
 		commitProductLoading(context.productId, context.cardWrap);
 	}
 
+	/**
+	 * Cancel provisional intent feedback when a pointer gesture is aborted.
+	 */
 	function handleProductIntentCancellation() {
 		if (loadingIntentProductId) {
 			clearProductLoading();
 		}
 	}
 
+	/**
+	 * Observe DOM mutations to keep loading attributes synced during hydration.
+	 */
 	function watchEcwidHydration() {
 		if (!document.body) {
 			return;
@@ -406,6 +509,9 @@
 		});
 	}
 
+	/**
+	 * Initialise loading feedback once the document body is available.
+	 */
 	function initialize() {
 		if (initialized || !document.body) {
 			return;
@@ -417,6 +523,9 @@
 		watchEcwidHydration();
 	}
 
+	/**
+	 * Run initialisation immediately or wait until `document.body` is created.
+	 */
 	function initializeWhenBodyExists() {
 		if (document.body) {
 			initialize();
