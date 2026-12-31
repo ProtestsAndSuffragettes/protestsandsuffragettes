@@ -236,22 +236,22 @@
 
 .pns-template
 	> .wp-block-ran-enhanced-cover:first-child
-	> .ran-video-cover__content,
+	> .ran-enhanced-cover__content,
 .pns-template
 	.wp-block-post-content
 	> .wp-block-ran-enhanced-cover:first-child
-	> .ran-video-cover__content {
+	> .ran-enhanced-cover__content {
 	/* The custom block's flex child otherwise shrink-wraps instead of exposing the shared section frame. */
 	inline-size: 100%;
 }
 
 .pns-template
 	> .wp-block-ran-enhanced-cover:first-child
-	> .ran-video-cover__content:not(:has(> .pns-hero__inner)),
+	> .ran-enhanced-cover__content:not(:has(> .pns-hero__inner)),
 .pns-template
 	.wp-block-post-content
 	> .wp-block-ran-enhanced-cover:first-child
-	> .ran-video-cover__content:not(:has(> .pns-hero__inner)) {
+	> .ran-enhanced-cover__content:not(:has(> .pns-hero__inner)) {
 	/* Bare opening Video Covers get the same centred frame and configurable rail as an explicitly structured page hero. */
 	box-sizing: border-box;
 	inline-size: min(100%, var(--pns--layout--section-frame-size));

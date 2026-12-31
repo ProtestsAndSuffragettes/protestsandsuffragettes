@@ -68,14 +68,14 @@
 .editor-styles-wrapper
 	.is-root-container
 	> .wp-block-ran-enhanced-cover:first-child
-	> .ran-video-cover__content {
+	> .ran-enhanced-cover__content {
 	inline-size: 100%;
 }
 
 .editor-styles-wrapper
 	.is-root-container
 	> .wp-block-ran-enhanced-cover:first-child
-	> .ran-video-cover__content:not(:has(> .pns-hero__inner)) {
+	> .ran-enhanced-cover__content:not(:has(> .pns-hero__inner)) {
 	/* Bare opening Video Covers use the shared frame and configurable rails. */
 	box-sizing: border-box;
 	inline-size: min(100%, var(--pns--layout--section-frame-size));

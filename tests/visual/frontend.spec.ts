@@ -2551,7 +2551,7 @@ for (const contract of fullWidthNewsPostContracts) {
 			);
 			const heroPostMeta = heroMetadata.locator('.pns-post-meta');
 			const heroTerms = heroDetails.locator('.pns-single-terms');
-			const heroMedia = pageHero.locator('.ran-video-cover__media');
+			const heroMedia = pageHero.locator('.ran-enhanced-cover__media');
 			const postContent = main.locator('.wp-block-post-content');
 			const firstColumns = main
 				.locator('.pns-split-section__columns')
@@ -7055,7 +7055,7 @@ test(
 
 		const state = await page.evaluate(() => {
 			const grid = document.querySelector<HTMLElement>(
-				'.shop-intro .ran-ecwid-shop-teaser'
+				'.shop-intro .ran-shop-teaser-for-ecwid'
 			);
 			const frame =
 				document.querySelector<HTMLElement>('.shop-intro > div');
@@ -7068,7 +7068,7 @@ test(
 			const frameRect = frame.getBoundingClientRect();
 			const cards = Array.from(
 				grid.querySelectorAll<HTMLElement>(
-					'.ran-ecwid-shop-teaser-card'
+					'.ran-shop-teaser-for-ecwid-card'
 				)
 			).map((card) => card.getBoundingClientRect());
 			const computed = getComputedStyle(grid);
@@ -7083,7 +7083,7 @@ test(
 				gridLeft: Math.round(gridRect.left),
 				gridRight: Math.round(gridRect.right),
 				hasDebugNotice: Boolean(
-					grid.querySelector('.ran-ecwid-shop-teaser__notice')
+					grid.querySelector('.ran-shop-teaser-for-ecwid__notice')
 				),
 				justifyContent: computed.justifyContent,
 				source: grid.getAttribute('data-source'),

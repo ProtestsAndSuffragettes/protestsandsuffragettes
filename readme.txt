@@ -30,9 +30,8 @@ provide its expected content and integrations:
   Jetpack forms.
 * Jetpack — consent controls and slideshow content used by the site.
 * Ecwid by Lightspeed Ecommerce Shopping Cart — the native PNS shop integration.
-* EmailOctopus — required only while the legacy hosted newsletter embed remains
-  in site content. Reclassify it when that fixture is migrated to RAN
-  EmailOctopus for Jetpack Forms or retired.
+* EmailOctopus — required by RAN EmailOctopus for Jetpack Forms and by the
+  legacy hosted newsletter embed that remains in site content.
 
 Jetpack Boost is optional performance tooling. It is not part of the required
 site contract and does not affect the theme's dependency health check.

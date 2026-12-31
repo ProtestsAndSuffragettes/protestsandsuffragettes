@@ -28,7 +28,10 @@ function inspectRoute(html) {
 			html,
 			/<link\b(?=[^>]*href=['"][^'"]*(?:app\.ecwid\.com|ecomm\.events|d1q3axnfhmyveb\.cloudfront\.net|dqzrr9k4bjpzk\.cloudfront\.net|d1oxsl77a1kjht\.cloudfront\.net))[^>]*>/g
 		),
-		staticTeaser: contains(html, /class=['"][^'"]*ran-ecwid-shop-teaser/),
+		staticTeaser: contains(
+			html,
+			/class=['"][^'"]*ran-shop-teaser-for-ecwid/
+		),
 		storefront: contains(
 			html,
 			/(?:static|dynamic)-ec-store-container|pns-shop-storefront/

@@ -47,9 +47,9 @@ function pns_theme_get_dependency_contract() {
 			'purpose'  => __( 'The PNS shop teaser block.', 'protestsandsuffragettes' ),
 			'required' => true,
 		),
-		'ran-emailoctopus-jetpack-forms' => array(
+		'ran-emailoctopus-for-jetpack-forms' => array(
 			'name'     => __( 'RAN EmailOctopus for Jetpack Forms', 'protestsandsuffragettes' ),
-			'file'     => 'ran-emailoctopus-jetpack-forms/ran-emailoctopus-jetpack-forms.php',
+			'file'     => 'ran-emailoctopus-for-jetpack-forms/ran-emailoctopus-for-jetpack-forms.php',
 			'purpose'  => __( 'EmailOctopus subscriptions from selected Jetpack forms.', 'protestsandsuffragettes' ),
 			'required' => true,
 		),
@@ -74,7 +74,7 @@ function pns_theme_get_dependency_contract() {
 		'emailoctopus'          => array(
 			'name'     => __( 'EmailOctopus', 'protestsandsuffragettes' ),
 			'file'     => 'emailoctopus/emailoctopus.php',
-			'purpose'  => __( 'A legacy hosted newsletter embed that remains in site content.', 'protestsandsuffragettes' ),
+			'purpose'  => __( 'Required by RAN EmailOctopus for Jetpack Forms and by a legacy hosted newsletter embed that remains in site content.', 'protestsandsuffragettes' ),
 			'required' => true,
 		),
 		'jetpack-boost'         => array(

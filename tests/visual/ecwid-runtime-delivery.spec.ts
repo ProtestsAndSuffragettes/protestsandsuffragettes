@@ -20,8 +20,9 @@ async function getEcwidAssetState(page: Page) {
 				href
 			)
 		).length,
-		staticTeaser: document.querySelectorAll('.ran-ecwid-shop-teaser-card')
-			.length,
+		staticTeaser: document.querySelectorAll(
+			'.ran-shop-teaser-for-ecwid-card'
+		).length,
 		storefront: Boolean(
 			document.querySelector(
 				'#static-ec-store-container, #dynamic-ec-store-container, .pns-shop-storefront'

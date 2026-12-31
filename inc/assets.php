@@ -138,7 +138,7 @@ function pns_theme_is_ecwid_storefront_request() {
 /**
  * Determine whether the current post embeds a native Ecwid block or shortcode.
  *
- * Project-owned `ran/ecwid-shop-teaser` cards are intentionally absent here:
+ * Project-owned `ran/shop-teaser-for-ecwid` cards are intentionally absent here:
  * they are rendered on the server and link to Shop without needing Ecwid's
  * browser storefront runtime.
  *
