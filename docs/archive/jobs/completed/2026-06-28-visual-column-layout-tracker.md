@@ -79,10 +79,10 @@ Created on 2026-06-28 for `protestsandsuffragettes-standalone`.
   fixture plus real page smokes for `/`, `/herstories/mary-barbour/`,
   `/edu-giveaway/`, `/shop/`, and `/pns-pattern-qa/`.
 - Verification on 2026-06-29:
-  - Editor Playwright: `6 passed`.
-  - Frontend visual Playwright: `103 passed`, `2 skipped`.
-  - Stylelint passed for authored CSS.
-  - Block template validation passed for 13 files.
-  - PHP syntax passed for `inc/assets.php` and `scripts/seed-editor-fixture.php`.
-  - Prettier passed for touched CSS, JSON, and TS files.
-  - `git diff --check` passed.
+    - Editor Playwright: `6 passed`.
+    - Frontend visual Playwright: `103 passed`, `2 skipped`.
+    - Stylelint passed for authored CSS.
+    - Block template validation passed for 13 files.
+    - PHP syntax passed for `inc/assets.php` and `scripts/seed-editor-fixture.php`.
+    - Prettier passed for touched CSS, JSON, and TS files.
+    - `git diff --check` passed.

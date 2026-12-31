@@ -1,6 +1,7 @@
 (function (wp) {
 	const { Button, FocalPointPicker, Placeholder, Spinner } = wp.components;
 	const { createHigherOrderComponent } = wp.compose;
+	const useEntityProp = wp.coreData?.useEntityProp;
 	const { useSelect } = wp.data;
 	const { domReady } = wp;
 	const { createElement, Fragment, useEffect } = wp.element;
@@ -46,16 +47,41 @@
 	 * - Template-gated editorial header strapline controls.
 	 */
 
+	/**
+	 * Determine whether a Navigation block is the cross-site CTA navigation.
+	 *
+	 * @param {Object} [attributes] Block attributes.
+	 * @return {boolean} True when the CTA class is present.
+	 */
 	const isCtaNavigation = (attributes = {}) =>
 		typeof attributes.className === 'string' &&
 		attributes.className.split(/\s+/).includes(ctaNavigationClass);
 
+	/**
+	 * Determine whether a Navigation block is the theme's primary navigation.
+	 *
+	 * @param {Object} [attributes] Block attributes.
+	 * @return {boolean} True when the primary navigation slug matches.
+	 */
 	const isPrimaryNavigation = (attributes = {}) =>
 		attributes?.[refSlugAttribute] === primaryNavigationSlug;
 
+	/**
+	 * Determine whether the theme owns the overlay behaviour for a Navigation block.
+	 *
+	 * @param {Object} [attributes] Block attributes.
+	 * @return {boolean} True for primary or CTA Navigation blocks.
+	 */
 	const isThemeOwnedOverlayNavigation = (attributes = {}) =>
 		isPrimaryNavigation(attributes) || isCtaNavigation(attributes);
 
+	/**
+	 * Register the `pnsRefSlug` attribute on Navigation and synced-pattern blocks.
+	 *
+	 * @param {Object} settings Block type settings.
+	 * @param {string} name     Registered block name.
+	 * @return {Object} Updated block settings.
+	 */
 	const addNavigationMetadataAttributes = (settings, name) => {
 		if (![navigationBlockName, syncedPatternBlockName].includes(name)) {
 			return settings;
@@ -72,6 +98,11 @@
 		};
 	};
 
+	/**
+	 * Select published `wp_navigation` records from the core data store.
+	 *
+	 * @return {Array|null} Published navigation records, or null while resolving.
+	 */
 	const useNavigationRecords = () =>
 		useSelect(
 			(select) =>
@@ -85,6 +116,11 @@
 			[]
 		);
 
+	/**
+	 * Select published synced pattern (`wp_block`) records from the core data store.
+	 *
+	 * @return {Array|null} Published synced pattern records, or null while resolving.
+	 */
 	const useSyncedPatternRecords = () =>
 		useSelect(
 			(select) =>
@@ -98,6 +134,13 @@
 			[]
 		);
 
+	/**
+	 * Find a post record matching a given slug.
+	 *
+	 * @param {Array|null} records Entity records list.
+	 * @param {string}     slug    Target record slug.
+	 * @return {Object|undefined} Matching record, if present.
+	 */
 	const getRecordBySlug = (records, slug) => {
 		if (!Array.isArray(records) || !slug) {
 			return undefined;
@@ -106,6 +149,13 @@
 		return records.find((record) => record?.slug === slug);
 	};
 
+	/**
+	 * Render a loading or missing-reference placeholder for synced pattern slugs.
+	 *
+	 * @param {Object}  props             Component props.
+	 * @param {boolean} props.isResolving Whether entity records are still loading.
+	 * @return {Object} React element.
+	 */
 	const TemplateReferencePlaceholder = ({ isResolving }) =>
 		createElement(
 			Placeholder,
@@ -124,10 +174,23 @@
 					)
 		);
 
+	/**
+	 * Check whether a CSS spacing value represents zero in all dimensions.
+	 *
+	 * @param {*} value Candidate CSS spacing string.
+	 * @return {boolean} True when the value is an explicit zero spacing.
+	 */
 	const isZeroCssSpacing = (value) =>
 		typeof value === 'string' &&
 		/^0(?:px|rem|em|%)?(?:\s+0(?:px|rem|em|%)?)*$/.test(value.trim());
 
+	/**
+	 * Resolve a Navigation block's saved blockGap into a CSS gap string.
+	 *
+	 * @param {string|Object} blockGap       Saved blockGap attribute value.
+	 * @param {boolean}       [preserveZero] Whether to keep explicit zero values.
+	 * @return {string} CSS gap value, or an empty string.
+	 */
 	const getNavigationBlockGapValue = (blockGap, preserveZero = false) => {
 		if (typeof blockGap === 'string') {
 			return isZeroCssSpacing(blockGap) && !preserveZero ? '' : blockGap;
@@ -155,6 +218,7 @@
 
 	const withCtaNavigationOverlayCleanup = createHigherOrderComponent(
 		(BlockEdit) => (props) => {
+			const { setAttributes } = props;
 			const shouldClean =
 				navigationBlockName === props.name &&
 				isCtaNavigation(props.attributes);
@@ -183,7 +247,7 @@
 					return;
 				}
 
-				props.setAttributes({
+				setAttributes({
 					customOverlayBackgroundColor: undefined,
 					customOverlayTextColor: undefined,
 					overlay: undefined,
@@ -199,6 +263,7 @@
 				overlayBackgroundColor,
 				overlayMenu,
 				overlayTextColor,
+				setAttributes,
 			]);
 
 			return createElement(BlockEdit, props);
@@ -208,6 +273,7 @@
 
 	const withNavigationOverlayTemplateCleanup = createHigherOrderComponent(
 		(BlockEdit) => (props) => {
+			const { setAttributes } = props;
 			const shouldClean =
 				navigationBlockName === props.name &&
 				isPrimaryNavigation(props.attributes);
@@ -221,12 +287,12 @@
 					return;
 				}
 
-				props.setAttributes({
+				setAttributes({
 					hasIcon: undefined,
 					icon: undefined,
 					overlay: undefined,
 				});
-			}, [shouldClean, hasIcon, icon, overlay]);
+			}, [shouldClean, hasIcon, icon, overlay, setAttributes]);
 
 			return createElement(BlockEdit, props);
 		},
@@ -321,6 +387,12 @@
 		'withNavigationGapPreview'
 	);
 
+	/**
+	 * Toggle visibility attributes on a core Navigation overlay inspector panel.
+	 *
+	 * @param {HTMLElement} panel    Inspector panel element.
+	 * @param {boolean}     isHidden Whether the panel should be hidden.
+	 */
 	const setNavigationOverlayPanelHidden = (panel, isHidden) => {
 		panel.classList.toggle('is-pns-navigation-overlay-panel', isHidden);
 		panel.hidden = isHidden;
@@ -333,12 +405,23 @@
 		panel.removeAttribute('aria-hidden');
 	};
 
+	/**
+	 * Read the currently selected block from the block editor store.
+	 *
+	 * @return {Object|null|undefined} Selected block object, if any.
+	 */
 	const getSelectedBlock = () => {
 		const blockEditorStore = wp.data.select('core/block-editor');
 
 		return blockEditorStore?.getSelectedBlock?.();
 	};
 
+	/**
+	 * Identify whether an inspector panel is WordPress's core Overlay panel.
+	 *
+	 * @param {Element} panel Inspector panel element.
+	 * @return {boolean} True when the panel controls Navigation overlays.
+	 */
 	const isCoreNavigationOverlayPanel = (panel) => {
 		if (
 			panel.querySelector(
@@ -360,6 +443,9 @@
 		return title?.textContent?.trim() === __('Overlay');
 	};
 
+	/**
+	 * Hide or restore the core Overlay panel based on the selected Navigation block.
+	 */
 	const refreshNavigationOverlayPanelVisibility = () => {
 		const selectedBlock = getSelectedBlock();
 		const isNavigationSelected =
@@ -385,8 +471,14 @@
 			});
 	};
 
+	/**
+	 * Subscribe to store and DOM changes to keep Overlay panel visibility updated.
+	 */
 	const observeNavigationOverlayPanel = () => {
 		let isRefreshScheduled = false;
+		/**
+		 * Queue a single animation-frame refresh of Overlay panel visibility.
+		 */
 		const scheduleRefresh = () => {
 			if (isRefreshScheduled) {
 				return;
@@ -411,6 +503,11 @@
 		scheduleRefresh();
 	};
 
+	/**
+	 * Resolve the effective template slug for the currently edited post.
+	 *
+	 * @return {string} Template slug, or an empty string.
+	 */
 	const getEditedPostTemplate = () => {
 		const editorStore = wp.data.select('core/editor');
 		const template =
@@ -434,6 +531,11 @@
 		return defaultTemplateByPostType[postType] || '';
 	};
 
+	/**
+	 * Read the post type slug of the currently edited post.
+	 *
+	 * @return {string} Post type slug, or an empty string.
+	 */
 	const getEditedPostType = () => {
 		const editorStore = wp.data.select('core/editor');
 
@@ -444,6 +546,9 @@
 		);
 	};
 
+	/**
+	 * Sync template-specific surface classes onto the editor and canvas body.
+	 */
 	const updateLightSurfaceEditorCanvas = () => {
 		const editedPostTemplate = getEditedPostTemplate();
 		const isStandardPost = 'post' === getEditedPostType();
@@ -479,8 +584,14 @@
 		);
 	};
 
+	/**
+	 * Watch editor store and DOM mutations to maintain canvas surface classes.
+	 */
 	const observeLightSurfaceEditorCanvas = () => {
 		let isRefreshScheduled = false;
+		/**
+		 * Queue a single animation-frame update of editor canvas classes.
+		 */
 		const scheduleRefresh = () => {
 			if (isRefreshScheduled) {
 				return;
@@ -505,7 +616,12 @@
 		scheduleRefresh();
 	};
 
-	const getFeaturedImageFocusPostType = () =>
+	/**
+	 * Select the current post type for the featured-image focus panel.
+	 *
+	 * @return {string} Current post type slug.
+	 */
+	const useFeaturedImageFocusPostType = () =>
 		useSelect((select) => {
 			const editor = select('core/editor');
 
@@ -516,7 +632,12 @@
 			);
 		}, []);
 
-	const getFeaturedImageFocusMediaId = () =>
+	/**
+	 * Select the featured media attachment ID for the current post.
+	 *
+	 * @return {number} Featured media attachment ID, or 0.
+	 */
+	const useFeaturedImageFocusMediaId = () =>
 		useSelect(
 			(select) =>
 				select('core/editor')?.getEditedPostAttribute?.(
@@ -525,12 +646,24 @@
 			[]
 		);
 
-	const getFeaturedImageFocusMedia = (mediaId) =>
+	/**
+	 * Select the attachment record for a featured image media ID.
+	 *
+	 * @param {number} mediaId Attachment ID.
+	 * @return {Object|null} Media entity record, or null.
+	 */
+	const useFeaturedImageFocusMedia = (mediaId) =>
 		useSelect(
 			(select) => (mediaId ? select('core')?.getMedia?.(mediaId) : null),
 			[mediaId]
 		);
 
+	/**
+	 * Clamp a focal-point coordinate to the [0, 1] range with a 0.5 fallback.
+	 *
+	 * @param {*} value Candidate numeric coordinate.
+	 * @return {number} Clamped focal-point coordinate.
+	 */
 	const normalizeFeaturedImageFocusCoordinate = (value) => {
 		const number = parseFloat(value);
 
@@ -541,6 +674,9 @@
 		return Math.min(1, Math.max(0, number));
 	};
 
+	/**
+	 * Move the featured-image focus panel to the top of its sidebar container.
+	 */
 	const moveFeaturedImageFocusPanelFirst = () => {
 		const panel = document.querySelector(
 			'.components-panel__body.pns-featured-image-focus-panel'
@@ -557,6 +693,9 @@
 		panelContainer.insertBefore(panel, firstPanel);
 	};
 
+	/**
+	 * Position the Jetpack SEO panel directly after the Tags panel.
+	 */
 	const moveJetpackSeoPanelBelowTags = () => {
 		const seoPanel = document.querySelector(
 			'.components-panel__body.jetpack-seo-panel'
@@ -579,8 +718,14 @@
 		tagsPanel.insertAdjacentElement('afterend', seoPanel);
 	};
 
+	/**
+	 * Observe sidebar DOM mutations to preserve document panel ordering.
+	 */
 	const observeFeaturedImageFocusPanelPosition = () => {
 		let isRefreshScheduled = false;
+		/**
+		 * Queue a single animation-frame pass to reorder document sidebar panels.
+		 */
 		const scheduleRefresh = () => {
 			if (isRefreshScheduled) {
 				return;
@@ -604,11 +749,16 @@
 		scheduleRefresh();
 	};
 
+	/**
+	 * Render the featured-image focal-point document setting panel.
+	 *
+	 * @return {Object|null} Panel React element, or null when unsupported.
+	 */
 	const FeaturedImageFocusPanel = () => {
-		const postType = getFeaturedImageFocusPostType();
-		const mediaId = getFeaturedImageFocusMediaId();
-		const media = getFeaturedImageFocusMedia(mediaId);
-		const [meta, setMeta] = wp.coreData.useEntityProp(
+		const postType = useFeaturedImageFocusPostType();
+		const mediaId = useFeaturedImageFocusMediaId();
+		const media = useFeaturedImageFocusMedia(mediaId);
+		const [meta, setMeta] = useEntityProp(
 			'postType',
 			postType || 'post',
 			'meta'

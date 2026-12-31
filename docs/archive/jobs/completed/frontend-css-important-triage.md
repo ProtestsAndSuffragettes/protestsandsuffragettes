@@ -31,28 +31,28 @@ Wallace compiled-CSS baseline:
 ### `legacy-frontend.css`
 
 - `remove-now`: 2 declarations.
-  - Superseded `.alignwide` `max-width: 1280px !important`.
-  - Duplicated button `text-decoration: none !important`.
+    - Superseded `.alignwide` `max-width: 1280px !important`.
+    - Duplicated button `text-decoration: none !important`.
 - `component-cleanup`: 27 declarations.
-  - Narrow block/component selectors such as columns, nav spacing, separators, social links, logos, active dates, fun facts, and clear buttons.
+    - Narrow block/component selectors such as columns, nav spacing, separators, social links, logos, active dates, fun facts, and clear buttons.
 - `layout-high-risk`: 20 declarations.
-  - Global width/overflow, `.is-layout-*`, `.alignwide`, block spacing, headings, paragraph margins, and quote spacing.
+    - Global width/overflow, `.is-layout-*`, `.alignwide`, block spacing, headings, paragraph margins, and quote spacing.
 - `vendor/plugin`: 13 declarations.
-  - Jetpack slideshow, Ecwid typography/pricing, contact form fields, and plugin-related block behavior.
+    - Jetpack slideshow, Ecwid typography/pricing, contact form fields, and plugin-related block behavior.
 - `keep-documented`: 15 declarations.
-  - Utility-style width/margin/gap helpers and narrow rules that should be validated in their own batches before changing.
+    - Utility-style width/margin/gap helpers and narrow rules that should be validated in their own batches before changing.
 
 ### `customizer-migrated.css`
 
 - `remove-now`: 0 declarations.
 - `component-cleanup`: 1 declaration.
-  - `.footer-wt p { color: #fff !important; }`
+    - `.footer-wt p { color: #fff !important; }`
 - `layout-high-risk`: 8 declarations.
-  - Navigation submenu and mobile drawer margin, padding, and border overrides.
+    - Navigation submenu and mobile drawer margin, padding, and border overrides.
 - `vendor/plugin`: 9 declarations.
-  - Ecwid/Facebook Messenger, Jetpack slideshow, EmailOctopus layout, focus, input, and powered-by overrides.
+    - Ecwid/Facebook Messenger, Jetpack slideshow, EmailOctopus layout, focus, input, and powered-by overrides.
 - `keep-documented`: 2 declarations.
-  - Navigation pseudo-element suppression for inherited hover styles.
+    - Navigation pseudo-element suppression for inherited hover styles.
 
 ## Batch Log
 
@@ -302,9 +302,9 @@ Evidence:
 
 - Current visual routes exercise quote markup on `/`, `/herstories/mary-barbour/`, and `/edu-giveaway/`.
 - Added Mary Barbour computed assertions for responsive quote padding:
-  - mobile: `16px`
-  - tablet: `32px`
-  - desktop: `0px`
+    - mobile: `16px`
+    - tablet: `32px`
+    - desktop: `0px`
 - Existing assertion checks quote border width remains `0px`.
 
 Verification:
@@ -338,8 +338,8 @@ Verification:
 - `pnpm compile:css`
 - `pnpm test:visual`: 21 passed.
 - Narrowed selector verification:
-  - `pnpm test:visual`: 21 passed.
-  - `pnpm check`: passed.
+    - `pnpm test:visual`: 21 passed.
+    - `pnpm check`: passed.
 
 Resulting active frontend `!important` count: 74.
 

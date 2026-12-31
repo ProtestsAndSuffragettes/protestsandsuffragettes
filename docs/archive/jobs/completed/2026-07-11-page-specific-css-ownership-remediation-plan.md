@@ -126,10 +126,10 @@ pns-herstory-more-about`, with `pns-text-only-section__inner` and
   the saved Shop page had an anonymous inner `1rem` wrapper; the saved content
   now carries the explicit storefront frame class.
 - Rollback exports:
-  - `docs/jobs/page-specific-css-db-backups/20260712-215738-page-specific-content-ownership.json`
-  - `docs/jobs/page-specific-css-db-backups/20260712-220155-page-specific-content-ownership.json`
-  - `docs/jobs/page-specific-css-db-backups/20260712-220401-page-specific-content-ownership.json`
-  - `docs/jobs/page-specific-css-db-backups/20260712-220658-page-specific-content-ownership.json`
+    - `docs/jobs/page-specific-css-db-backups/20260712-215738-page-specific-content-ownership.json`
+    - `docs/jobs/page-specific-css-db-backups/20260712-220155-page-specific-content-ownership.json`
+    - `docs/jobs/page-specific-css-db-backups/20260712-220401-page-specific-content-ownership.json`
+    - `docs/jobs/page-specific-css-db-backups/20260712-220658-page-specific-content-ownership.json`
 - Post-apply dry-run reported `Current non-revision rows requiring migration:
 0`.
 - Current-content DB scans now show the old `shop-intro
@@ -149,25 +149,25 @@ Implementation pass 2026-07-13, Phase 4:
 
 - Added source-adjacent ownership and removal-gate comments for the retained
   exception families that survived Phases 2 and 3:
-  - Herstories biography compatibility in
-    `styles/page-types/herstories-bios.css`;
-  - reusable synced-section compatibility in
-    `styles/components/synced-sections.css`;
-  - Shop storefront saved-content hooks in `styles/page-types/shop.css`;
-  - template floors and Ecwid storefront reservation in
-    `styles/page-types/layout-stability.css`;
-  - private style-guide helpers in `styles/components/style-guide.css`;
-  - the retained `.pns-suffragette-text-media` section role bridge in
-    `styles/components/section-theme.css`;
-  - query result and archive card component ownership in
-    `styles/components/search-results.css` and
-    `styles/components/archive-cards.css`.
-  - single-post and footer template chrome in
-    `styles/components/single-post.css` and
-    `styles/components/footer-layout.css`;
-  - Ecwid and EmailOctopus vendor adapters in
-    `styles/vendor-overrides/ecwid.css` and
-    `styles/vendor-overrides/emailoctopus.css`.
+    - Herstories biography compatibility in
+      `styles/page-types/herstories-bios.css`;
+    - reusable synced-section compatibility in
+      `styles/components/synced-sections.css`;
+    - Shop storefront saved-content hooks in `styles/page-types/shop.css`;
+    - template floors and Ecwid storefront reservation in
+      `styles/page-types/layout-stability.css`;
+    - private style-guide helpers in `styles/components/style-guide.css`;
+    - the retained `.pns-suffragette-text-media` section role bridge in
+      `styles/components/section-theme.css`;
+    - query result and archive card component ownership in
+      `styles/components/search-results.css` and
+      `styles/components/archive-cards.css`.
+    - single-post and footer template chrome in
+      `styles/components/single-post.css` and
+      `styles/components/footer-layout.css`;
+    - Ecwid and EmailOctopus vendor adapters in
+      `styles/vendor-overrides/ecwid.css` and
+      `styles/vendor-overrides/emailoctopus.css`.
 - No behavior rules were changed in this pass; this phase is intentionally a
   documentation and auditability pass after the content migration.
 
@@ -178,21 +178,20 @@ Implementation pass 2026-07-13, Phase 5:
   in source styles outside generated build artifacts.
 - Current count of arbitrary page-specific CSS overrides: `0`.
 - Retained documented CSS buckets after classification:
-  - `64` documented page-family or compatibility declaration blocks;
-  - `29` template/template-part chrome declaration blocks;
-  - `12` private internal style-guide declaration blocks;
-  - `58` vendor adapter declaration blocks.
+    - `64` documented page-family or compatibility declaration blocks;
+    - `29` template/template-part chrome declaration blocks;
+    - `12` private internal style-guide declaration blocks;
+    - `58` vendor adapter declaration blocks.
 - Added source comments for the remaining easy-to-misread hooks:
   `.pns-pattern-qa` is a private QA fixture, `.pns-page-hero` is a reusable
   Cover block style contract, and `.pns-template-search` is a template
   stability hook rather than page-content rhythm.
 - Kept two narrowly scoped unlayered priority bridges because WordPress
   generated layout CSS is unlayered:
-  - page search-result cards still hide post meta through
-    `.wp-block-post.type-page .pns-post-card__meta`;
-  - featured-post split-section media figures remain flush through
-    `.pns-featured-post .pns-split-section__media-column
-.wp-block-post-featured-image`.
+    - page search-result cards still hide post meta through
+      `.wp-block-post.type-page .pns-post-card__meta`;
+    - featured-post split-section media figures remain flush through
+      `.pns-featured-post .pns-split-section__media-column .wp-block-post-featured-image`.
 - Refined Playwright contracts to match the actual theme/block shapes:
   edge-media split sections must span the viewport while non-edge split
   sections may remain centered; mobile Herstories split sections stack instead
@@ -204,24 +203,14 @@ Implementation pass 2026-07-13, Phase 5:
   reset to the current normalized theme rhythm after the page-specific spacing
   migration, with structural contracts passing afterward.
 - Validation results:
-  - `php
-app/public/wp-content/themes/protestsandsuffragettes-standalone/scripts/validate-block-templates.php`
-    passed for 25 files.
-  - `pnpm --dir
-app/public/wp-content/themes/protestsandsuffragettes-standalone check`
-    passed.
-  - `pnpm --dir
-app/public/wp-content/themes/protestsandsuffragettes-standalone
-test:visual:smoke` passed: 4 desktop, 4 mobile.
-  - `pnpm --dir
-app/public/wp-content/themes/protestsandsuffragettes-standalone
-test:visual:layout` passed: 28 desktop, 8 mobile.
-  - `pnpm --dir
-app/public/wp-content/themes/protestsandsuffragettes-standalone
-test:visual:fast` passed: 39 desktop, 13 mobile.
-  - `pnpm --dir
-app/public/wp-content/themes/protestsandsuffragettes-standalone
-test:visual` passed: 49 desktop, 10 mobile.
+    - `php app/public/wp-content/themes/protestsandsuffragettes-standalone/scripts/validate-block-templates.php`
+      passed for 25 files.
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone check`
+      passed.
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual:smoke` passed: 4 desktop, 4 mobile.
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual:layout` passed: 28 desktop, 8 mobile.
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual:fast` passed: 39 desktop, 13 mobile.
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual` passed: 49 desktop, 10 mobile.
 
 Retained exception register:
 
@@ -389,17 +378,17 @@ Required work:
 - Reconfirm active theme and live DB-backed template/synced-pattern ownership
   for touched surfaces.
 - Inventory source CSS selectors in:
-  - `styles/page-types/content-rhythm.css`
-  - `styles/page-types/herstories-bios.css`
-  - `styles/page-types/layout-stability.css`
-  - `styles/page-types/shop.css`
-  - `styles/components/synced-sections.css`
-  - `styles/components/search-results.css`
-  - `styles/components/archive-cards.css`
-  - `styles/components/single-post.css`
-  - `styles/components/footer-layout.css`
-  - `styles/components/section-theme.css`
-  - `styles/components/style-guide.css`
+    - `styles/page-types/content-rhythm.css`
+    - `styles/page-types/herstories-bios.css`
+    - `styles/page-types/layout-stability.css`
+    - `styles/page-types/shop.css`
+    - `styles/components/synced-sections.css`
+    - `styles/components/search-results.css`
+    - `styles/components/archive-cards.css`
+    - `styles/components/single-post.css`
+    - `styles/components/footer-layout.css`
+    - `styles/components/section-theme.css`
+    - `styles/components/style-guide.css`
 - Map each selector family to current rendered usage and source fixture usage.
 - Record current visual failure shape, especially homepage and Mary desktop
   snapshot height drift.
@@ -417,14 +406,14 @@ Dex: `41mccbf5`
 Required work:
 
 - Lock the decision for each candidate family:
-  - reset to theme defaults;
-  - keep as theme default;
-  - keep as reusable block/component CSS;
-  - keep as template/template-part CSS;
-  - migrate to synced pattern source;
-  - migrate to saved content attributes/classes;
-  - move to vendor/plugin adapter;
-  - retain as documented compatibility.
+    - reset to theme defaults;
+    - keep as theme default;
+    - keep as reusable block/component CSS;
+    - keep as template/template-part CSS;
+    - migrate to synced pattern source;
+    - migrate to saved content attributes/classes;
+    - move to vendor/plugin adapter;
+    - retain as documented compatibility.
 - Decide whether Herstories biography styling is now plugin-owned,
   theme-template-owned, or transitional legacy content styling.
 - Decide whether `.pns-synced-section` is an honest reusable component class or
@@ -449,11 +438,11 @@ Required work:
 - Move or rename template-owned CSS so it reads as template/component ownership,
   not page-specific cleanup.
 - Candidates:
-  - template height floors in `layout-stability.css`;
-  - search/archive result component wrappers;
-  - single-post chrome;
-  - footer template-part contact rhythm;
-  - private style-guide surface.
+    - template height floors in `layout-stability.css`;
+    - search/archive result component wrappers;
+    - single-post chrome;
+    - footer template-part contact rhythm;
+    - private style-guide surface.
 - Prefer template markup and component classes over styling through page-ish
   selectors when possible.
 
@@ -472,12 +461,12 @@ Required work:
 
 - Move true page/content-specific spacing out of broad theme CSS.
 - Candidates:
-  - Mary/local `.shop-intro` margin-collapse behavior;
-  - `.mw-intro-box` spacing if it is saved-content-specific;
-  - `.active-dates` compact layout;
-  - `.fun-facts` bullets;
-  - Shop intro paragraph rhythm;
-  - one-off `pns-suffragette-*` strip/facts/stats layout.
+    - Mary/local `.shop-intro` margin-collapse behavior;
+    - `.mw-intro-box` spacing if it is saved-content-specific;
+    - `.active-dates` compact layout;
+    - `.fun-facts` bullets;
+    - Shop intro paragraph rhythm;
+    - one-off `pns-suffragette-*` strip/facts/stats layout.
 - Use synced-pattern fixtures or DB-backed content migrations when serialized
   content owns the behavior.
 - Prefer deleting or normalizing ad hoc local spacing when the page should
@@ -527,9 +516,9 @@ Required work:
 - Decide whether current desktop snapshot drift is fixed or intentionally
   accepted with refreshed local baselines.
 - For visual diffs, classify each change as:
-  - unintended regression;
-  - intentional reset to theme rhythm;
-  - intentional component/pattern/template deviation.
+    - unintended regression;
+    - intentional reset to theme rhythm;
+    - intentional component/pattern/template deviation.
 
 Acceptance:
 
@@ -570,36 +559,36 @@ Chromium hits the known macOS sandbox failure.
    because `pns-herstories` exists, or should the standalone theme retain
    Herstories template/component styling until the content model fully moves?
 
-   Decision: keep current Herstories biography presentation as documented
-   transitional theme support. Move data/content presentation toward the
-   Herstories plugin, explicit block styles, or regenerated patterns when that
-   owner exists.
+    Decision: keep current Herstories biography presentation as documented
+    transitional theme support. Move data/content presentation toward the
+    Herstories plugin, explicit block styles, or regenerated patterns when that
+    owner exists.
 
 2. Are `pns-contact-form`, `pns-connect-social`, `pns-read-all-about-it`, and
    `pns-shop-intro` first-class reusable PNS section components?
 
-   Decision: yes for synced pattern fixtures. Their spacing should be carried
-   by the pattern/component contract rather than incidental page context such
-   as `.entry-content`; current reachthrough remains compatibility only.
+    Decision: yes for synced pattern fixtures. Their spacing should be carried
+    by the pattern/component contract rather than incidental page context such
+    as `.entry-content`; current reachthrough remains compatibility only.
 
 3. Should the private style guide remain CSS-authored in the theme?
 
-   Decision: yes. It is internal documentation UI, not public page-content
-   rhythm. Delete it when the style guide is retired or moved out of WP.
+    Decision: yes. It is internal documentation UI, not public page-content
+    rhythm. Delete it when the style guide is retired or moved out of WP.
 
 4. Should Shop storefront reservation stay in theme CSS or move to plugin code?
 
-   Decision: keep a narrow theme/vendor adapter only while Ecwid remains
-   third-party hydrated output. Any PNS custom product-grid behavior should
-   belong to `pns-blocks`.
+    Decision: keep a narrow theme/vendor adapter only while Ecwid remains
+    third-party hydrated output. Any PNS custom product-grid behavior should
+    belong to `pns-blocks`.
 
 5. How should Playwright snapshots be handled when normalization changes page
    height or vertical rhythm?
 
-   Decision: treat subtle layout shifts as expected only when implementation
-   explicitly resets non-conforming content to theme rhythm or promotes a
-   deviation to a documented reusable owner. Snapshot refreshes must cite that
-   classification, not act as blanket approval.
+    Decision: treat subtle layout shifts as expected only when implementation
+    explicitly resets non-conforming content to theme rhythm or promotes a
+    deviation to a documented reusable owner. Snapshot refreshes must cite that
+    classification, not act as blanket approval.
 
 ## Locked Decisions
 

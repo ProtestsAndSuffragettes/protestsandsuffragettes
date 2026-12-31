@@ -47,20 +47,20 @@ This plan is the final re-check before handoff.
 ## In Scope
 
 - Re-inventory authored source override debt in:
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/vendor-overrides/`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/blocks/`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/components/`
-  - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/page-types/`
-  - `app/public/wp-content/plugins/pns-blocks/blocks/commerce/ecwid-product-grid/`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/vendor-overrides/`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/blocks/`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/components/`
+    - `app/public/wp-content/themes/protestsandsuffragettes-standalone/styles/page-types/`
+    - `app/public/wp-content/plugins/pns-blocks/blocks/commerce/ecwid-product-grid/`
 - Recount active authored `!important` declarations, CSS variable fallbacks,
   and old-to-new compatibility aliases.
 - Classify each remaining vendor/plugin override as one of:
-  - plugin/account setting candidate,
-  - enqueue/order issue,
-  - unavoidable runtime CSS,
-  - project-owned block component default,
-  - stale/dead override,
-  - cleanup candidate with low visual risk.
+    - plugin/account setting candidate,
+    - enqueue/order issue,
+    - unavoidable runtime CSS,
+    - project-owned block component default,
+    - stale/dead override,
+    - cleanup candidate with low visual risk.
 - Attempt cleanup only where the owner and rendered route evidence are clear.
 - Keep cleanup batches small and independently revertible.
 
@@ -83,13 +83,13 @@ Current quick scan after `uzku688y` found:
 - Authored CSS var fallback lines: approximately `45`.
 - Authored `!important` lines: approximately `68`.
 - Largest current `!important` concentrations:
-  - `styles/vendor-overrides/ecwid.css`
-  - `styles/vendor-overrides/emailoctopus.css`
-  - `styles/components/cross-site-banner-cta.css`
-  - `styles/components/footer-layout.css`
-  - `styles/blocks/core-navigation.css`
-  - `styles/components/split-section.css`
-  - `styles/page-types/herstories-bios.css`
+    - `styles/vendor-overrides/ecwid.css`
+    - `styles/vendor-overrides/emailoctopus.css`
+    - `styles/components/cross-site-banner-cta.css`
+    - `styles/components/footer-layout.css`
+    - `styles/blocks/core-navigation.css`
+    - `styles/components/split-section.css`
+    - `styles/page-types/herstories-bios.css`
 
 These numbers are a triage starting point, not acceptance criteria. Recount
 from source at implementation time.
@@ -97,60 +97,60 @@ from source at implementation time.
 ## Execution Order
 
 1. Rebuild the current inventory.
-   - Count authored `!important` declarations, `var()` fallbacks, vendor
-     selectors, block-specific selectors, and compatibility aliases.
-   - Exclude generated `styles/dist/`, sourcemaps, and plugin build output from
-     source counts unless validating generated assets.
+    - Count authored `!important` declarations, `var()` fallbacks, vendor
+      selectors, block-specific selectors, and compatibility aliases.
+    - Exclude generated `styles/dist/`, sourcemaps, and plugin build output from
+      source counts unless validating generated assets.
 
 2. Map each override to a rendered owner.
-   - Ecwid storefront and cart.
-   - Project-owned `pns/ecwid-product-grid`.
-   - EmailOctopus newsletter/giveaway embeds.
-   - Jetpack slideshow/contact form output.
-   - Messenger widget hiding.
-   - Navigation/footer/split-section rules that are not third-party but are
-     still override debt.
+    - Ecwid storefront and cart.
+    - Project-owned `pns/ecwid-product-grid`.
+    - EmailOctopus newsletter/giveaway embeds.
+    - Jetpack slideshow/contact form output.
+    - Messenger widget hiding.
+    - Navigation/footer/split-section rules that are not third-party but are
+      still override debt.
 
 3. Re-test removability.
-   - For each candidate, try the lowest-risk simplification first:
-     - remove stale rule,
-     - remove `!important`,
-     - replace with stronger scoped selector,
-     - move to block/component source,
-     - replace with plugin/account setting,
-     - document as unavoidable.
-   - Do not combine unrelated vendor surfaces in one cleanup batch.
+    - For each candidate, try the lowest-risk simplification first:
+        - remove stale rule,
+        - remove `!important`,
+        - replace with stronger scoped selector,
+        - move to block/component source,
+        - replace with plugin/account setting,
+        - document as unavoidable.
+    - Do not combine unrelated vendor surfaces in one cleanup batch.
 
 4. Validate each batch.
-   - Run CSS compile/check for touched theme files.
-   - Run plugin build/check for touched `pns-blocks` files.
-   - Run targeted Playwright checks for the affected rendered surface.
-   - Run the full visual suite before completing the task.
+    - Run CSS compile/check for touched theme files.
+    - Run plugin build/check for touched `pns-blocks` files.
+    - Run targeted Playwright checks for the affected rendered surface.
+    - Run the full visual suite before completing the task.
 
 5. Record the final debt ledger.
-   - Rules removed.
-   - Rules retained and why.
-   - Rules converted to non-important selectors.
-   - Remaining plugin/account setting follow-ups, if any.
-   - Updated counts.
+    - Rules removed.
+    - Rules retained and why.
+    - Rules converted to non-important selectors.
+    - Remaining plugin/account setting follow-ups, if any.
+    - Updated counts.
 
 ## Test Plan
 
 - `pnpm check` from
   `app/public/wp-content/themes/protestsandsuffragettes-standalone`.
 - If `pns-blocks` changes:
-  - `pnpm --dir app/public/wp-content/plugins/pns-blocks run build`
-  - `pnpm --dir app/public/wp-content/plugins/pns-blocks run lint:css`
-  - targeted Prettier checks for touched files.
+    - `pnpm --dir app/public/wp-content/plugins/pns-blocks run build`
+    - `pnpm --dir app/public/wp-content/plugins/pns-blocks run lint:css`
+    - targeted Prettier checks for touched files.
 - Focused Playwright coverage for affected surfaces:
-  - homepage Ecwid product-grid.
-  - `/shop/`.
-  - `/shop/cart`.
-  - representative Ecwid product detail page.
-  - homepage EmailOctopus embed.
-  - `/edu-giveaway/`.
-  - Herstory pages with Jetpack slideshow/media sections.
-  - header/navigation/footer affected viewports.
+    - homepage Ecwid product-grid.
+    - `/shop/`.
+    - `/shop/cart`.
+    - representative Ecwid product detail page.
+    - homepage EmailOctopus embed.
+    - `/edu-giveaway/`.
+    - Herstory pages with Jetpack slideshow/media sections.
+    - header/navigation/footer affected viewports.
 - Full Playwright visual suite before completion.
 
 ## Done When
@@ -249,17 +249,17 @@ layout conflict guards, or project-owned fixed component contracts.
   passed after cleanup.
 - Focused Playwright vendor/surface coverage passed: `33 passed`.
   Covered desktop, tablet, and mobile for:
-  - PNS dark-section copy/button inversion.
-  - homepage cascade contracts.
-  - homepage custom Ecwid product grid.
-  - cross-site banner CTA.
-  - Herstory cascade contracts.
-  - giveaway form cascade contracts.
-  - homepage EmailOctopus embed.
-  - shop Ecwid cascade contracts.
-  - Ecwid product detail white-surface readability.
-  - Ecwid product description typography.
-  - Ecwid cart recommendation readability.
+    - PNS dark-section copy/button inversion.
+    - homepage cascade contracts.
+    - homepage custom Ecwid product grid.
+    - cross-site banner CTA.
+    - Herstory cascade contracts.
+    - giveaway form cascade contracts.
+    - homepage EmailOctopus embed.
+    - shop Ecwid cascade contracts.
+    - Ecwid product detail white-surface readability.
+    - Ecwid product description typography.
+    - Ecwid cart recommendation readability.
 - Full visual landing gate passed:
   `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone run test:visual`
   reported `235 passed`, `2 skipped`.

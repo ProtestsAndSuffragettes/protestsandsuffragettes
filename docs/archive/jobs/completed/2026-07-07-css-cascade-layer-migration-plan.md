@@ -46,10 +46,10 @@ The migration goal is not "put everything in layers." The useful goal is:
 The standalone theme has two theme CSS delivery paths:
 
 - Main bundled frontend/editor CSS:
-  - `styles/frontend.css` compiles to `styles/dist/frontend.min.css`.
-  - `styles/editor.css` compiles to `styles/dist/editor.min.css`.
-  - The frontend handle is `pns-standalone-style`.
-  - The editor bundle is loaded through `add_editor_style()`.
+    - `styles/frontend.css` compiles to `styles/dist/frontend.min.css`.
+    - `styles/editor.css` compiles to `styles/dist/editor.min.css`.
+    - The frontend handle is `pns-standalone-style`.
+    - The editor bundle is loaded through `add_editor_style()`.
 - Block-scoped CSS registered through `wp_enqueue_block_style()` for core
   Columns, Cover, Group, Image, Navigation, Quote, Separator, Social Links, and
   Jetpack Slideshow.
@@ -155,19 +155,19 @@ Current CSS delivery paths:
 Current authored `!important` families outside `styles/dist/`:
 
 - Third-party plugin/vendor override boundary:
-  - `styles/vendor-overrides/ecwid.css`: 70
-  - `styles/vendor-overrides/emailoctopus.css`: 8
-  - `styles/blocks/jetpack-slideshow.css`: 1
+    - `styles/vendor-overrides/ecwid.css`: 70
+    - `styles/vendor-overrides/emailoctopus.css`: 8
+    - `styles/blocks/jetpack-slideshow.css`: 1
 - Core block / WordPress block-support override boundary:
-  - `styles/blocks/core-navigation-core-drawer.css`: 7
-  - `styles/blocks/core-navigation-desktop.css`: 2
-  - `styles/blocks/core-social-links.css`: 2
-  - `styles/components/buttons.css`: 1
+    - `styles/blocks/core-navigation-core-drawer.css`: 7
+    - `styles/blocks/core-navigation-desktop.css`: 2
+    - `styles/blocks/core-social-links.css`: 2
+    - `styles/components/buttons.css`: 1
 - Saved-content or component geometry compatibility:
-  - `styles/components/cross-site-banner-cta.css`: 12
-  - `styles/components/footer-layout.css`: 5
-  - `styles/components/split-section.css`: 3
-  - `styles/page-types/herstories-bios.css`: 2
+    - `styles/components/cross-site-banner-cta.css`: 12
+    - `styles/components/footer-layout.css`: 5
+    - `styles/components/split-section.css`: 3
+    - `styles/page-types/herstories-bios.css`: 2
 
 Total authored `!important` count outside compiled CSS: 113. Those rules are
 not cleanup targets for Cut 1.
@@ -600,32 +600,32 @@ have no diff, so this is not cascade-layer behavior drift.
 ## Locked Decisions
 
 1. Layer adoption is an ownership migration, not a cleanup excuse.
-   - Moving a rule into a layer is valid only when the rule's owner is known.
-   - Broad selector cleanup, rhythm cleanup, and render-bridge cleanup remain
-     separate plans.
+    - Moving a rule into a layer is valid only when the rule's owner is known.
+    - Broad selector cleanup, rhythm cleanup, and render-bridge cleanup remain
+      separate plans.
 
 2. Theme defaults should be layered first.
-   - `settings`, `base`, `layout`, and simple `utilities` are the first safe
-     candidates.
-   - Component migration starts only after the low-risk bundle migration is
-     compiled and visually checked.
+    - `settings`, `base`, `layout`, and simple `utilities` are the first safe
+      candidates.
+    - Component migration starts only after the low-risk bundle migration is
+      compiled and visually checked.
 
 3. Override-sensitive families stay unlayered until split.
-   - Navigation, buttons, light-surface behavior, split-section media behavior,
-     vendor overrides, block overrides, and rules with documented `!important`
-     require explicit review before layering.
+    - Navigation, buttons, light-surface behavior, split-section media behavior,
+      vendor overrides, block overrides, and rules with documented `!important`
+      require explicit review before layering.
 
 4. Block CSS must be handled as its own channel.
-   - The block-registered styles in `inc/assets.php` are not just ordinary
-     bundle imports.
-   - Any block-layer migration must decide whether a file is a layered default,
-     an unlayered override, or split into both.
+    - The block-registered styles in `inc/assets.php` are not just ordinary
+      bundle imports.
+    - Any block-layer migration must decide whether a file is a layered default,
+      an unlayered override, or split into both.
 
 5. Vendor overrides are not automatically a layer.
-   - A layered `vendor-overrides` file can express theme-owned defaults around
-     third-party surfaces.
-   - Actual plugin override rules may need to remain unlayered because Ecwid
-     and Jetpack output is unlayered.
+    - A layered `vendor-overrides` file can express theme-owned defaults around
+      third-party surfaces.
+    - Actual plugin override rules may need to remain unlayered because Ecwid
+      and Jetpack output is unlayered.
 
 ## Execution Plan
 
@@ -647,15 +647,15 @@ Scope:
 - Inspect compiled `styles/dist/frontend.min.css` and
   `styles/dist/editor.min.css` for layer output.
 - Reconfirm the CSS delivery paths:
-  - main frontend bundle;
-  - editor style bundle;
-  - block-scoped styles from `wp_enqueue_block_style()`.
+    - main frontend bundle;
+    - editor style bundle;
+    - block-scoped styles from `wp_enqueue_block_style()`.
 - Capture the current `!important` families and classify them as:
-  - WordPress inline/block-support;
-  - core block;
-  - third-party plugin;
-  - saved-content compatibility;
-  - project-owned priority debt.
+    - WordPress inline/block-support;
+    - core block;
+    - third-party plugin;
+    - saved-content compatibility;
+    - project-owned priority debt.
 - Do not edit CSS in this cut.
 
 Acceptance:
@@ -685,12 +685,12 @@ least likely to be override-sensitive.
 Scope:
 
 - Convert low-risk imports to explicit layer imports:
-  - `shared/fonts.css` into `settings`;
-  - `shared/settings.css` into `settings`;
-  - `base/elements.css` into `base`, after checking saved preset fallbacks;
-  - `layout/index.css` into `layout`;
-  - `utilities/index.css` into `utilities`, except any utility that is proven
-    to require unlayered priority.
+    - `shared/fonts.css` into `settings`;
+    - `shared/settings.css` into `settings`;
+    - `base/elements.css` into `base`, after checking saved preset fallbacks;
+    - `layout/index.css` into `layout`;
+    - `utilities/index.css` into `utilities`, except any utility that is proven
+      to require unlayered priority.
 - Remove or replace misleading bare layer declarations in moved files.
 - Keep all block, component, vendor, and editor-canvas rules unchanged unless
   a file is directly in scope.
@@ -723,9 +723,9 @@ WordPress block output or bridge saved-content behavior.
 Scope:
 
 - Classify component files before moving them:
-  - safe theme-owned defaults;
-  - mixed default plus override;
-  - override-sensitive, leave unlayered.
+    - safe theme-owned defaults;
+    - mixed default plus override;
+    - override-sensitive, leave unlayered.
 - Start with low-risk component families such as archive cards, taxonomy pills,
   logos, motion, search results, single post, and template reveal, if current
   evidence confirms they do not need to beat unlayered WordPress/plugin CSS.
@@ -733,9 +733,9 @@ Scope:
   light-surface, synced sections, and cross-site banner CTA unless they are
   split into layered defaults plus explicit unlayered override tails.
 - For mixed files, either:
-  - keep the whole file unlayered for now; or
-  - wrap only the safe defaults in `@layer components { ... }` and leave the
-    override tail unlayered with comments.
+    - keep the whole file unlayered for now; or
+    - wrap only the safe defaults in `@layer components { ... }` and leave the
+      override tail unlayered with comments.
 
 Acceptance:
 
@@ -768,10 +768,10 @@ Scope:
 
 - Reconcile bundle imports with `inc/assets.php` block-style registrations.
 - For each block file, classify rules as:
-  - theme default safe for `@layer blocks`;
-  - required unlayered override tail;
-  - duplicate load-path debt;
-  - candidate for another plan.
+    - theme default safe for `@layer blocks`;
+    - required unlayered override tail;
+    - duplicate load-path debt;
+    - candidate for another plan.
 - Start with simpler block files before Navigation and Quote.
 - Keep core Navigation drawer priority rules unlayered until tests prove
   otherwise.
@@ -870,25 +870,25 @@ pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:
 ## Open Questions
 
 1. Should `vendor-overrides` remain a layer name?
-   - Option A: keep the name but use it only for low-priority vendor-adjacent
-     defaults.
-   - Option B: rename it to avoid implying plugin override strength.
-   - Recommendation: decide during Cut 4 after Ecwid and EmailOctopus evidence.
+    - Option A: keep the name but use it only for low-priority vendor-adjacent
+      defaults.
+    - Option B: rename it to avoid implying plugin override strength.
+    - Recommendation: decide during Cut 4 after Ecwid and EmailOctopus evidence.
 
 2. Should block-scoped CSS remain separately registered after block defaults are
    layered?
-   - Option A: keep block-scoped CSS for conditional loading.
-   - Option B: fold more block defaults into the main bundle.
-   - Recommendation: keep the current registration model until Cut 3 proves a
-     specific simplification is safe.
+    - Option A: keep block-scoped CSS for conditional loading.
+    - Option B: fold more block defaults into the main bundle.
+    - Recommendation: keep the current registration model until Cut 3 proves a
+      specific simplification is safe.
 
 3. Should mixed component files be split physically or with local `@layer`
    blocks?
-   - Option A: split files into `*-defaults.css` and `*-overrides.css`.
-   - Option B: keep files together and use `@layer components { ... }` for safe
-     defaults.
-   - Recommendation: prefer local `@layer` blocks first to reduce file churn;
-     split files only when the mixed ownership stays confusing.
+    - Option A: split files into `*-defaults.css` and `*-overrides.css`.
+    - Option B: keep files together and use `@layer components { ... }` for safe
+      defaults.
+    - Recommendation: prefer local `@layer` blocks first to reduce file churn;
+      split files only when the mixed ownership stays confusing.
 
 ## Closeout Criteria
 

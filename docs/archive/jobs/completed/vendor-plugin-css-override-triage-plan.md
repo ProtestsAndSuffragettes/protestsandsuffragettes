@@ -96,17 +96,17 @@ Current authored frontend vendor/plugin `!important` usage:
    alignment, autoplay, image sizing, and pagination behavior.
 2. Keep the current block-owned stylesheet registered with:
 
-   ```php
-   wp_enqueue_block_style(
-       'jetpack/slideshow',
-       array(
-           'handle' => 'protestsandsuffragettes-jetpack-slideshow',
-           'src'    => get_stylesheet_directory_uri() . '/styles/blocks/jetpack-slideshow.css',
-           'path'   => get_stylesheet_directory() . '/styles/blocks/jetpack-slideshow.css',
-           'deps'   => array( 'jetpack-block-slideshow', 'jetpack-swiper-library' ),
-       )
-   );
-   ```
+    ```php
+    wp_enqueue_block_style(
+        'jetpack/slideshow',
+        array(
+            'handle' => 'protestsandsuffragettes-jetpack-slideshow',
+            'src'    => get_stylesheet_directory_uri() . '/styles/blocks/jetpack-slideshow.css',
+            'path'   => get_stylesheet_directory() . '/styles/blocks/jetpack-slideshow.css',
+            'deps'   => array( 'jetpack-block-slideshow', 'jetpack-swiper-library' ),
+        )
+    );
+    ```
 
 3. Keep the disabled bullet-positioning rule on release-watch for a cycle, then
    delete it if no Jetpack slideshow regression appears.
@@ -170,11 +170,11 @@ feature decision.
    bundled stylesheet order.
 4. Scope selectors under Ecwid's rendered context:
 
-   ```css
-   html#ecwid_html body#ecwid_body .ec-store .grid-product__title-inner {
-     font-size: clamp(1rem, 2vw, 20px);
-   }
-   ```
+    ```css
+    html#ecwid_html body#ecwid_body .ec-store .grid-product__title-inner {
+    	font-size: clamp(1rem, 2vw, 20px);
+    }
+    ```
 
 5. Try a second pass with Ecwid-specific parent context before keeping
    `!important`; the existing price cleanup shows this can work for some rules.
@@ -278,11 +278,11 @@ expand it into broader Ecwid container hiding.
 4. For hydrated form internals, keep a theme-owned vendor stylesheet scoped to
    the exact form ID:
 
-   ```css
-   [data-form="5e60a222-ff72-11ef-8552-6b8c59d486cb"] .emailoctopus-form {
-     /* form-specific overrides only */
-   }
-   ```
+    ```css
+    [data-form='5e60a222-ff72-11ef-8552-6b8c59d486cb'] .emailoctopus-form {
+    	/* form-specific overrides only */
+    }
+    ```
 
 5. Re-test stronger hydrated selectors before retaining the current priorities.
 

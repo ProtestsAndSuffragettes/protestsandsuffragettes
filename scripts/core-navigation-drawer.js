@@ -8,10 +8,22 @@
 	const parentLabelSelector = ':scope > .wp-block-navigation-item__content';
 	const toggleSelector = ':scope > .wp-block-navigation-submenu__toggle';
 
+	/**
+	 * Find the open navigation drawer containing an element.
+	 *
+	 * @param {EventTarget|null} element Element inside the navigation drawer.
+	 * @return {Element|null} Open drawer element, if found.
+	 */
 	function getOpenDrawer(element) {
 		return element?.closest?.(drawerSelector);
 	}
 
+	/**
+	 * Find the submenu item inside an open navigation drawer.
+	 *
+	 * @param {EventTarget|null} element Element inside a submenu item.
+	 * @return {Element|null} Submenu item element, if inside an open drawer.
+	 */
 	function getSubmenuItem(element) {
 		const submenuItem = element?.closest?.(submenuSelector);
 
@@ -22,6 +34,11 @@
 		return submenuItem;
 	}
 
+	/**
+	 * Collapse all expanded submenus inside a drawer.
+	 *
+	 * @param {Element} drawer Open navigation drawer element.
+	 */
 	function closeExpandedSubmenus(drawer) {
 		drawer
 			.querySelectorAll(
@@ -30,6 +47,11 @@
 			.forEach((toggle) => toggle.click());
 	}
 
+	/**
+	 * Align the drawer close button with the opening trigger icon.
+	 *
+	 * @param {Element} openButton Navigation drawer open button.
+	 */
 	function setCloseButtonPosition(openButton) {
 		const navigation = openButton?.closest?.(navigationSelector);
 

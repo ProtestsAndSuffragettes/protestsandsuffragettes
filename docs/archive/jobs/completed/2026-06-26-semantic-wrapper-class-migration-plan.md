@@ -19,11 +19,11 @@ hooks that describe the section's role in the PNS design system.
 
 Use a small, predictable class stack on the outer project-owned wrapper:
 
-| Class type | Example | Purpose |
-| ---------- | ------- | ------- |
-| Base role | `pns-section` | Generic hook for PNS-authored reusable sections. |
-| Family/category | `pns-herstories`, `pns-quotes`, `pns-layout`, `pns-synced-section` | Broad grouping, largely derived from pattern/template category names. |
-| Semantic instance | `pns-activist-hero`, `pns-shop-intro`, `pns-blockquote-cover` | Stable section-specific hook for styling, migration matching, and QA. |
+| Class type        | Example                                                            | Purpose                                                               |
+| ----------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| Base role         | `pns-section`                                                      | Generic hook for PNS-authored reusable sections.                      |
+| Family/category   | `pns-herstories`, `pns-quotes`, `pns-layout`, `pns-synced-section` | Broad grouping, largely derived from pattern/template category names. |
+| Semantic instance | `pns-activist-hero`, `pns-shop-intro`, `pns-blockquote-cover`      | Stable section-specific hook for styling, migration matching, and QA. |
 
 Rules:
 
@@ -51,39 +51,39 @@ choosing final names or mutating content.
 Survey scope:
 
 - Filesystem standalone theme sources:
-  - `templates/*.html`
-  - `parts/*.html`
-  - `patterns/*.php`
-  - `synced-patterns/*.html`
+    - `templates/*.html`
+    - `parts/*.html`
+    - `patterns/*.php`
+    - `synced-patterns/*.html`
 - Database-backed WordPress sources:
-  - `wp_template`
-  - `wp_template_part`
-  - `wp_block`
-  - `page`
-  - `post`
-  - `blockmeister_pattern`
-  - `wp_navigation` only if wrapper classes are embedded in nav-containing
-    content rather than the template part.
+    - `wp_template`
+    - `wp_template_part`
+    - `wp_block`
+    - `page`
+    - `post`
+    - `blockmeister_pattern`
+    - `wp_navigation` only if wrapper classes are embedded in nav-containing
+      content rather than the template part.
 - Existing CSS hooks that already imply semantic ownership:
-  - `.shop-intro`
-  - `.previous-next`
-  - `.active-dates`
-  - `.fun-facts`
-  - `.footer-logo`
-  - any other `pns-*`, section, or page-specific selectors.
+    - `.shop-intro`
+    - `.previous-next`
+    - `.active-dates`
+    - `.fun-facts`
+    - `.footer-logo`
+    - any other `pns-*`, section, or page-specific selectors.
 
 Survey outputs:
 
 - A table of candidate objects with:
-  - source type;
-  - file path or post ID;
-  - title/slug;
-  - current outer block type;
-  - current outer `className`;
-  - proposed base/family/semantic classes;
-  - whether it is copied markup, synced content, template structure, or a
-    plugin-owned dependency;
-  - migration risk.
+    - source type;
+    - file path or post ID;
+    - title/slug;
+    - current outer block type;
+    - current outer `className`;
+    - proposed base/family/semantic classes;
+    - whether it is copied markup, synced content, template structure, or a
+      plugin-owned dependency;
+    - migration risk.
 - A list of objects to exclude because they are plugin-owned, stale, draft-only,
   or not PNS-authored.
 - A rollback/export list for every DB post type that will be touched in later
@@ -158,12 +158,12 @@ Tooling requirements:
 - Never depend on old export/source IDs.
 - Support `--dry-run` and `--apply`.
 - Print a per-record report of:
-  - post ID;
-  - post type;
-  - title;
-  - matched section;
-  - classes added;
-  - whether content changed.
+    - post ID;
+    - post type;
+    - title;
+    - matched section;
+    - classes added;
+    - whether content changed.
 - Export rollback JSON before `--apply`.
 
 Gate before Phase 4:
@@ -244,37 +244,37 @@ Phase 0 confirmed this class model for implementation:
   an owned wrapper already exists;
 - draft-only fixtures and records are skipped.
 
-| Object | Family class | Semantic class |
-| ------ | ------------ | -------------- |
-| Welcome Header | `pns-layout` | `pns-welcome-header` |
-| Basic Centred Content | `pns-layout` | `pns-basic-centred-content` |
-| Suffragette Stats | `pns-layout` | `pns-suffragette-stats` |
-| Previous Next | `pns-layout` | `pns-previous-next` |
-| Two Columns | `pns-layout` | `pns-two-columns` |
-| Blockquote Cover | `pns-quotes` | `pns-blockquote-cover` |
-| Blockquote With Red Line | `pns-quotes` | `pns-blockquote-with-red-line` |
-| Activist Hero | `pns-herstories` | `pns-activist-hero` |
-| Activist Text and Media | `pns-herstories` | `pns-activist-text-media` |
-| Activist Facts | `pns-herstories` | `pns-activist-facts` |
-| Activist Image Strip | `pns-herstories` | `pns-activist-image-strip` |
-| Shop Intro | `pns-synced-section` | `pns-shop-intro` |
-| Connect Social | `pns-synced-section` | `pns-connect-social` |
-| Read All About It | `pns-synced-section` | `pns-read-all-about-it` |
-| Contact Form | `pns-synced-section` | `pns-contact-form` |
-| Contact Form Original Copy | `pns-synced-section` | `pns-contact-form-original-copy` |
-| Contact Form Octopus Template Part | `pns-template-part` | `pns-contact-form-octopus` |
-| Header Template Part | `pns-template-part` | `pns-header` |
-| Footer Template Part | `pns-template-part` | `pns-footer` |
-| 404 Template | `pns-template` | `pns-template-404` |
-| Archive Template | `pns-template` | `pns-template-archive` |
-| Education Pack Giveaway Template | `pns-template` | `pns-template-education-pack-giveaway` |
-| Home Template | `pns-template` | `pns-template-home` |
-| Index Template | `pns-template` | `pns-template-index` |
-| Default Page Template | `pns-template` | `pns-template-page` |
-| Page No Contact Form Template | `pns-template` | `pns-template-page-no-contact-form` |
-| Activist Page Template | `pns-template` | `pns-template-activist` |
-| Search Template | `pns-template` | `pns-template-search` |
-| Single Template | `pns-template` | `pns-template-single` |
+| Object                             | Family class         | Semantic class                         |
+| ---------------------------------- | -------------------- | -------------------------------------- |
+| Welcome Header                     | `pns-layout`         | `pns-welcome-header`                   |
+| Basic Centred Content              | `pns-layout`         | `pns-basic-centred-content`            |
+| Suffragette Stats                  | `pns-layout`         | `pns-suffragette-stats`                |
+| Previous Next                      | `pns-layout`         | `pns-previous-next`                    |
+| Two Columns                        | `pns-layout`         | `pns-two-columns`                      |
+| Blockquote Cover                   | `pns-quotes`         | `pns-blockquote-cover`                 |
+| Blockquote With Red Line           | `pns-quotes`         | `pns-blockquote-with-red-line`         |
+| Activist Hero                      | `pns-herstories`     | `pns-activist-hero`                    |
+| Activist Text and Media            | `pns-herstories`     | `pns-activist-text-media`              |
+| Activist Facts                     | `pns-herstories`     | `pns-activist-facts`                   |
+| Activist Image Strip               | `pns-herstories`     | `pns-activist-image-strip`             |
+| Shop Intro                         | `pns-synced-section` | `pns-shop-intro`                       |
+| Connect Social                     | `pns-synced-section` | `pns-connect-social`                   |
+| Read All About It                  | `pns-synced-section` | `pns-read-all-about-it`                |
+| Contact Form                       | `pns-synced-section` | `pns-contact-form`                     |
+| Contact Form Original Copy         | `pns-synced-section` | `pns-contact-form-original-copy`       |
+| Contact Form Octopus Template Part | `pns-template-part`  | `pns-contact-form-octopus`             |
+| Header Template Part               | `pns-template-part`  | `pns-header`                           |
+| Footer Template Part               | `pns-template-part`  | `pns-footer`                           |
+| 404 Template                       | `pns-template`       | `pns-template-404`                     |
+| Archive Template                   | `pns-template`       | `pns-template-archive`                 |
+| Education Pack Giveaway Template   | `pns-template`       | `pns-template-education-pack-giveaway` |
+| Home Template                      | `pns-template`       | `pns-template-home`                    |
+| Index Template                     | `pns-template`       | `pns-template-index`                   |
+| Default Page Template              | `pns-template`       | `pns-template-page`                    |
+| Page No Contact Form Template      | `pns-template`       | `pns-template-page-no-contact-form`    |
+| Activist Page Template             | `pns-template`       | `pns-template-activist`                |
+| Search Template                    | `pns-template`       | `pns-template-search`                  |
+| Single Template                    | `pns-template`       | `pns-template-single`                  |
 
 ## Migration Tracker
 
@@ -298,65 +298,65 @@ template: protestsandsuffragettes-standalone
 
 ### Filesystem Template Sources
 
-| Source | Status | Notes |
-| ------ | ------ | ----- |
-| `templates/404.html` | Updated | Has `pns-template pns-template-404`. |
-| `templates/archive.html` | Updated | Has `pns-template pns-template-archive`. |
-| `templates/education-pack-giveaway-2.html` | Updated | Has `pns-template pns-template-education-pack-giveaway`. |
-| `templates/home.html` | Updated | Has `pns-template pns-template-home`. |
-| `templates/index.html` | Updated | Has `pns-template pns-template-index`. |
-| `templates/page.html` | Updated | Has `pns-template pns-template-page`. |
-| `templates/page-activist.html` | Updated | Has `pns-template pns-template-activist`; keeps legacy `pns-activist-template`. |
-| `templates/page-no-contact-form.html` | Updated | Has `pns-template pns-template-page-no-contact-form`. |
-| `templates/search.html` | Updated | Has `pns-template pns-template-search`. |
-| `templates/single.html` | Updated | Has `pns-template pns-template-single`. |
-| `parts/contact-form-octopus-tempate-part.html` | Updated | Has `pns-template-part pns-contact-form-octopus`. |
-| `parts/footer.html` | Updated | Has `pns-template-part pns-footer`. |
-| `parts/header.html` | Updated | Has `pns-template-part pns-header`. |
+| Source                                         | Status  | Notes                                                                           |
+| ---------------------------------------------- | ------- | ------------------------------------------------------------------------------- |
+| `templates/404.html`                           | Updated | Has `pns-template pns-template-404`.                                            |
+| `templates/archive.html`                       | Updated | Has `pns-template pns-template-archive`.                                        |
+| `templates/education-pack-giveaway-2.html`     | Updated | Has `pns-template pns-template-education-pack-giveaway`.                        |
+| `templates/home.html`                          | Updated | Has `pns-template pns-template-home`.                                           |
+| `templates/index.html`                         | Updated | Has `pns-template pns-template-index`.                                          |
+| `templates/page.html`                          | Updated | Has `pns-template pns-template-page`.                                           |
+| `templates/page-activist.html`                 | Updated | Has `pns-template pns-template-activist`; keeps legacy `pns-activist-template`. |
+| `templates/page-no-contact-form.html`          | Updated | Has `pns-template pns-template-page-no-contact-form`.                           |
+| `templates/search.html`                        | Updated | Has `pns-template pns-template-search`.                                         |
+| `templates/single.html`                        | Updated | Has `pns-template pns-template-single`.                                         |
+| `parts/contact-form-octopus-tempate-part.html` | Updated | Has `pns-template-part pns-contact-form-octopus`.                               |
+| `parts/footer.html`                            | Updated | Has `pns-template-part pns-footer`.                                             |
+| `parts/header.html`                            | Updated | Has `pns-template-part pns-header`.                                             |
 
 ### Saved Template And Template-Part Records
 
-| ID | Type | Slug | Theme | Status | Notes |
-| -- | ---- | ---- | ----- | ------ | ----- |
+| ID     | Type          | Slug   | Theme                                | Status  | Notes                                                             |
+| ------ | ------------- | ------ | ------------------------------------ | ------- | ----------------------------------------------------------------- |
 | `5325` | `wp_template` | `page` | `protestsandsuffragettes-standalone` | Updated | Active saved page template; has `pns-template pns-template-page`. |
 
 ### Page Content Records
 
-| ID | Status | Slug | Title | Tracker Status | Notes |
-| -- | ------ | ---- | ----- | -------------- | ----- |
-| `3` | `publish` | `privacy-policy` | Privacy Policy | Skipped | No copied PNS template section detected. |
-| `42` | `publish` | `mary-barbour` | Mary Barbour | Updated | Activist hero, shop intro, quote sections, and previous/next wrappers migrated. |
-| `49` | `publish` | `about-2` | Protests and Suffragettes | Updated with pending ancestry review | Homepage welcome header and blockquote-with-red-line wrappers migrated; middle content groups still need source-pattern ancestry classification. |
-| `445` | `draft` | `resources` | [ Resources -- may be useful text here to copy over ] | Skipped | Draft content skipped by migration policy. |
-| `565` | `publish` | `shop` | Shop | Skipped | No copied PNS template section detected in page content; page uses template/synced sources for structure. |
-| `1066` | `publish` | `artworks` | ArtWorks | Updated | Copied quote wrappers migrated. |
-| `1524` | `draft` |  | [ Test Page ] | Skipped | Draft content skipped by migration policy. |
-| `1758` | `draft` |  | **TEMPLATE A - duplicate of Front Page / Home Page | Skipped | Draft template copy skipped by migration policy. |
-| `1761` | `draft` |  | **TEMPLATE B – duplicate of Art Works | Skipped | Draft template copy skipped by migration policy. |
-| `1783` | `publish` | `herstories` | Herstories | Updated | Copied quote wrappers migrated. |
-| `1786` | `publish` | `educational-resources` | Educational Resources | Updated | Copied quote wrappers migrated. |
-| `1789` | `publish` | `about` | About | Updated | Copied quote wrappers migrated. |
-| `1797` | `draft` | `our-work-with-wikipedia-going-live-round-2` | Our work with Wikipedia [GOING LIVE ROUND 2] | Skipped | Draft content skipped by migration policy. |
-| `1828` | `draft` |  | ** TEMPLATE C – duplicate of Mary Barbour | Skipped | Draft template copy skipped by migration policy. |
-| `1833` | `draft` |  | Agnes Dollan | Skipped | Draft activist copy skipped by migration policy. |
-| `1848` | `draft` |  | Jessie Soga | Skipped | Draft activist copy skipped by migration policy. |
-| `1855` | `draft` |  | Georgiana Solomon | Skipped | Draft activist copy skipped by migration policy. |
-| `1861` | `private` | `test-page-2` | [ Test Page 2 – FEEL FREE TO PLAY ABOUT WITH EDITING THIS ONE :) ] | Skipped | Private test content skipped by migration policy. |
-| `1869` | `draft` |  | Helen Fraser | Skipped | Draft activist copy skipped by migration policy. |
-| `2363` | `publish` | `shenanigans` | Shenanigans | Updated | Copied quote wrapper migrated. |
-| `2874` | `draft` |  | Lila Clunas-DRAFT | Skipped | Draft activist copy skipped by migration policy. |
-| `3228` | `publish` | `store-block-test` | Store BLOCK TEST | Updated | Activist hero, shop intro, quote sections, and previous/next wrappers migrated. |
-| `3677` | `publish` | `glasgow-herstory-workshops` | Glasgow Herstory Workshops | Updated | Copied quote wrappers migrated. |
-| `3819` | `draft` |  | TEST ACTIVIST PAGE June 2023 | Skipped | Draft activist test page skipped by migration policy. |
-| `4501` | `publish` | `workshop-unleashing-the-suffragette-spirit` | Workshop – Unleashing the Suffragette Spirit | Updated | Copied quote wrappers migrated. |
-| `4551` | `draft` |  | TEST PAGE | Skipped | Draft content skipped by migration policy. |
-| `4629` | `publish` | `edu-giveaway` | Education Pack Giveaway – SIGN UP for FREE DOWNLOAD and DISCOUNT CODE | Updated | Copied quote wrappers migrated. |
-| `4735` | `publish` | `gender-inclusion-policy` | Gender Inclusion Policy Statement | Skipped | No copied PNS template section detected. |
-| `5028` | `publish` | `work-with-us-past-deadlines` | Work with Us – Business Development Lead | Skipped | No copied PNS template section detected. |
-| `5128` | `publish` | `work-with-us-argyll` | Work with Us – Argyll | Skipped | No copied PNS template section detected. |
-| `5190` | `publish` | `news` | News | Skipped | No copied PNS template section detected; route behavior comes from templates/query context. |
-| `5265` | `publish` | `pns-pattern-qa` | PNS Pattern QA | Updated | Welcome header, activist hero, quote, and quote-cover wrappers migrated. |
-| `5277` | `publish` | `pattern-test` | Pattern Test | Updated | Shop intro wrapper migrated. |
+| ID     | Status    | Slug                                         | Title                                                                 | Tracker Status                       | Notes                                                                                                                                            |
+| ------ | --------- | -------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `3`    | `publish` | `privacy-policy`                             | Privacy Policy                                                        | Skipped                              | No copied PNS template section detected.                                                                                                         |
+| `42`   | `publish` | `mary-barbour`                               | Mary Barbour                                                          | Updated                              | Activist hero, shop intro, quote sections, and previous/next wrappers migrated.                                                                  |
+| `49`   | `publish` | `about-2`                                    | Protests and Suffragettes                                             | Updated with pending ancestry review | Homepage welcome header and blockquote-with-red-line wrappers migrated; middle content groups still need source-pattern ancestry classification. |
+| `445`  | `draft`   | `resources`                                  | [ Resources -- may be useful text here to copy over ]                 | Skipped                              | Draft content skipped by migration policy.                                                                                                       |
+| `565`  | `publish` | `shop`                                       | Shop                                                                  | Skipped                              | No copied PNS template section detected in page content; page uses template/synced sources for structure.                                        |
+| `1066` | `publish` | `artworks`                                   | ArtWorks                                                              | Updated                              | Copied quote wrappers migrated.                                                                                                                  |
+| `1524` | `draft`   |                                              | [ Test Page ]                                                         | Skipped                              | Draft content skipped by migration policy.                                                                                                       |
+| `1758` | `draft`   |                                              | \*\*TEMPLATE A - duplicate of Front Page / Home Page                  | Skipped                              | Draft template copy skipped by migration policy.                                                                                                 |
+| `1761` | `draft`   |                                              | \*\*TEMPLATE B – duplicate of Art Works                               | Skipped                              | Draft template copy skipped by migration policy.                                                                                                 |
+| `1783` | `publish` | `herstories`                                 | Herstories                                                            | Updated                              | Copied quote wrappers migrated.                                                                                                                  |
+| `1786` | `publish` | `educational-resources`                      | Educational Resources                                                 | Updated                              | Copied quote wrappers migrated.                                                                                                                  |
+| `1789` | `publish` | `about`                                      | About                                                                 | Updated                              | Copied quote wrappers migrated.                                                                                                                  |
+| `1797` | `draft`   | `our-work-with-wikipedia-going-live-round-2` | Our work with Wikipedia [GOING LIVE ROUND 2]                          | Skipped                              | Draft content skipped by migration policy.                                                                                                       |
+| `1828` | `draft`   |                                              | \*\* TEMPLATE C – duplicate of Mary Barbour                           | Skipped                              | Draft template copy skipped by migration policy.                                                                                                 |
+| `1833` | `draft`   |                                              | Agnes Dollan                                                          | Skipped                              | Draft activist copy skipped by migration policy.                                                                                                 |
+| `1848` | `draft`   |                                              | Jessie Soga                                                           | Skipped                              | Draft activist copy skipped by migration policy.                                                                                                 |
+| `1855` | `draft`   |                                              | Georgiana Solomon                                                     | Skipped                              | Draft activist copy skipped by migration policy.                                                                                                 |
+| `1861` | `private` | `test-page-2`                                | [ Test Page 2 – FEEL FREE TO PLAY ABOUT WITH EDITING THIS ONE :) ]    | Skipped                              | Private test content skipped by migration policy.                                                                                                |
+| `1869` | `draft`   |                                              | Helen Fraser                                                          | Skipped                              | Draft activist copy skipped by migration policy.                                                                                                 |
+| `2363` | `publish` | `shenanigans`                                | Shenanigans                                                           | Updated                              | Copied quote wrapper migrated.                                                                                                                   |
+| `2874` | `draft`   |                                              | Lila Clunas-DRAFT                                                     | Skipped                              | Draft activist copy skipped by migration policy.                                                                                                 |
+| `3228` | `publish` | `store-block-test`                           | Store BLOCK TEST                                                      | Updated                              | Activist hero, shop intro, quote sections, and previous/next wrappers migrated.                                                                  |
+| `3677` | `publish` | `glasgow-herstory-workshops`                 | Glasgow Herstory Workshops                                            | Updated                              | Copied quote wrappers migrated.                                                                                                                  |
+| `3819` | `draft`   |                                              | TEST ACTIVIST PAGE June 2023                                          | Skipped                              | Draft activist test page skipped by migration policy.                                                                                            |
+| `4501` | `publish` | `workshop-unleashing-the-suffragette-spirit` | Workshop – Unleashing the Suffragette Spirit                          | Updated                              | Copied quote wrappers migrated.                                                                                                                  |
+| `4551` | `draft`   |                                              | TEST PAGE                                                             | Skipped                              | Draft content skipped by migration policy.                                                                                                       |
+| `4629` | `publish` | `edu-giveaway`                               | Education Pack Giveaway – SIGN UP for FREE DOWNLOAD and DISCOUNT CODE | Updated                              | Copied quote wrappers migrated.                                                                                                                  |
+| `4735` | `publish` | `gender-inclusion-policy`                    | Gender Inclusion Policy Statement                                     | Skipped                              | No copied PNS template section detected.                                                                                                         |
+| `5028` | `publish` | `work-with-us-past-deadlines`                | Work with Us – Business Development Lead                              | Skipped                              | No copied PNS template section detected.                                                                                                         |
+| `5128` | `publish` | `work-with-us-argyll`                        | Work with Us – Argyll                                                 | Skipped                              | No copied PNS template section detected.                                                                                                         |
+| `5190` | `publish` | `news`                                       | News                                                                  | Skipped                              | No copied PNS template section detected; route behavior comes from templates/query context.                                                      |
+| `5265` | `publish` | `pns-pattern-qa`                             | PNS Pattern QA                                                        | Updated                              | Welcome header, activist hero, quote, and quote-cover wrappers migrated.                                                                         |
+| `5277` | `publish` | `pattern-test`                               | Pattern Test                                                          | Updated                              | Shop intro wrapper migrated.                                                                                                                     |
 
 ### Homepage Ancestry Example
 
@@ -369,14 +369,14 @@ title: Protests and Suffragettes
 template shell: wp_template 5325, pns-template pns-template-page
 ```
 
-| Order | Saved block shape | Confirmed ancestor | Current wrapper state | Tracker Status | Notes |
-| ----- | ----------------- | ------------------ | --------------------- | -------------- | ----- |
-| 1 | `core/cover.jumbo-header` | `patterns/welcome-header.php`, `pns/welcome-header` | `jumbo-header pns-section pns-layout pns-welcome-header` | Updated | Deterministic ancestry from `jumbo-header` plus homepage header image/shape. |
-| 2 | `core/group > core/columns > jetpack/slideshow + text/buttons` | Pending classification | No semantic outer wrapper yet | Pending ancestry review | Likely inherited/custom homepage content, but no stable current pattern marker confirms a source. |
-| 3 | `core/group > core/columns > image + text/buttons` | Pending classification | No semantic outer wrapper yet | Pending ancestry review | Similar to a two-column content section, but does not match current `pns/two-columns` source closely enough to migrate without review. |
-| 4 | `core/cover` containing `wp:quote`, `Quote_image_1.jpg`, and `Red-Keyline.svg` | `patterns/blockquote-with-red-line.php`, `pns/blockquote-with-red-line` | `pns-section pns-quotes pns-blockquote-with-red-line` | Updated | Deterministic ancestry from quote cover image plus red keyline marker. |
-| 5 | `core/group > core/columns.vw-100.no-gap.alignfull` | Pending classification | No semantic outer wrapper yet | Pending ancestry review | Looks like an inherited homepage/media text section, but lacks a confirmed standalone source pattern marker. |
-| 6 | `core/block` ref `1509` | Synced pattern `Shop Intro`, `synced-patterns/shop-intro.html` | Source `wp_block` and fixture have `pns-section pns-synced-section pns-shop-intro` | Updated | Referenced synced pattern; edits to `wp_block` `1509` update all references. |
+| Order | Saved block shape                                                              | Confirmed ancestor                                                      | Current wrapper state                                                              | Tracker Status          | Notes                                                                                                                                  |
+| ----- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | `core/cover.jumbo-header`                                                      | `patterns/welcome-header.php`, `pns/welcome-header`                     | `jumbo-header pns-section pns-layout pns-welcome-header`                           | Updated                 | Deterministic ancestry from `jumbo-header` plus homepage header image/shape.                                                           |
+| 2     | `core/group > core/columns > jetpack/slideshow + text/buttons`                 | Pending classification                                                  | No semantic outer wrapper yet                                                      | Pending ancestry review | Likely inherited/custom homepage content, but no stable current pattern marker confirms a source.                                      |
+| 3     | `core/group > core/columns > image + text/buttons`                             | Pending classification                                                  | No semantic outer wrapper yet                                                      | Pending ancestry review | Similar to a two-column content section, but does not match current `pns/two-columns` source closely enough to migrate without review. |
+| 4     | `core/cover` containing `wp:quote`, `Quote_image_1.jpg`, and `Red-Keyline.svg` | `patterns/blockquote-with-red-line.php`, `pns/blockquote-with-red-line` | `pns-section pns-quotes pns-blockquote-with-red-line`                              | Updated                 | Deterministic ancestry from quote cover image plus red keyline marker.                                                                 |
+| 5     | `core/group > core/columns.vw-100.no-gap.alignfull`                            | Pending classification                                                  | No semantic outer wrapper yet                                                      | Pending ancestry review | Looks like an inherited homepage/media text section, but lacks a confirmed standalone source pattern marker.                           |
+| 6     | `core/block` ref `1509`                                                        | Synced pattern `Shop Intro`, `synced-patterns/shop-intro.html`          | Source `wp_block` and fixture have `pns-section pns-synced-section pns-shop-intro` | Updated                 | Referenced synced pattern; edits to `wp_block` `1509` update all references.                                                           |
 
 This table is the model for page-level tracking: each saved page should list
 its copied sections, confirmed source ancestor, current wrapper state, and
@@ -405,19 +405,19 @@ Excluded nav entries:
 - `News` is a submenu label without a linked page ID in navigation ref `1035`.
 - `We're Hiring` duplicates `/about/work-with-us-argyll/`.
 
-| Nav page | Page ID | URL source | Confirmed ancestors | Updated wrapper state | Pending ancestry review |
-| -------- | ------- | ---------- | ------------------- | --------------------- | ----------------------- |
-| ArtWorks | `1066` | `/artworks/` | `pns/blockquote-with-red-line` x2; synced `Shop Intro` ref `1509` | Quote wrappers and synced shop source updated. | Hero cover plus four content groups/columns lack confirmed standalone source-pattern classes. |
-| About | `1789` | `/about/` submenu parent | `pns/blockquote-with-red-line` x1 | Quote wrapper updated. | Hero cover plus four content groups/columns lack confirmed standalone source-pattern classes. |
-| Work with Us – Argyll | `5128` | `/about/work-with-us-argyll/` custom link | None confirmed yet | No migrated copied PNS section detected. | Single `core/group.mt0` content wrapper likely needs classification against `pns/basic-centred-content` or another content template. |
-| Gender Inclusion Policy Statement | `4735` | `/about/gender-inclusion-policy/` | None confirmed yet | No migrated copied PNS section detected. | Single `core/group.mt0` content wrapper likely needs classification against `pns/basic-centred-content` or another content template. |
-| Herstories | `1783` | `/herstories/` submenu parent | `pns/blockquote-with-red-line` x2; synced `Shop Intro` ref `1509` | Quote wrappers and synced shop source updated. | Hero cover plus four content groups/columns lack confirmed standalone source-pattern classes. |
-| Mary Barbour | `42` | Herstories `core/page-list` child | `pns/activist-hero`; `pns/blockquote-with-red-line`; `pns-shop-intro`; `pns/previous-next`; synced `Shop Intro` ref `1509` | Confirmed wrappers updated on hero, quotes, shop intro, previous/next, and synced shop source. | Several middle content/media sections still need ancestry classification against Herstories source sections such as text/media, facts, image strip, or custom content. |
-| Shenanigans | `2363` | `/shenanigans/` submenu parent | `pns/blockquote-with-red-line` x1 | Quote wrapper updated. | Hero cover plus four content groups/columns lack confirmed standalone source-pattern classes. |
-| Workshop – Unleashing the Suffragette Spirit | `4501` | `/shenanigans/workshop-unleashing-the-suffragette-spirit/` | `pns/blockquote-with-red-line` x2; synced `Shop Intro` ref `1509` | Quote wrappers and synced shop source updated. | Hero cover plus three content groups/columns lack confirmed standalone source-pattern classes. |
-| Glasgow Herstory Workshops | `3677` | `/shenanigans/glasgow-herstory-workshops/` | `pns/blockquote-with-red-line` x2; synced `Shop Intro` ref `1509` | Quote wrappers and synced shop source updated. | Hero cover plus three content groups/columns lack confirmed standalone source-pattern classes. |
-| Educational Resources | `1786` | `/educational-resources/` | `pns/blockquote-with-red-line` x2; synced `Shop Intro` ref `1509` | Quote wrappers and synced shop source updated. | Hero cover plus four content groups/columns lack confirmed standalone source-pattern classes. |
-| Shop | `565` | `/shop/` | None confirmed in page content | No copied PNS page section detected; page uses template/synced sources for structure. | Single `core/group.mt0` wrapper needs classification if it is intended to inherit a standalone source pattern. |
+| Nav page                                     | Page ID | URL source                                                 | Confirmed ancestors                                                                                                        | Updated wrapper state                                                                          | Pending ancestry review                                                                                                                                                |
+| -------------------------------------------- | ------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ArtWorks                                     | `1066`  | `/artworks/`                                               | `pns/blockquote-with-red-line` x2; synced `Shop Intro` ref `1509`                                                          | Quote wrappers and synced shop source updated.                                                 | Hero cover plus four content groups/columns lack confirmed standalone source-pattern classes.                                                                          |
+| About                                        | `1789`  | `/about/` submenu parent                                   | `pns/blockquote-with-red-line` x1                                                                                          | Quote wrapper updated.                                                                         | Hero cover plus four content groups/columns lack confirmed standalone source-pattern classes.                                                                          |
+| Work with Us – Argyll                        | `5128`  | `/about/work-with-us-argyll/` custom link                  | None confirmed yet                                                                                                         | No migrated copied PNS section detected.                                                       | Single `core/group.mt0` content wrapper likely needs classification against `pns/basic-centred-content` or another content template.                                   |
+| Gender Inclusion Policy Statement            | `4735`  | `/about/gender-inclusion-policy/`                          | None confirmed yet                                                                                                         | No migrated copied PNS section detected.                                                       | Single `core/group.mt0` content wrapper likely needs classification against `pns/basic-centred-content` or another content template.                                   |
+| Herstories                                   | `1783`  | `/herstories/` submenu parent                              | `pns/blockquote-with-red-line` x2; synced `Shop Intro` ref `1509`                                                          | Quote wrappers and synced shop source updated.                                                 | Hero cover plus four content groups/columns lack confirmed standalone source-pattern classes.                                                                          |
+| Mary Barbour                                 | `42`    | Herstories `core/page-list` child                          | `pns/activist-hero`; `pns/blockquote-with-red-line`; `pns-shop-intro`; `pns/previous-next`; synced `Shop Intro` ref `1509` | Confirmed wrappers updated on hero, quotes, shop intro, previous/next, and synced shop source. | Several middle content/media sections still need ancestry classification against Herstories source sections such as text/media, facts, image strip, or custom content. |
+| Shenanigans                                  | `2363`  | `/shenanigans/` submenu parent                             | `pns/blockquote-with-red-line` x1                                                                                          | Quote wrapper updated.                                                                         | Hero cover plus four content groups/columns lack confirmed standalone source-pattern classes.                                                                          |
+| Workshop – Unleashing the Suffragette Spirit | `4501`  | `/shenanigans/workshop-unleashing-the-suffragette-spirit/` | `pns/blockquote-with-red-line` x2; synced `Shop Intro` ref `1509`                                                          | Quote wrappers and synced shop source updated.                                                 | Hero cover plus three content groups/columns lack confirmed standalone source-pattern classes.                                                                         |
+| Glasgow Herstory Workshops                   | `3677`  | `/shenanigans/glasgow-herstory-workshops/`                 | `pns/blockquote-with-red-line` x2; synced `Shop Intro` ref `1509`                                                          | Quote wrappers and synced shop source updated.                                                 | Hero cover plus three content groups/columns lack confirmed standalone source-pattern classes.                                                                         |
+| Educational Resources                        | `1786`  | `/educational-resources/`                                  | `pns/blockquote-with-red-line` x2; synced `Shop Intro` ref `1509`                                                          | Quote wrappers and synced shop source updated.                                                 | Hero cover plus four content groups/columns lack confirmed standalone source-pattern classes.                                                                          |
+| Shop                                         | `565`   | `/shop/`                                                   | None confirmed in page content                                                                                             | No copied PNS page section detected; page uses template/synced sources for structure.          | Single `core/group.mt0` wrapper needs classification if it is intended to inherit a standalone source pattern.                                                         |
 
 Main-nav ancestry conclusion:
 
@@ -433,30 +433,30 @@ Main-nav ancestry conclusion:
 
 ### Post Content Records
 
-| ID | Status | Slug | Title | Tracker Status | Notes |
-| -- | ------ | ---- | ----- | -------------- | ----- |
-| `5192` | `publish` | `fixture-community-update-with-comments` | Fixture: Community update with nested comments | Skipped | Fixture post; no copied PNS template section detected. |
-| `5193` | `publish` | `fixture-very-long-news-title-that-wraps-across-multiple-lines` | Fixture: A very long news title that should wrap across multiple lines without breaking the listing layout | Skipped | Fixture post; no copied PNS template section detected. |
-| `5194` | `publish` | `fixture-block-coverage-headings-lists-table-buttons` | Fixture: Block coverage for headings, lists, table, and buttons | Skipped | Fixture post; no copied PNS template section detected. |
-| `5195` | `publish` | `fixture-no-featured-image` | Fixture: Post without a featured image | Skipped | Fixture post; no copied PNS template section detected. |
-| `5196` | `publish` | `fixture-comments-closed` | Fixture: Comments closed example | Skipped | Fixture post; no copied PNS template section detected. |
-| `5197` | `publish` | `fixture-manual-excerpt` | Fixture: Manual excerpt should appear on listing views | Skipped | Fixture post; no copied PNS template section detected. |
-| `5198` | `publish` | `fixture-category-and-tag-links` | Fixture: Category and tag link coverage | Skipped | Fixture post; no copied PNS template section detected. |
-| `5199` | `publish` | `fixture-pagination-01` | Fixture: Pagination item 01 | Skipped | Fixture post; no copied PNS template section detected. |
-| `5200` | `publish` | `fixture-pagination-02` | Fixture: Pagination item 02 | Skipped | Fixture post; no copied PNS template section detected. |
-| `5201` | `publish` | `fixture-pagination-03` | Fixture: Pagination item 03 | Skipped | Fixture post; no copied PNS template section detected. |
-| `5202` | `publish` | `fixture-pagination-04` | Fixture: Pagination item 04 | Skipped | Fixture post; no copied PNS template section detected. |
-| `5203` | `publish` | `fixture-pagination-05` | Fixture: Pagination item 05 | Skipped | Fixture post; no copied PNS template section detected. |
+| ID     | Status    | Slug                                                            | Title                                                                                                      | Tracker Status | Notes                                                  |
+| ------ | --------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------ |
+| `5192` | `publish` | `fixture-community-update-with-comments`                        | Fixture: Community update with nested comments                                                             | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5193` | `publish` | `fixture-very-long-news-title-that-wraps-across-multiple-lines` | Fixture: A very long news title that should wrap across multiple lines without breaking the listing layout | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5194` | `publish` | `fixture-block-coverage-headings-lists-table-buttons`           | Fixture: Block coverage for headings, lists, table, and buttons                                            | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5195` | `publish` | `fixture-no-featured-image`                                     | Fixture: Post without a featured image                                                                     | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5196` | `publish` | `fixture-comments-closed`                                       | Fixture: Comments closed example                                                                           | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5197` | `publish` | `fixture-manual-excerpt`                                        | Fixture: Manual excerpt should appear on listing views                                                     | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5198` | `publish` | `fixture-category-and-tag-links`                                | Fixture: Category and tag link coverage                                                                    | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5199` | `publish` | `fixture-pagination-01`                                         | Fixture: Pagination item 01                                                                                | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5200` | `publish` | `fixture-pagination-02`                                         | Fixture: Pagination item 02                                                                                | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5201` | `publish` | `fixture-pagination-03`                                         | Fixture: Pagination item 03                                                                                | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5202` | `publish` | `fixture-pagination-04`                                         | Fixture: Pagination item 04                                                                                | Skipped        | Fixture post; no copied PNS template section detected. |
+| `5203` | `publish` | `fixture-pagination-05`                                         | Fixture: Pagination item 05                                                                                | Skipped        | Fixture post; no copied PNS template section detected. |
 
 ### Pending Tracker
 
-| Item | Status | Notes |
-| ---- | ------ | ----- |
-| Published copied PNS page sections | None pending | Post-apply dry run reports all matching migration targets as `changed=no`. |
-| Published copied quote-cover sections | None pending | DB scan reports `missing_quote_cover_classes=0`. |
-| Homepage unclassified content groups | Pending ancestry review | Page `49` has three middle content groups that look inherited but do not yet have confirmed standalone source-pattern ancestors. |
+| Item                                        | Status                  | Notes                                                                                                                                                        |
+| ------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Published copied PNS page sections          | None pending            | Post-apply dry run reports all matching migration targets as `changed=no`.                                                                                   |
+| Published copied quote-cover sections       | None pending            | DB scan reports `missing_quote_cover_classes=0`.                                                                                                             |
+| Homepage unclassified content groups        | Pending ancestry review | Page `49` has three middle content groups that look inherited but do not yet have confirmed standalone source-pattern ancestors.                             |
 | Main-navigation unclassified content groups | Pending ancestry review | Nav pages have generic hero covers, slideshow/text sections, image/text sections, and `mt0` wrappers that need semantic ancestry decisions before migration. |
-| Draft/private copied PNS page sections | Skipped | Deliberately skipped per migration policy; revisit only if a draft is promoted to published content. |
+| Draft/private copied PNS page sections      | Skipped                 | Deliberately skipped per migration policy; revisit only if a draft is promoted to published content.                                                         |
 
 ## 2026-06-26 Phase 0 Survey And Implementation Evidence
 
@@ -478,32 +478,32 @@ Filesystem survey:
 Database survey:
 
 - Published synced `wp_block` records migrated:
-  - `1493` `contact-form`;
-  - `1494` `connect-social`;
-  - `1504` `read-all-about-it`;
-  - `1509` `shop-intro`;
-  - `4654` `contact-form-original-copy`;
-  - `5323` `shop-ecwid`.
+    - `1493` `contact-form`;
+    - `1494` `connect-social`;
+    - `1504` `read-all-about-it`;
+    - `1509` `shop-intro`;
+    - `4654` `contact-form-original-copy`;
+    - `5323` `shop-ecwid`.
 - Saved active DB page template wrapped:
-  - `5325` `wp_template/page` now wraps the page body in
-    `pns-template pns-template-page`.
+    - `5325` `wp_template/page` now wraps the page body in
+      `pns-template pns-template-page`.
 - Published copied page sections migrated where deterministic class-based
   matchers existed:
-  - `49` `about-2`: welcome header copy;
-  - `49` `about-2`: homepage blockquote-with-red-line copy;
-  - `42` `mary-barbour`: activist hero, shop intro, previous/next;
-  - `42` `mary-barbour`: blockquote-with-red-line copies;
-  - `3228` `store-block-test`: activist hero, shop intro copies,
-    blockquote-with-red-line copies, previous/next;
-  - `5265` `pns-pattern-qa`: welcome header and activist hero copies;
-  - `5265` `pns-pattern-qa`: blockquote-with-red-line and blockquote-cover
-    copies;
-  - `5277` `pattern-test`: shop intro copy.
-  - additional published pages with copied quote-cover sections:
-    `1066` `artworks`, `1783` `herstories`, `1786`
-    `educational-resources`, `1789` `about`, `2363` `shenanigans`, `3677`
-    `glasgow-herstory-workshops`, `4501`
-    `workshop-unleashing-the-suffragette-spirit`, and `4629` `edu-giveaway`.
+    - `49` `about-2`: welcome header copy;
+    - `49` `about-2`: homepage blockquote-with-red-line copy;
+    - `42` `mary-barbour`: activist hero, shop intro, previous/next;
+    - `42` `mary-barbour`: blockquote-with-red-line copies;
+    - `3228` `store-block-test`: activist hero, shop intro copies,
+      blockquote-with-red-line copies, previous/next;
+    - `5265` `pns-pattern-qa`: welcome header and activist hero copies;
+    - `5265` `pns-pattern-qa`: blockquote-with-red-line and blockquote-cover
+      copies;
+    - `5277` `pattern-test`: shop intro copy.
+    - additional published pages with copied quote-cover sections:
+      `1066` `artworks`, `1783` `herstories`, `1786`
+      `educational-resources`, `1789` `about`, `2363` `shenanigans`, `3677`
+      `glasgow-herstory-workshops`, `4501`
+      `workshop-unleashing-the-suffragette-spirit`, and `4629` `edu-giveaway`.
 - Draft pages, draft BlockMeister records, draft synced fixtures, navigation
   records, and stale missing ref `1391` were not migration targets.
 
@@ -519,13 +519,13 @@ Migration tooling:
 - Added
   `app/public/wp-content/themes/protestsandsuffragettes-standalone/scripts/migrate-semantic-wrapper-classes.php`.
 - The script supports:
-  - `dry-run`;
-  - `apply`;
-  - rollback export before DB mutation;
-  - deterministic matching by post type, slug, status, block name, existing
-    classes, tag name, nested class presence, and stable serialized block
-    markers for copied quote patterns;
-  - updating both block `attrs.className` and the serialized wrapper HTML.
+    - `dry-run`;
+    - `apply`;
+    - rollback export before DB mutation;
+    - deterministic matching by post type, slug, status, block name, existing
+      classes, tag name, nested class presence, and stable serialized block
+      markers for copied quote patterns;
+    - updating both block `attrs.className` and the serialized wrapper HTML.
 
 Rollback export:
 

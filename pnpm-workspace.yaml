@@ -4,6 +4,7 @@ packages:
 verifyDepsBeforeRun: false
 
 allowBuilds:
+  core-js: false
   lightningcss-cli: true
 
 onlyBuiltDependencies:

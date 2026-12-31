@@ -44,23 +44,23 @@ This plan covers the style-guide `Public Token Candidates` item:
 Current primitive values are mostly CSS-owned:
 
 - `styles/shared/settings.css`
-  - `--pns--button--border-radius`
-  - `--pns--button--padding-compact`
-  - `--pns--button--padding-block`
-  - `--pns--button--padding-inline`
-  - `--pns--button--shadow-offset`
-  - `--pns--button--min-inline-size`
-  - `--pns--form-field--background`
-  - `--pns--form-field--border-color`
-  - `--pns--form-field--border-radius`
-  - `--pns--form-field--border-width`
-  - `--pns--form-field--padding`
-  - `--pns--form-field--focus-border-color`
-  - `--pns--form-field--focus-border-width`
-  - `--pns--form-field--focus-ring-width`
+    - `--pns--button--border-radius`
+    - `--pns--button--padding-compact`
+    - `--pns--button--padding-block`
+    - `--pns--button--padding-inline`
+    - `--pns--button--shadow-offset`
+    - `--pns--button--min-inline-size`
+    - `--pns--form-field--background`
+    - `--pns--form-field--border-color`
+    - `--pns--form-field--border-radius`
+    - `--pns--form-field--border-width`
+    - `--pns--form-field--padding`
+    - `--pns--form-field--focus-border-color`
+    - `--pns--form-field--focus-border-width`
+    - `--pns--form-field--focus-ring-width`
 - `theme.json`
-  - `settings.custom.button_border-radius`
-  - core button defaults
+    - `settings.custom.button_border-radius`
+    - core button defaults
 - `styles/components/buttons.css`
 - `styles/vendor-overrides/emailoctopus.css`
 - `styles/blocks/jetpack-contact-form.css`

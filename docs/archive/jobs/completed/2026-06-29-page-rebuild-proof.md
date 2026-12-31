@@ -63,7 +63,7 @@ Mary rebuild section map:
 | Image strip        | `pns/activist-image-strip`                                | Pattern exists, but live Mary uses an uneven two-image strip while current pattern is a three-image strip.                                                     |
 | Fun Facts          | `pns/activist-facts` with text substitutions              | Pattern exists, but live Mary places media before copy; current pattern places copy before media.                                                              |
 | Background         | `pns/activist-text-media` with text substitutions         | Pattern exists, but live section uses edge-to-edge media/right-column behavior.                                                                                |
-| Full-width image   | `pns/image-strip` edited down to one image                 | Pattern exists; single-image instances now use the canonical image-strip wrapper rather than a separate pattern.                                                |
+| Full-width image   | `pns/image-strip` edited down to one image                | Pattern exists; single-image instances now use the canonical image-strip wrapper rather than a separate pattern.                                               |
 | Quote              | `pns/blockquote-with-red-line`                            | Pattern exists.                                                                                                                                                |
 | More about Mary    | Composed core group/columns/paragraphs                    | Candidate pattern. The live section has old `shop-intro` classes, but semantically it is biography/further-reading content, not the synced shop-intro pattern. |
 | Gray quote wrapper | Composed wrapper around `pns/blockquote-with-red-line`    | Candidate pattern. The red-line quote pattern exists, but live Mary wraps one quote in a gray background section.                                              |
@@ -100,9 +100,9 @@ Pattern versus block-style decision:
 - Treat those four as a normalization target first. The next implementation
   pass should compare the required block tree, image behavior, responsive
   stacking, and editor controls before deciding whether they become:
-  - one base split-section pattern with theme-published block styles;
-  - two orientation patterns plus edge/non-edge block styles;
-  - four explicit patterns because the nested markup materially differs.
+    - one base split-section pattern with theme-published block styles;
+    - two orientation patterns plus edge/non-edge block styles;
+    - four explicit patterns because the nested markup materially differs.
 - Block styles are acceptable here because they can be registered and shipped
   by the theme, exposed in the editor style picker, and backed by theme CSS.
   Use them when the same block structure remains valid and only presentation or

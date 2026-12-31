@@ -57,8 +57,8 @@ Current Playwright behavior:
 - That is 79 logical tests multiplied across three projects.
 - The visual snapshot folder currently contains 21 PNG baselines.
 - Current code appears to generate 18 screenshot baselines:
-  - 5 full-page snapshot routes across three projects.
-  - 1 live-adoption quote component screenshot across three projects.
+    - 5 full-page snapshot routes across three projects.
+    - 1 live-adoption quote component screenshot across three projects.
 - `news-*-darwin.png` baselines look stale unless a pending branch still
   reintroduces matching snapshot tests.
 
@@ -178,16 +178,16 @@ Recommended scripts:
 
 ```json
 {
-  "test:visual:list": "playwright test tests/visual --list",
-  "test:visual:smoke": "playwright test tests/visual --grep \"@smoke\" --project=desktop && playwright test tests/visual --grep \"@mobile-smoke\" --project=mobile",
-  "test:visual:fast": "playwright test tests/visual --grep \"@fast\" --project=desktop && playwright test tests/visual --grep \"@mobile-fast\" --project=mobile",
-  "test:visual:snapshots": "playwright test tests/visual --grep \"@snapshot\"",
-  "test:visual:layout": "playwright test tests/visual --grep \"@layout\" --project=desktop && playwright test tests/visual --grep \"@mobile-layout\" --project=mobile",
-  "test:visual:navigation": "playwright test tests/visual --grep \"@navigation\" --project=desktop && playwright test tests/visual --grep \"@mobile-navigation\" --project=mobile",
-  "test:visual:templates": "playwright test tests/visual --grep \"@template|@search|@archive\"",
-  "test:visual:shop": "playwright test tests/visual --grep \"@shop\"",
-  "test:visual:ecwid": "playwright test tests/visual --grep \"@ecwid\"",
-  "test:visual:emailoctopus": "playwright test tests/visual --grep \"@emailoctopus\""
+	"test:visual:list": "playwright test tests/visual --list",
+	"test:visual:smoke": "playwright test tests/visual --grep \"@smoke\" --project=desktop && playwright test tests/visual --grep \"@mobile-smoke\" --project=mobile",
+	"test:visual:fast": "playwright test tests/visual --grep \"@fast\" --project=desktop && playwright test tests/visual --grep \"@mobile-fast\" --project=mobile",
+	"test:visual:snapshots": "playwright test tests/visual --grep \"@snapshot\"",
+	"test:visual:layout": "playwright test tests/visual --grep \"@layout\" --project=desktop && playwright test tests/visual --grep \"@mobile-layout\" --project=mobile",
+	"test:visual:navigation": "playwright test tests/visual --grep \"@navigation\" --project=desktop && playwright test tests/visual --grep \"@mobile-navigation\" --project=mobile",
+	"test:visual:templates": "playwright test tests/visual --grep \"@template|@search|@archive\"",
+	"test:visual:shop": "playwright test tests/visual --grep \"@shop\"",
+	"test:visual:ecwid": "playwright test tests/visual --grep \"@ecwid\"",
+	"test:visual:emailoctopus": "playwright test tests/visual --grep \"@emailoctopus\""
 }
 ```
 
@@ -222,20 +222,20 @@ Steps:
 
 1. Run the current visual list:
 
-   ```bash
-   pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone exec playwright test tests/visual --list
-   ```
+    ```bash
+    pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone exec playwright test tests/visual --list
+    ```
 
 2. Run project-specific list counts for desktop, tablet, and mobile.
 3. Count screenshot baselines in
    `tests/visual/frontend.spec.ts-snapshots`.
 4. Identify baselines that do not map to current `toHaveScreenshot()` calls.
 5. List tests that:
-   - use `waitForStableAssets()`
-   - use fixed `waitForTimeout()`
-   - call Ecwid or EmailOctopus surfaces
-   - loop multiple paths internally
-   - manually set viewport size
+    - use `waitForStableAssets()`
+    - use fixed `waitForTimeout()`
+    - call Ecwid or EmailOctopus surfaces
+    - loop multiple paths internally
+    - manually set viewport size
 6. Record the inventory in this plan before edits.
 
 Acceptance criteria:
@@ -254,21 +254,21 @@ Objective: make common test lanes stable and discoverable.
 Recommended implementation:
 
 - Add tags to test titles or `test.describe()` groups:
-  - `@smoke`
-  - `@fast`
-  - `@snapshot`
-  - `@layout`
-  - `@navigation`
-  - `@template`
-  - `@search`
-  - `@archive`
-  - `@pattern`
-  - `@shop`
-  - `@ecwid`
-  - `@emailoctopus`
-  - `@vendor`
-  - `@slow`
-  - `@full`
+    - `@smoke`
+    - `@fast`
+    - `@snapshot`
+    - `@layout`
+    - `@navigation`
+    - `@template`
+    - `@search`
+    - `@archive`
+    - `@pattern`
+    - `@shop`
+    - `@ecwid`
+    - `@emailoctopus`
+    - `@vendor`
+    - `@slow`
+    - `@full`
 - Add package scripts for smoke, fast, snapshots, layout, navigation,
   template/search, shop, Ecwid, and EmailOctopus lanes.
 - Keep `test:visual` as the lean default landing gate.
@@ -326,9 +326,9 @@ the most expensive stabilizer.
 Recommended implementation:
 
 - Split the helper layer:
-  - `waitForDomReady()` for normal DOM/computed contracts.
-  - `waitForStableAssets()` for screenshots and image-heavy checks.
-  - `waitForVendorHydration()` for Ecwid/EmailOctopus-specific checks.
+    - `waitForDomReady()` for normal DOM/computed contracts.
+    - `waitForStableAssets()` for screenshots and image-heavy checks.
+    - `waitForVendorHydration()` for Ecwid/EmailOctopus-specific checks.
 - Replace fixed waits with observable conditions where possible.
 - Keep route-specific fixed waits only where the plugin behavior cannot be
   observed directly.
@@ -383,9 +383,9 @@ Steps:
 5. Run the lean visual suite before closing the parent if implementation changed
    test behavior broadly.
 6. Update project guidance:
-   - root `AGENTS.md`
-   - `.agents/skills/pns-frontend-css-regression/SKILL.md`
-   - `docs/css/README.md` if command guidance changes
+    - root `AGENTS.md`
+    - `.agents/skills/pns-frontend-css-regression/SKILL.md`
+    - `docs/css/README.md` if command guidance changes
 7. Record exact commands and results in Dex.
 
 Acceptance criteria:

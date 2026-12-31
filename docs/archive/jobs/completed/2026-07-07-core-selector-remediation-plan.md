@@ -95,9 +95,9 @@ under-protected. Coverage should land before selector ownership changes.
 Scope:
 
 - Saved font preset fallbacks:
-  - `.has-large-font-size`;
-  - `.has-x-large-font-size`;
-  - `.has-medium-font-size`.
+    - `.has-large-font-size`;
+    - `.has-x-large-font-size`;
+    - `.has-medium-font-size`.
 - `.alignwide` layout behavior across mobile and desktop.
 - `content-rhythm.css` root stack, generated flow reset, list exclusions, and
   vendor/control exclusions.
@@ -105,15 +105,15 @@ Scope:
 - `.pns-light-surface` text, link, separator, button, and section-variable
   bridge behavior.
 - High-risk retained contract comments:
-  - `.pns-light-surface`;
-  - generated flow resets;
-  - drawer submenu `!important` overrides.
+    - `.pns-light-surface`;
+    - generated flow resets;
+    - drawer submenu `!important` overrides.
 - Generic versus primary Navigation selectors:
-  - generic Navigation item padding;
-  - primary Navigation overrides;
-  - footer/generic Navigation behavior;
-  - desktop submenu hover marker;
-  - core drawer submenu priority overrides.
+    - generic Navigation item padding;
+    - primary Navigation overrides;
+    - footer/generic Navigation behavior;
+    - desktop submenu hover marker;
+    - core drawer submenu priority overrides.
 
 Acceptance:
 

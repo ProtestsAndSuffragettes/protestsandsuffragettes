@@ -8,11 +8,11 @@ No CSS behavior changes were made for this phase.
 
 - `functions.php` loads the editor stylesheet through `add_editor_style()`.
 - `styles/editor.css` currently imports:
-  - `shared/layers.css`
-  - `blocks/legacy-editor.css`
-  - `components/index.css`
-  - `utilities/index.css`
-  - `vendor-overrides/index.css`
+    - `shared/layers.css`
+    - `blocks/legacy-editor.css`
+    - `components/index.css`
+    - `utilities/index.css`
+    - `vendor-overrides/index.css`
 - `functions.php` registers block-owned styles with `wp_enqueue_block_style()`
   for Columns, Cover, Group, Image, Navigation, Quote, Separator, Social Links,
   and Jetpack Slideshow.
