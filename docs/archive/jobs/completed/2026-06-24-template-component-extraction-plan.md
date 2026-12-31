@@ -118,21 +118,21 @@ Operating rules:
 
 - Start the relevant DEX task before implementation:
 
-  ```bash
-  dex start <task-id>
-  ```
+    ```bash
+    dex start <task-id>
+    ```
 
 - Do not begin a later phase while its predecessor gate is unresolved, unless a
   new child task explicitly records why the work is independent.
 - Every implementation slice should either use the existing phase task or create
   a narrower child task under it.
 - Each task result must include:
-  - files changed;
-  - database records touched or exported;
-  - WP-CLI/runtime checks;
-  - visual checks or a reason visuals were not applicable;
-  - rollback path;
-  - follow-up tasks, if any.
+    - files changed;
+    - database records touched or exported;
+    - WP-CLI/runtime checks;
+    - visual checks or a reason visuals were not applicable;
+    - rollback path;
+    - follow-up tasks, if any.
 - Complete a planning-only task with `--no-commit`. Complete implementation
   tasks with the relevant commit SHA when a commit exists.
 - Do not mark the parent task complete until every phase task is complete or a
@@ -186,7 +186,7 @@ Human-facing organization should come from clear docs, validation, and naming:
 | Footer navigation content           | `wp_navigation` `1032` (`Navigation`)                              | Keep admin-editable; footer layout stays code-owned.                                                               |
 | Top banner CTA                      | `parts/header.html` plus `wp_navigation` `5259` (`Banner CTA Nav`) | Keep code-owned wrapper/placement in the header; labels and URLs remain admin-editable in WordPress navigation UI. |
 | BlockMeister stable layout patterns | `blockmeister_pattern` posts                                       | Replace selectively with `pns/*` theme patterns.                                                                   |
-| `Shop Intro`                        | Native synced pattern `wp_block #1509`                             | Keep synced for now because existing references depend on global update behavior. Live reference count is 12.       |
+| `Shop Intro`                        | Native synced pattern `wp_block #1509`                             | Keep synced for now because existing references depend on global update behavior. Live reference count is 12.      |
 | Header/Footer BlockMeister patterns | `Header w/nav`, `Footer w/nav`                                     | Do not migrate as patterns; template parts already own this concern.                                               |
 
 ## 2026-06-25 P0/P1 Evidence
@@ -252,11 +252,11 @@ Purpose: prevent source-of-truth confusion before extracting more objects.
 Actions:
 
 1. Refresh DB-backed object inventories:
-   - `wp_template`
-   - `wp_template_part`
-   - `wp_navigation`
-   - `wp_block`
-   - `blockmeister_pattern`
+    - `wp_template`
+    - `wp_template_part`
+    - `wp_navigation`
+    - `wp_block`
+    - `blockmeister_pattern`
 2. Export the current records before any destructive changes.
 3. Update the source map in this plan if IDs or titles drift.
 4. Confirm the active theme is `protestsandsuffragettes-standalone`.
@@ -339,10 +339,10 @@ Implementation steps:
 3. Render links from the banner nav record.
 4. Add component CSS for layout, color, notch, wrapping, and focus state.
 5. Add Playwright contracts:
-   - banner renders once per page;
-   - banner links match the nav record;
-   - no horizontal overflow;
-   - mobile nav still opens and closes.
+    - banner renders once per page;
+    - banner links match the nav record;
+    - no horizontal overflow;
+    - mobile nav still opens and closes.
 
 Acceptance checks:
 
@@ -372,11 +372,11 @@ Completed QA gate on 2026-06-25:
 - Seeded local page `PNS Pattern QA` (`#5265`) at `/pns-pattern-qa/`.
 - The QA page is generated from the registered `pns/*` pattern contents.
 - Runtime registry confirms:
-  - `pns/welcome-header` as `PNS - Welcome Header` under `pns-layout`;
-  - `pns/blockquote-cover` as `PNS - Blockquote Cover` under `pns-quotes`;
-  - `pns/blockquote-with-red-line` as `PNS - Blockquote With Red Line` under
-    `pns-quotes`;
-  - categories `pns-layout` / `PNS Layouts` and `pns-quotes` / `PNS Quotes`.
+    - `pns/welcome-header` as `PNS - Welcome Header` under `pns-layout`;
+    - `pns/blockquote-cover` as `PNS - Blockquote Cover` under `pns-quotes`;
+    - `pns/blockquote-with-red-line` as `PNS - Blockquote With Red Line` under
+      `pns-quotes`;
+    - categories `pns-layout` / `PNS Layouts` and `pns-quotes` / `PNS Quotes`.
 - Added Pattern QA visual snapshot coverage and a computed contract to
   `tests/visual/frontend.spec.ts`.
 
@@ -435,8 +435,8 @@ Completed first trial on 2026-06-25:
 - Avoided the main Mary Barbour biography even though it contains similar
   markup, because that page is a higher-value biography route.
 - Exported the page before and after the edit:
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-page-3228-store-block-test-before-tc3.json`
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-page-3228-store-block-test-after-tc3.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-page-3228-store-block-test-before-tc3.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-page-3228-store-block-test-after-tc3.json`
 - Replaced exactly one copied `core/cover` quote section containing
   `Quote_image_1.jpg` and the Mary Barbour citation with the registered
   `pns/blockquote-with-red-line` pattern content.
@@ -462,7 +462,7 @@ concerns.
 | `Suffragette Stats`                      | `pns/suffragette-stats` pattern                                                      | Reusable-looking site module                                          | Completed first cleanup: old local upload URL replaced with a relative uploads URL. Stats remain starter content. |
 | `Previous Next`                          | Prefer template/query navigation if automatic; otherwise `pns/previous-next` pattern | Manual repeated navigation should not drift if behavior is systematic | Decide whether links are editorial or route-derived                                                               |
 | `Individual Activist Page`               | `page-activist` custom template plus `pns-herstories` section patterns               | Canonical biography structure                                         | Completed cleanup: giant BlockMeister source split into template plus smaller dependency-light section patterns.  |
-| `Two Columns`                            | `pns/two-columns` pattern                                                            | Reusable text/media scaffold                                           | Completed cleanup: replaced `jetpack/slideshow` with a core image placeholder.                                    |
+| `Two Columns`                            | `pns/two-columns` pattern                                                            | Reusable text/media scaffold                                          | Completed cleanup: replaced `jetpack/slideshow` with a core image placeholder.                                    |
 | `Basic Centred Content`                  | `pns/basic-centred-content` pattern                                                  | Generic content scaffold                                              | Completed cleanup: privacy-policy starter copy replaced with neutral starter copy.                                |
 | `Mary Barbour TEMPLATE PAGE -- June2023` | Do not migrate directly                                                              | Page-specific snapshot                                                | Use only as reference material                                                                                    |
 
@@ -471,42 +471,42 @@ concerns.
 - DEX child `mzbodxnw` (`TC4a`) was created for the remaining safe
   BlockMeister starter-pattern migration.
 - Exported source records before and after:
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-safe-patterns-before-extraction.json`
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-safe-patterns-after-extraction.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-safe-patterns-before-extraction.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-safe-patterns-after-extraction.json`
 - Added code-backed theme patterns:
-  - `pns/basic-centred-content` / `PNS - Basic Centred Content`;
-  - `pns/suffragette-stats` / `PNS - Suffragette Stats`;
-  - `pns/previous-next` / `PNS - Previous Next`.
+    - `pns/basic-centred-content` / `PNS - Basic Centred Content`;
+    - `pns/suffragette-stats` / `PNS - Suffragette Stats`;
+    - `pns/previous-next` / `PNS - Previous Next`.
 - Corrected `pns/previous-next` after extraction so it contains only the
   previous/back/next controls. The quote cover inherited from the original
   BlockMeister source was intentionally removed as design noise.
 - Updated Pattern QA to render the current code-backed `pns/*` patterns.
 - Unpublished replaced BlockMeister sources by setting `post_status` to
   `draft` for:
-  - `blockmeister_pattern #1451` / `Basic Centred Content`;
-  - `blockmeister_pattern #2960` / `Suffragette Stats`;
-  - `blockmeister_pattern #2965` / `Previous Next`.
+    - `blockmeister_pattern #1451` / `Basic Centred Content`;
+    - `blockmeister_pattern #2960` / `Suffragette Stats`;
+    - `blockmeister_pattern #2965` / `Previous Next`.
 - Deferred:
-  - `Header w/nav` and `Footer w/nav`, because global chrome belongs to
-    template parts;
-  - `Mary Barbour TEMPLATE PAGE -- June2023`,
-    because they are page/template-scale structures rather than clean starter
-    patterns.
+    - `Header w/nav` and `Footer w/nav`, because global chrome belongs to
+      template parts;
+    - `Mary Barbour TEMPLATE PAGE -- June2023`,
+      because they are page/template-scale structures rather than clean starter
+      patterns.
 
 2026-06-25 Individual Activist template conversion:
 
 - Added assignable custom page template
   `templates/page-activist.html` / `Activist / Herstory Page`.
 - Added `PNS Herstories` section patterns:
-  - `pns/activist-hero`;
-  - `pns/activist-text-media`;
-  - `pns/activist-facts`;
-  - `pns/activist-image-strip`.
+    - `pns/activist-hero`;
+    - `pns/activist-text-media`;
+    - `pns/activist-facts`;
+    - `pns/activist-image-strip`.
 - The section patterns avoid plugin-owned blocks from the original giant
   BlockMeister source and use editable core block placeholders.
 - Removed `/individual-activist-page` from the transitional allowlist in code.
 - Exported rollback source:
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-individual-activist-before-draft.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-individual-activist-before-draft.json`
 - Unpublished the replaced BlockMeister source by setting
   `blockmeister_pattern #2267` / `Individual Activist Page` to `draft`.
 
@@ -516,7 +516,7 @@ concerns.
 - Replaced the original BlockMeister `jetpack/slideshow` dependency with a core
   image placeholder so the blessed pattern remains dependency-light.
 - Exported rollback source:
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-two-columns-before-draft.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-two-columns-before-draft.json`
 - Unpublished the replaced BlockMeister source by setting
   `blockmeister_pattern #1506` / `Two Columns` to `draft`.
 
@@ -559,8 +559,8 @@ Validation:
 - Reference count for `#3816` was limited to published page `#3228`
   (`Store BLOCK TEST`) plus revisions.
 - Exported the synced block before and after cleanup:
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-wp-block-3816-shop-intro-ecwid-before-warning-cleanup.json`
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-wp-block-3816-shop-intro-ecwid-after-warning-cleanup.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-wp-block-3816-shop-intro-ecwid-before-warning-cleanup.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-wp-block-3816-shop-intro-ecwid-after-warning-cleanup.json`
 - Removed one non-Ecwid `animationsForBlocks` array attribute from an
   `ecwid/product-block`; Ecwid's shortcode path was passing that array to
   `esc_attr()`, causing `Array to string conversion`.
@@ -573,11 +573,11 @@ Validation:
 - `Shop Intro` (`wp_block #1509`) remains synced because it still serves the
   expected global-update behavior across the live routes.
 - Current live `wp_block` reference counts are:
-  - `#1509` / `Shop Intro`: 12;
-  - `#1494` / `Connect Social`: 2;
-  - `#1504` / `Read all about it`: 3;
-  - `#3816` / `Shop Intro (Using Ecwid Blocks)`: 1;
-  - `#4654` / `Contact Form (original) (Copy)`: 0.
+    - `#1509` / `Shop Intro`: 12;
+    - `#1494` / `Connect Social`: 2;
+    - `#1504` / `Read all about it`: 3;
+    - `#3816` / `Shop Intro (Using Ecwid Blocks)`: 1;
+    - `#4654` / `Contact Form (original) (Copy)`: 0.
 - The synced-content gate is satisfied without mutating `#1509`, and future
   replacement work can be scheduled only when a better owner is proven.
 
@@ -623,9 +623,9 @@ Steps:
 2. Rename replaced BlockMeister patterns with a `Legacy` prefix.
 3. Observe editor workflow for one iteration.
 4. Remove or unpublish legacy patterns only after:
-   - code-backed replacements are verified;
-   - editors know the new `PNS` categories;
-   - no planned workflow still depends on BlockMeister.
+    - code-backed replacements are verified;
+    - editors know the new `PNS` categories;
+    - no planned workflow still depends on BlockMeister.
 
 Do not:
 
@@ -640,15 +640,15 @@ Do not:
   similar names.
 - Exported the three extracted BlockMeister records before and after title
   updates:
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-extracted-patterns-before-legacy-title-prefix.json`
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-extracted-patterns-after-legacy-title-prefix.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-extracted-patterns-before-legacy-title-prefix.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-extracted-patterns-after-legacy-title-prefix.json`
 - Updated only `post_title` for:
-  - `blockmeister_pattern #1445` to
-    `Legacy BlockMeister - Welcome Header`;
-  - `blockmeister_pattern #1452` to
-    `Legacy BlockMeister - Blockquote Cover`;
-  - `blockmeister_pattern #2611` to
-    `Legacy BlockMeister - Blockquote with red line`.
+    - `blockmeister_pattern #1445` to
+      `Legacy BlockMeister - Welcome Header`;
+    - `blockmeister_pattern #1452` to
+      `Legacy BlockMeister - Blockquote Cover`;
+    - `blockmeister_pattern #2611` to
+      `Legacy BlockMeister - Blockquote with red line`.
 - Kept BlockMeister post slugs, status, and content unchanged.
 - Runtime registry now shows `PNS - ...` theme patterns beside
   `Legacy BlockMeister - ...` plugin-managed patterns.
@@ -665,25 +665,25 @@ Rollback path:
   pattern source posts.
 - Exported the three extracted BlockMeister records before and after
   unpublishing:
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-extracted-patterns-before-unpublish.json`
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-extracted-patterns-after-unpublish.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-extracted-patterns-before-unpublish.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-extracted-patterns-after-unpublish.json`
 - Updated only `post_status` from `publish` to `draft` for:
-  - `blockmeister_pattern #1445`
-    `Legacy BlockMeister - Welcome Header`;
-  - `blockmeister_pattern #1452`
-    `Legacy BlockMeister - Blockquote Cover`;
-  - `blockmeister_pattern #2611`
-    `Legacy BlockMeister - Blockquote with red line`.
+    - `blockmeister_pattern #1445`
+      `Legacy BlockMeister - Welcome Header`;
+    - `blockmeister_pattern #1452`
+      `Legacy BlockMeister - Blockquote Cover`;
+    - `blockmeister_pattern #2611`
+      `Legacy BlockMeister - Blockquote with red line`.
 - Kept slugs, titles, and content unchanged.
 - Runtime registry now shows only the code-backed replacements:
-  - `pns/welcome-header` / `PNS - Welcome Header`;
-  - `pns/blockquote-cover` / `PNS - Blockquote Cover`;
-  - `pns/blockquote-with-red-line` /
-    `PNS - Blockquote With Red Line`.
+    - `pns/welcome-header` / `PNS - Welcome Header`;
+    - `pns/blockquote-cover` / `PNS - Blockquote Cover`;
+    - `pns/blockquote-with-red-line` /
+      `PNS - Blockquote With Red Line`.
 - Smoke checks:
-  - `/store-block-test/` returned `200`;
-  - `/pns-pattern-qa/` returned `200`;
-  - all three `pns/*` replacements remained registered.
+    - `/store-block-test/` returned `200`;
+    - `/pns-pattern-qa/` returned `200`;
+    - all three `pns/*` replacements remained registered.
 
 Rollback path:
 
@@ -698,49 +698,49 @@ Rollback path:
   BlockMeister patterns, core/plugin starter patterns, and PNS theme patterns.
 - Exported the remaining published BlockMeister records before and after the
   initial draft pass:
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-remaining-before-library-cleanup.json`
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-remaining-after-library-cleanup.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-remaining-before-library-cleanup.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-remaining-after-library-cleanup.json`
 - Corrected that pass after review and exported the corrected state:
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-corrected-library-state.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-blockmeister-corrected-library-state.json`
 - Exported current `wp_block` synced pattern records for inventory/reference:
-  - `docs/jobs/live-adoption-db-backups/2026-06-25-wp-block-my-patterns-library-inventory.json`
+    - `docs/jobs/live-adoption-db-backups/2026-06-25-wp-block-my-patterns-library-inventory.json`
 - Updated the standalone theme pattern registry cleanup so the editor inserter
   exposes the blessed code-backed pattern set:
-  - `pns/welcome-header`;
-  - `pns/blockquote-cover`;
-  - `pns/blockquote-with-red-line`;
-  - `pns/basic-centred-content`;
-  - `pns/suffragette-stats`;
-  - `pns/previous-next`;
-  - `pns/two-columns`;
-  - `pns/activist-hero`;
-  - `pns/activist-text-media`;
-  - `pns/activist-facts`;
-  - `pns/activist-image-strip`.
+    - `pns/welcome-header`;
+    - `pns/blockquote-cover`;
+    - `pns/blockquote-with-red-line`;
+    - `pns/basic-centred-content`;
+    - `pns/suffragette-stats`;
+    - `pns/previous-next`;
+    - `pns/two-columns`;
+    - `pns/activist-hero`;
+    - `pns/activist-text-media`;
+    - `pns/activist-facts`;
+    - `pns/activist-image-strip`.
 - Restored a transitional allowlist for BlockMeister patterns that have not
   yet been adopted into code or explicitly retired:
-  - `/mary-barbour-template-page-june2023`;
-  - `/footer-w-nav`;
-  - `/header-w-nav`.
+    - `/mary-barbour-template-page-june2023`;
+    - `/footer-w-nav`;
+    - `/header-w-nav`.
 - Updated the standalone theme category cleanup so registered pattern
   categories are limited to:
-  - `pns-layout` / `PNS Layouts`;
-  - `pns-quotes` / `PNS Quotes`;
-  - `default` / `Protests and Suffragettes`, used only for the unresolved
-    BlockMeister transition items.
+    - `pns-layout` / `PNS Layouts`;
+    - `pns-quotes` / `PNS Quotes`;
+    - `default` / `Protests and Suffragettes`, used only for the unresolved
+      BlockMeister transition items.
 - Kept the adopted BlockMeister duplicates in `draft`:
-  - `blockmeister_pattern #1445` / `Legacy BlockMeister - Welcome Header`;
-  - `blockmeister_pattern #1451` / `Basic Centred Content`;
-  - `blockmeister_pattern #1452` / `Legacy BlockMeister - Blockquote Cover`;
-  - `blockmeister_pattern #2611` /
-    `Legacy BlockMeister - Blockquote with red line`;
-  - `blockmeister_pattern #2960` / `Suffragette Stats`;
-  - `blockmeister_pattern #2965` / `Previous Next`.
+    - `blockmeister_pattern #1445` / `Legacy BlockMeister - Welcome Header`;
+    - `blockmeister_pattern #1451` / `Basic Centred Content`;
+    - `blockmeister_pattern #1452` / `Legacy BlockMeister - Blockquote Cover`;
+    - `blockmeister_pattern #2611` /
+      `Legacy BlockMeister - Blockquote with red line`;
+    - `blockmeister_pattern #2960` / `Suffragette Stats`;
+    - `blockmeister_pattern #2965` / `Previous Next`.
 - Restored the unresolved BlockMeister sources to `publish` until each has a
   deliberate adopt-or-retain decision:
-  - `blockmeister_pattern #3227` / `Mary Barbour TEMPLATE PAGE -- June2023`;
-  - `blockmeister_pattern #2850` / `Footer w/nav`;
-  - `blockmeister_pattern #2848` / `Header w/nav`.
+    - `blockmeister_pattern #3227` / `Mary Barbour TEMPLATE PAGE -- June2023`;
+    - `blockmeister_pattern #2850` / `Footer w/nav`;
+    - `blockmeister_pattern #2848` / `Header w/nav`.
 - The `My patterns` inserter group remains expected. Those entries are native
   synced patterns stored as `wp_block` posts, not registered starter patterns.
   They are currently DB/content-owned and should be governed by Phase 5 before

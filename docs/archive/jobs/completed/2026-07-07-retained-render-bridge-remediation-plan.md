@@ -68,27 +68,27 @@ protected by behavior tests before later cleanup attempts touch them.
 Scope:
 
 - `pnsRefSlug` / `ref` resolver:
-  - missing refs;
-  - primary, footer, and banner Navigation refs;
-  - synced block refs.
+    - missing refs;
+    - primary, footer, and banner Navigation refs;
+    - synced block refs.
 - Query pagination:
-  - first page;
-  - middle page;
-  - last page.
+    - first page;
+    - middle page;
+    - last page.
 - No-thumbnail fallback:
-  - archive cards;
-  - search cards.
+    - archive cards;
+    - search cards.
 - Search routes:
-  - enabled route behavior;
-  - disabled route behavior;
-  - mixed post/page result date metadata.
+    - enabled route behavior;
+    - disabled route behavior;
+    - mixed post/page result date metadata.
 - Template reveal rollback:
-  - filter or constant disables the body class.
+    - filter or constant disables the body class.
 - Planned remediation bridges:
-  - primary Navigation saved content contains the expected parent overview
-    links without relying on render-time submenu injection;
-  - legacy Back-to-News suppression prevents duplicate single-post navigation
-    until the bridge is retired.
+    - primary Navigation saved content contains the expected parent overview
+      links without relying on render-time submenu injection;
+    - legacy Back-to-News suppression prevents duplicate single-post navigation
+      until the bridge is retired.
 
 Acceptance:
 

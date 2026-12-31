@@ -73,13 +73,13 @@ Implemented evidence for the paragraph sub-issue:
 - Use WordPress block parsing/serialization for block content changes; do not
   raw-string replace serialized block comments.
 - Audit and migrate numeric spacing slugs:
-  - `20` -> `extra-small`
-  - `30` -> `compact`
-  - `40` -> `small`
-  - `50` -> `medium`
-  - `60` -> `x-large`
-  - `70` -> `2-x-large`
-  - `80` -> `3-x-large`
+    - `20` -> `extra-small`
+    - `30` -> `compact`
+    - `40` -> `small`
+    - `50` -> `medium`
+    - `60` -> `x-large`
+    - `70` -> `2-x-large`
+    - `80` -> `3-x-large`
 - Remove `Legacy 20` through `Legacy 80` from `theme.json` only after source and
   current non-revision DB usage is clean.
 - Add semantic `x-large`, `2-x-large`, and `3-x-large` spacing presets only when

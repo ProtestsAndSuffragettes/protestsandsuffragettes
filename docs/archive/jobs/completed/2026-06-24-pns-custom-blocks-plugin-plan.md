@@ -264,12 +264,12 @@ Initial attributes:
 
 ```json
 {
-  "sourceMode": "category",
-  "categoryId": 0,
-  "limit": 12,
-  "showUnavailable": false,
-  "cacheTtl": 3600,
-  "fallbackMode": "last-good-cache-static"
+	"sourceMode": "category",
+	"categoryId": 0,
+	"limit": 12,
+	"showUnavailable": false,
+	"cacheTtl": 3600,
+	"fallbackMode": "last-good-cache-static"
 }
 ```
 
@@ -364,10 +364,10 @@ Dex: `xe6fncxw`
 5. Keep saved content minimal. The block should save attributes, not a full copy
    of product-card markup.
 6. Add editor controls for:
-   - source mode,
-   - Ecwid category ID,
-   - limit/safety cap,
-   - fallback mode.
+    - source mode,
+    - Ecwid category ID,
+    - limit/safety cap,
+    - fallback mode.
 
 Acceptance:
 
@@ -381,9 +381,9 @@ Acceptance:
 Dex: `3gnp9920`
 
 1. Implement a `Credentials` class:
-   - store ID from the guarded Ecwid plugin adapter,
-   - token from the guarded Ecwid plugin adapter,
-   - never log or render tokens.
+    - store ID from the guarded Ecwid plugin adapter,
+    - token from the guarded Ecwid plugin adapter,
+    - never log or render tokens.
 2. Implement an `EcwidPluginAdapter` class that checks `function_exists()` and
    `class_exists()` before using local plugin primitives:
    `get_ecwid_store_id()`, `Ecwid_Api_V3::get_token()`, `Ecwid_Api_V3`
@@ -396,13 +396,13 @@ Dex: `3gnp9920`
 5. Always request only needed response fields:
    `id,name,enabled,inStock,defaultDisplayedPriceFormatted,imageUrl,thumbnailUrl,media,url`.
 6. Add transients:
-   - fresh cache by attribute hash,
-   - last-good cache by category ID and query attributes,
-   - short negative cache for API failures.
+    - fresh cache by attribute hash,
+    - last-good cache by category ID and query attributes,
+    - short negative cache for API failures.
 7. Normalize and validate product data:
-   - skip disabled products unless `showUnavailable` is true,
-   - skip out-of-stock products unless explicitly allowed,
-   - require URL, product name, and an image or fallback image.
+    - skip disabled products unless `showUnavailable` is true,
+    - skip out-of-stock products unless explicitly allowed,
+    - require URL, product name, and an image or fallback image.
 
 Acceptance:
 
@@ -418,24 +418,24 @@ Dex: `kpbyqfka`
 
 ```html
 <div class="pns-ecwid-product-grid" data-source="category">
-  <article class="pns-ecwid-product-card">
-    <a class="pns-ecwid-product-card__media" href="...">
-      <img ...>
-    </a>
-    <h3 class="pns-ecwid-product-card__title">...</h3>
-    <p class="pns-ecwid-product-card__price">...</p>
-  </article>
+	<article class="pns-ecwid-product-card">
+		<a class="pns-ecwid-product-card__media" href="...">
+			<img ... />
+		</a>
+		<h3 class="pns-ecwid-product-card__title">...</h3>
+		<p class="pns-ecwid-product-card__price">...</p>
+	</article>
 </div>
 ```
 
 2. Add theme CSS for:
-   - flexible grid or flex layout that handles `n` product cards,
-   - three-column behavior when the current three-product set is returned,
-   - stacked or two-column responsive behavior where appropriate,
-   - current image crop/aspect behavior,
-   - Rubik uppercase title styling,
-   - title/price rhythm matching the current screenshot as closely as pure Ecwid
-     product fields allow.
+    - flexible grid or flex layout that handles `n` product cards,
+    - three-column behavior when the current three-product set is returned,
+    - stacked or two-column responsive behavior where appropriate,
+    - current image crop/aspect behavior,
+    - Rubik uppercase title styling,
+    - title/price rhythm matching the current screenshot as closely as pure Ecwid
+      product fields allow.
 3. Keep product cards clickable through the product image/title or whole-card
    link, but avoid nesting invalid anchors.
 4. Add empty/error/fallback state markup that is visible to editors but not noisy
@@ -459,11 +459,11 @@ Dex: `jtjniova`
 2. Replace only the static product-card columns with
    `<!-- wp:pns/ecwid-product-grid ... /-->`.
 3. Preserve:
-   - heading,
-   - intro paragraphs,
-   - `View our shop` button,
-   - `shop-intro` wrapper semantics,
-   - synced-pattern update behavior.
+    - heading,
+    - intro paragraphs,
+    - `View our shop` button,
+    - `shop-intro` wrapper semantics,
+    - synced-pattern update behavior.
 4. Keep `wp_block #3816` as legacy/test until the new block is proven, then mark
    it in docs or retire it later.
 5. Record rollback command:
@@ -491,19 +491,19 @@ Run verification in this order:
 4. Editor smoke if feasible: open a page using `Shop Intro` and confirm block
    controls do not produce validation errors.
 5. Front-end Playwright coverage:
-   - `/`,
-   - `/herstories/mary-barbour/`,
-   - `/shop/`,
-   - `/educational-resources/`,
-   - any page with a distinct `Shop Intro` placement.
+    - `/`,
+    - `/herstories/mary-barbour/`,
+    - `/shop/`,
+    - `/educational-resources/`,
+    - any page with a distinct `Shop Intro` placement.
 6. API failure smoke:
-   - simulate bad/missing token,
-   - verify last-good or static fallback renders.
+    - simulate bad/missing token,
+    - verify last-good or static fallback renders.
 7. Docs update:
-   - update `docs/2026-06-22-custom-blocks-patterns-audit.md` or add a
-     follow-up note that `pns-blocks` now owns project block registration.
-   - update this plan with final command evidence.
-   - complete Dex tasks with results.
+    - update `docs/2026-06-22-custom-blocks-patterns-audit.md` or add a
+      follow-up note that `pns-blocks` now owns project block registration.
+    - update this plan with final command evidence.
+    - complete Dex tasks with results.
 
 Acceptance:
 
@@ -603,18 +603,18 @@ category-source proof.
 
 These choices are locked for v1 implementation:
 
-| Question | Decision |
-| --- | --- |
-| Shared plugin scaffold | Complete `CB1` as a neutral, reusable `pns-blocks` scaffold before any block-specific implementation depends on it. It must support both `pns/ecwid-product-grid` and `pns/video-banner`. |
-| Ecwid credential source | Use a guarded adapter to the existing Ecwid plugin store ID/token. Keep direct REST code as a replaceable fallback path, but do not add a second credential UI in v1. |
-| Product source | Use a dedicated hidden Ecwid category as the first-cut editorial source. Manual product IDs are not part of v1 unless later reopened. |
-| Product display fields | Use pure Ecwid product fields for title/name, image, price, URL, availability, and stock state. Do not add per-card editorial title, subtitle, image, or alt overrides in v1. |
-| Layout count | Do not hard-code a three-card layout. CSS must use grid or flex so the block handles `n` products while still matching the current three-product screenshot when the hidden category contains the current three products. |
-| Ecwid product block styling | Do not pursue a CSS-only override of `ecwid/product-block` for the production Shop Intro. Keep `#3228` and `wp_block #3816` as reference fixtures only. |
-| Active theme target | Add visual styling only to the active PNS rollout theme confirmed in `CB0`; do not duplicate styling into both child and standalone themes by default. |
-| Fallback policy | Use fresh cache first, last-good cache second, and a static fallback copied from the current `wp_block #1509` when Ecwid/API data is unavailable. |
-| Editor experience | Start with a stable editor placeholder or lightweight preview that shows selected category/source state. Do not build React-side Ecwid fetching in v1. |
-| Plugin build tooling | Prefer no plugin build step and plain JavaScript unless implementation proves JSX/build tooling is necessary. Do not couple plugin builds to the theme tooling. |
+| Question                    | Decision                                                                                                                                                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shared plugin scaffold      | Complete `CB1` as a neutral, reusable `pns-blocks` scaffold before any block-specific implementation depends on it. It must support both `pns/ecwid-product-grid` and `pns/video-banner`.                                 |
+| Ecwid credential source     | Use a guarded adapter to the existing Ecwid plugin store ID/token. Keep direct REST code as a replaceable fallback path, but do not add a second credential UI in v1.                                                     |
+| Product source              | Use a dedicated hidden Ecwid category as the first-cut editorial source. Manual product IDs are not part of v1 unless later reopened.                                                                                     |
+| Product display fields      | Use pure Ecwid product fields for title/name, image, price, URL, availability, and stock state. Do not add per-card editorial title, subtitle, image, or alt overrides in v1.                                             |
+| Layout count                | Do not hard-code a three-card layout. CSS must use grid or flex so the block handles `n` products while still matching the current three-product screenshot when the hidden category contains the current three products. |
+| Ecwid product block styling | Do not pursue a CSS-only override of `ecwid/product-block` for the production Shop Intro. Keep `#3228` and `wp_block #3816` as reference fixtures only.                                                                   |
+| Active theme target         | Add visual styling only to the active PNS rollout theme confirmed in `CB0`; do not duplicate styling into both child and standalone themes by default.                                                                    |
+| Fallback policy             | Use fresh cache first, last-good cache second, and a static fallback copied from the current `wp_block #1509` when Ecwid/API data is unavailable.                                                                         |
+| Editor experience           | Start with a stable editor placeholder or lightweight preview that shows selected category/source state. Do not build React-side Ecwid fetching in v1.                                                                    |
+| Plugin build tooling        | Prefer no plugin build step and plain JavaScript unless implementation proves JSX/build tooling is necessary. Do not couple plugin builds to the theme tooling.                                                           |
 
 Implementation order is intentionally not locked here. The rollout owner will
 decide whether the video-banner or Ecwid product-grid stream goes first. The

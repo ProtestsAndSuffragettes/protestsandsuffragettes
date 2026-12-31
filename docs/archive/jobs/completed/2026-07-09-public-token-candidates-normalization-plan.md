@@ -26,16 +26,16 @@ Fresh local evidence from 2026-07-09:
 - Current public palette includes `foreground`, `brand-purple`, `deep-purple`,
   `red`, `accent-mint`, `dark-grey`, `light-grey`, and `brand-yellow`.
 - Current hidden custom color values:
-  - `primary`: `#161616`
-  - `secondary`: `#4F4D49`
-  - `separator-border`: `#D3CDC3`
+    - `primary`: `#161616`
+    - `secondary`: `#4F4D49`
+    - `separator-border`: `#D3CDC3`
 - Current scoped DB hit counts:
-  - `foreground`: 43 rows
-  - `dark-grey`: 13 rows
-  - `light-grey`: 8 rows
-  - `primary`: 6 rows
-  - `secondary`: 5 rows
-  - `separator-border`: 1 row
+    - `foreground`: 43 rows
+    - `dark-grey`: 13 rows
+    - `light-grey`: 8 rows
+    - `primary`: 6 rows
+    - `secondary`: 5 rows
+    - `separator-border`: 1 row
 - The existing color migration script only handles the old
   `background -> brand-purple` and `tertiary -> accent-mint` migration.
 - `black` and `white` may exist in saved content through core/default palette
@@ -56,36 +56,36 @@ Fresh local evidence from 2026-07-09:
   and update style guide
 - Child: `01j3oq9u` - Token normalization Cut 5 - normalize remaining public
   candidates
-  - Child: `us5nnntn` - Token normalization Cut 5a - surface and color role
-    tokens
-  - Child: `g9xnbr4c` - Token normalization Cut 5b - button and form control
-    primitives
-  - Child: `03f65m72` - Token normalization Cut 5c - layout rhythm type and
-    hard-coded values
+    - Child: `us5nnntn` - Token normalization Cut 5a - surface and color role
+      tokens
+    - Child: `g9xnbr4c` - Token normalization Cut 5b - button and form control
+      primitives
+    - Child: `03f65m72` - Token normalization Cut 5c - layout rhythm type and
+      hard-coded values
 - Child: `rulhtw76` - Token normalization Cut 6 - validate token migration
 - Reopened closeout parent: `hc1pvy3k` - Token normalization closeout - fully
   address remaining candidate gaps
-  - Child: `jy4q42t7` - Closeout Cut 0 - reconcile style-guide criteria and
-    plan
-  - Child: `3t2i1xip` - Closeout Cut 1 - retire stale private brand color
-    aliases
-  - Child: `3a4k16s3` - Closeout Cut 2 - prove button form and surface-role
-    completion
-  - Child: `xioyvl9m` - Closeout Cut 3 - resolve saved font preset
-    compatibility
-  - Child: `79rypzwf` - Closeout Cut 4 - classify residual hard-coded
-    component values
-  - Child: `0ig3x4lj` - Closeout Cut 5 - update style guide and validate fully
-    addressed state
+    - Child: `jy4q42t7` - Closeout Cut 0 - reconcile style-guide criteria and
+      plan
+    - Child: `3t2i1xip` - Closeout Cut 1 - retire stale private brand color
+      aliases
+    - Child: `3a4k16s3` - Closeout Cut 2 - prove button form and surface-role
+      completion
+    - Child: `xioyvl9m` - Closeout Cut 3 - resolve saved font preset
+      compatibility
+    - Child: `79rypzwf` - Closeout Cut 4 - classify residual hard-coded
+      component values
+    - Child: `0ig3x4lj` - Closeout Cut 5 - update style guide and validate fully
+      addressed state
 - Remaining cleanup parent: `whyzz3dq` - Remediate remaining token cleanup
   candidates
-  - Child: `wjdhd1ol` - Remaining cleanup - reconcile Education Pack legacy
-    spacing row
-  - Child: `3qj0mprd` - Remaining cleanup - decide font preset fallback
-    deletion
-  - Child: `71ct59vx` - Remaining cleanup - simplify navigation private
-    metrics
-  - Child: `b0c8w0lu` - Remaining cleanup - harden content rhythm exclusions
+    - Child: `wjdhd1ol` - Remaining cleanup - reconcile Education Pack legacy
+      spacing row
+    - Child: `3qj0mprd` - Remaining cleanup - decide font preset fallback
+      deletion
+    - Child: `71ct59vx` - Remaining cleanup - simplify navigation private
+      metrics
+    - Child: `b0c8w0lu` - Remaining cleanup - harden content rhythm exclusions
 
 ## Related Remainder Plans
 
@@ -368,10 +368,10 @@ Accepted decision:
 4. Delete only proven unused metrics; do not reduce explicit values merely to
    make the count smaller.
 5. Preserve the current contract:
-   - core drawer at `999px` and below;
-   - desktop nav from `1000px` upward;
-   - open/close controls aligned without transition jank;
-   - submenu toggles and hover/active states remain intact.
+    - core drawer at `999px` and below;
+    - desktop nav from `1000px` upward;
+    - open/close controls aligned without transition jank;
+    - submenu toggles and hover/active states remain intact.
 6. Document retained private navigation metrics near their owning CSS file.
 
 Validation:
@@ -389,12 +389,12 @@ Implementation result, 2026-07-09:
 - The 31 private Navigation properties remain explicit because none were proven
   dead in this pass.
 - `styles/shared/settings.css` now groups them by ownership:
-  - shared shell metrics;
-  - private type aliases;
-  - desktop spacing and submenu chrome;
-  - core responsive drawer layout and nested submenu geometry;
-  - drawer chrome and local motion;
-  - header open button and desktop hover marker metrics.
+    - shared shell metrics;
+    - private type aliases;
+    - desktop spacing and submenu chrome;
+    - core responsive drawer layout and nested submenu geometry;
+    - drawer chrome and local motion;
+    - header open button and desktop hover marker metrics.
 - No values, selectors, breakpoints, or open/close behavior changed. Further
   deletion requires focused rendered evidence that a property has no consumer
   or can be folded without weakening the settled drawer/desktop contract.
@@ -423,10 +423,10 @@ Accepted decision:
    generated layouts, forms, Navigation, Ecwid, Jetpack, and style-guide
    examples.
 2. For each exclusion, classify it as:
-   - generated-layout protection;
-   - vendor/control protection;
-   - component rhythm that can move to a stable hook;
-   - obsolete.
+    - generated-layout protection;
+    - vendor/control protection;
+    - component rhythm that can move to a stable hook;
+    - obsolete.
 3. Move rhythm only where a stable component hook already exists.
 4. Add or refine comments for retained generated-flow and vendor/control
    exclusions.
@@ -558,14 +558,14 @@ Required behavior:
   title;
 - count revisions separately but do not mutate them;
 - scan both serialized block attributes and generated classes:
-  - `textColor`;
-  - `backgroundColor`;
-  - `has-*-color`;
-  - `has-*-background-color`;
-  - `var:preset|color|*`;
-  - `var(--wp--preset--color--*)`;
-  - `var(--wp--custom--color--*)`;
-  - relevant raw hex values.
+    - `textColor`;
+    - `backgroundColor`;
+    - `has-*-color`;
+    - `has-*-background-color`;
+    - `var:preset|color|*`;
+    - `var(--wp--preset--color--*)`;
+    - `var(--wp--custom--color--*)`;
+    - relevant raw hex values.
 
 ### 3. Migrate Source-Owned Color References
 

@@ -50,9 +50,9 @@ All reported changed=no.
 Source patterns were added so existing saved content no longer points at
 class names without a code-owned pattern behind them:
 
-| Pattern                               | Classes                                             | Purpose                                                                                                              |
-| ------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `patterns/page-hero.php`              | `pns-section pns-layout pns-page-hero`              | Generic full-width saved page hero used by ArtWorks, Herstories, About, Shenanigans, workshops, and education pages. |
+| Pattern                  | Classes                                | Purpose                                                                                                              |
+| ------------------------ | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `patterns/page-hero.php` | `pns-section pns-layout pns-page-hero` | Generic full-width saved page hero used by ArtWorks, Herstories, About, Shenanigans, workshops, and education pages. |
 
 ## Backfilled Pattern Classes
 
@@ -60,14 +60,14 @@ The migration added reusable pattern identity classes while preserving existing
 compatibility hooks such as `pns-saved-section` and page-specific
 `pns-*` affordances.
 
-| Mapping                               | Pages / sections                                                                                                                                                              |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `patterns/basic-centred-content.php`  | `privacy-policy`, `gender-inclusion-policy`, `work-with-us-past-deadlines`, `work-with-us-argyll` top-level content wrappers.                                                 |
-| `patterns/two-columns.php`            | Generic media/text sections on home, ArtWorks, Herstories, Educational Resources, About, Shenanigans, Glasgow workshops, Unleashing the Suffragette Spirit, and Edu Giveaway. |
-| `patterns/activist-text-media.php`    | Mary Barbour and Store BLOCK TEST `Leading Women` and `Background` sections.                                                                                                  |
-| `patterns/activist-facts.php`         | Mary Barbour and Store BLOCK TEST `Fun Facts about Mary` sections.                                                                                                            |
-| `patterns/activist-image-strip.php`   | Mary Barbour and Store BLOCK TEST image-strip sections.                                                                                                                       |
-| `patterns/image-strip.php`            | Mary Barbour style full-width separator image sections, with single-image instances represented as the canonical image-strip pattern edited down to one image.                  |
+| Mapping                              | Pages / sections                                                                                                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `patterns/basic-centred-content.php` | `privacy-policy`, `gender-inclusion-policy`, `work-with-us-past-deadlines`, `work-with-us-argyll` top-level content wrappers.                                                 |
+| `patterns/two-columns.php`           | Generic media/text sections on home, ArtWorks, Herstories, Educational Resources, About, Shenanigans, Glasgow workshops, Unleashing the Suffragette Spirit, and Edu Giveaway. |
+| `patterns/activist-text-media.php`   | Mary Barbour and Store BLOCK TEST `Leading Women` and `Background` sections.                                                                                                  |
+| `patterns/activist-facts.php`        | Mary Barbour and Store BLOCK TEST `Fun Facts about Mary` sections.                                                                                                            |
+| `patterns/activist-image-strip.php`  | Mary Barbour and Store BLOCK TEST image-strip sections.                                                                                                                       |
+| `patterns/image-strip.php`           | Mary Barbour style full-width separator image sections, with single-image instances represented as the canonical image-strip pattern edited down to one image.                |
 
 The second backup-backed pass also applied matching reusable classes to
 draft/private pages where their saved sections were deterministic copies of

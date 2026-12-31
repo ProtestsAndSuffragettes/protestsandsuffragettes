@@ -103,68 +103,68 @@ These decisions are accepted constraints for any future queued work under this
 plan. They do not authorize implementation by themselves.
 
 1. Dex timing.
-   - Do not create the full Dex task tree while motion work is still underway.
-   - After the motion work settles, create the parent task and Cut 0 first.
-   - Do not start concurrent edits in `buttons.css`, navigation, CTA, or
-     compiled CSS outputs without first reconciling the active motion branch.
-   - Treat completed render-filter/Shop Dex work as input evidence, not work to
-     repeat.
+    - Do not create the full Dex task tree while motion work is still underway.
+    - After the motion work settles, create the parent task and Cut 0 first.
+    - Do not start concurrent edits in `buttons.css`, navigation, CTA, or
+      compiled CSS outputs without first reconciling the active motion branch.
+    - Treat completed render-filter/Shop Dex work as input evidence, not work to
+      repeat.
 
 2. Baseline freshness.
-   - Refresh live DB and filesystem state before implementation.
-   - Completed plans are historical evidence, not a source of truth for current
-     mutation.
-   - Cut 0 must classify overlapping current jobs as residual, superseded, or
-     dependency-blocked before later phases are queued.
+    - Refresh live DB and filesystem state before implementation.
+    - Completed plans are historical evidence, not a source of truth for current
+      mutation.
+    - Cut 0 must classify overlapping current jobs as residual, superseded, or
+      dependency-blocked before later phases are queued.
 
 3. Orphan-looking CSS files.
-   - Build the import/registration matrix before deleting CSS files.
-   - Delete only files proven unused across bundle imports, block-style enqueue,
-     editor loading, rendered handles, compiled output, and tests.
-   - `styles/blocks/index.css` is an active global-bundle entrypoint, not an
-     orphan candidate.
+    - Build the import/registration matrix before deleting CSS files.
+    - Delete only files proven unused across bundle imports, block-style enqueue,
+      editor loading, rendered handles, compiled output, and tests.
+    - `styles/blocks/index.css` is an active global-bundle entrypoint, not an
+      orphan candidate.
 
 4. Separator ownership.
-   - Use a theme token for separator color.
-   - Keep separator spacing as a documented fixed exception unless an existing
-     approved spacing token preserves the rendered visual exactly.
+    - Use a theme token for separator color.
+    - Keep separator spacing as a documented fixed exception unless an existing
+      approved spacing token preserves the rendered visual exactly.
 
 5. White/black and `foreground` tokens.
-   - Run the scan first.
-   - Keep `foreground` short-term if serialized content depends on it.
-   - Add explicit `white`/`black` palette tokens only if the scan proves the
-     author-facing palette remains confusing.
-   - Do not add `white`/`black` only to satisfy `core/button`; first decide
-     whether inherited core `white` is intentional.
-   - Prove no undefined preset variables remain before button work starts.
+    - Run the scan first.
+    - Keep `foreground` short-term if serialized content depends on it.
+    - Add explicit `white`/`black` palette tokens only if the scan proves the
+      author-facing palette remains confusing.
+    - Do not add `white`/`black` only to satisfy `core/button`; first decide
+      whether inherited core `white` is intentional.
+    - Prove no undefined preset variables remain before button work starts.
 
 6. Button ownership.
-   - Treat this as a policy for evaluating Target A, not a standalone cleanup
-     mandate.
-   - `theme.json` should own honest generic `core/button` defaults if Target A
-     proves those defaults are currently wrong.
-   - Component CSS owns PNS treatment, states, forms, pagination, and
-     plugin-like button controls.
-   - Do not reopen broad button treatment or component variants from this plan.
+    - Treat this as a policy for evaluating Target A, not a standalone cleanup
+      mandate.
+    - `theme.json` should own honest generic `core/button` defaults if Target A
+      proves those defaults are currently wrong.
+    - Component CSS owns PNS treatment, states, forms, pagination, and
+      plugin-like button controls.
+    - Do not reopen broad button treatment or component variants from this plan.
 
 7. Broad selectors and rhythm heuristics.
-   - Classify before narrowing.
-   - Narrow in small batches.
-   - Retain compatibility selectors only with comments, tests, and deletion
-     gates.
+    - Classify before narrowing.
+    - Narrow in small batches.
+    - Retain compatibility selectors only with comments, tests, and deletion
+      gates.
 
 8. Pattern inserter policy.
-   - Keep remote/demo patterns blocked.
-   - Allow PNS starter patterns and required plugin patterns.
-   - Remove Herstory entry navigation from the public inserter if it becomes
-     dynamic, scaffold-only, or internal.
+    - Keep remote/demo patterns blocked.
+    - Allow PNS starter patterns and required plugin patterns.
+    - Remove Herstory entry navigation from the public inserter if it becomes
+      dynamic, scaffold-only, or internal.
 
 9. Render-filter policy.
-   - Use completed render-filter remediation as the baseline.
-   - Audit only residual retained bridges that still affect CSS/control health.
-   - Keep filters for DB bridges, core/plugin repair, conditional data behavior,
-     and route/query policy.
-   - Remove filters that only hide bad source markup after source or DB cleanup.
+    - Use completed render-filter remediation as the baseline.
+    - Audit only residual retained bridges that still affect CSS/control health.
+    - Keep filters for DB bridges, core/plugin repair, conditional data behavior,
+      and route/query policy.
+    - Remove filters that only hide bad source markup after source or DB cleanup.
 
 10. Navigation overlay controls.
     - Scope overlay/control suppression to navigation contexts that disallow
@@ -263,19 +263,19 @@ Recommendation:
 - Reconfirm active `wp_global_styles`, `wp_template`, `wp_template_part`,
   `wp_navigation`, and `wp_block` records before implementation.
 - Rebuild the audit ledger for:
-  - authored `!important` declarations outside `styles/dist`;
-  - block CSS registration versus global-bundle imports;
-  - raw `#fff`, `#ffffff`, `#000`, and core white/black assumptions;
-  - broad `.wp-block-*`, `.entry-content`, `.alignwide`, and content rhythm
-    selectors;
-  - render filters that replace, normalize, or strip block attributes.
+    - authored `!important` declarations outside `styles/dist`;
+    - block CSS registration versus global-bundle imports;
+    - raw `#fff`, `#ffffff`, `#000`, and core white/black assumptions;
+    - broad `.wp-block-*`, `.entry-content`, `.alignwide`, and content rhythm
+      selectors;
+    - render filters that replace, normalize, or strip block attributes.
 - Reconcile current Dex and same-day plan state before queueing later phases:
-  - mark completed render-filter/Shop work as superseding any broad
-    reclassification;
-  - mark navigation overlay/control work as residual separated work;
-  - mark Herstory dynamic-owner conversion as dependency-blocked or separately
-    scoped against Herstories plugin/CPT work;
-  - mark motion-owned files as active dependencies until `apu24hdi` settles.
+    - mark completed render-filter/Shop work as superseding any broad
+      reclassification;
+    - mark navigation overlay/control work as residual separated work;
+    - mark Herstory dynamic-owner conversion as dependency-blocked or separately
+      scoped against Herstories plugin/CPT work;
+    - mark motion-owned files as active dependencies until `apu24hdi` settles.
 - Record duplicate or historical DB rows separately from active theme-owned
   rows. Current verification found multiple historical `wp_global_styles` rows
   and duplicate template slugs, so inventory must include active-owner
@@ -299,81 +299,81 @@ Acceptance:
 Cut 0 implementation note, 2026-07-07:
 
 - Dex backing was initially created only for the parent and Cut 0:
-  - parent `kvnsu0i8`: Theme CSS and control-surface health remediation;
-  - child `2oncv0o8`: Theme CSS health Cut 0 - refresh live ownership baseline.
+    - parent `kvnsu0i8`: Theme CSS and control-surface health remediation;
+    - child `2oncv0o8`: Theme CSS health Cut 0 - refresh live ownership baseline.
 - Cut 0 later authorized the scan-only Cut 1 matrix and Target A verification
   tasks. It did not authorize Target B or any deferred backlog task.
 - Cut 0 performed read-only inventory only. It did not mutate DB content, CSS
   source, compiled CSS, theme settings, templates, navigation, or synced
   patterns.
 - Active theme state was reconfirmed through WP-CLI:
-  - active theme: `protestsandsuffragettes-standalone`;
-  - `stylesheet`: `protestsandsuffragettes-standalone`;
-  - `template`: `protestsandsuffragettes-standalone`.
+    - active theme: `protestsandsuffragettes-standalone`;
+    - `stylesheet`: `protestsandsuffragettes-standalone`;
+    - `template`: `protestsandsuffragettes-standalone`.
 - Active plugin context includes the expected standalone-era owners:
   `pns-blocks`, `pns-herstories`, `ecwid-shopping-cart`, `emailoctopus`,
   `jetpack`, `jetpack-boost`, `mcp-adapter`, `wp-fastest-cache`, and supporting
   admin/security/media plugins.
 - Current DB-backed owner inventory:
-  - active standalone global styles: post `5256`,
-    `wp-global-styles-protestsandsuffragettes-standalone`;
-  - historical global styles retained but not active-owner rows: post `1030`
-    for `protestsandsuffragettes`, post `1031` for `estory`, and post `1024`
-    for `carbon`;
-  - standalone templates: `5990` single, `6132` 404, `6138`
-    archive-herstory, `6186` home, `6219` page-search, and `6221` search;
-  - historical child-theme templates remain for duplicate slugs and legacy
-    ownership: `1028` page, `1029` home, `3164` 404, and `4689`
-    page-no-contact-form;
-  - standalone template parts: `5936` header and `5980` footer;
-  - navigation records have no `wp_theme` term and remain shared DB-backed
-    content: `1035` primary, `1032` footer, and `5259` banner CTA;
-  - synced patterns remain shared `wp_block` content without a `wp_theme` term:
-    `1493` contact-form, `1494` connect-social, `1504` read-all-about-it, and
-    `1509` shop-intro.
+    - active standalone global styles: post `5256`,
+      `wp-global-styles-protestsandsuffragettes-standalone`;
+    - historical global styles retained but not active-owner rows: post `1030`
+      for `protestsandsuffragettes`, post `1031` for `estory`, and post `1024`
+      for `carbon`;
+    - standalone templates: `5990` single, `6132` 404, `6138`
+      archive-herstory, `6186` home, `6219` page-search, and `6221` search;
+    - historical child-theme templates remain for duplicate slugs and legacy
+      ownership: `1028` page, `1029` home, `3164` 404, and `4689`
+      page-no-contact-form;
+    - standalone template parts: `5936` header and `5980` footer;
+    - navigation records have no `wp_theme` term and remain shared DB-backed
+      content: `1035` primary, `1032` footer, and `5259` banner CTA;
+    - synced patterns remain shared `wp_block` content without a `wp_theme` term:
+      `1493` contact-form, `1494` connect-social, `1504` read-all-about-it, and
+      `1509` shop-intro.
 - Current Dex overlap classification:
-  - completed render-filter/Shop work `3q6vu5ah` supersedes broad
-    render-filter reclassification for this plan;
-  - motion/perceived-loading `apu24hdi` remains active, so button, navigation,
-    CTA, motion-owned CSS, tests, and compiled assets remain
-    dependency-blocked for this plan until that work settles;
-  - Herstories plugin/CPT migration `h3rs0t00` remains active with `h3rs0t06`
-    open, so Herstory entry-navigation ownership stays under Herstories or a
-    separate owner task;
-  - Cut 1 scan-only import/enqueue matrix is ready to queue after this Cut 0
-    note; no deletion or visual behavior change is authorized by that readiness.
+    - completed render-filter/Shop work `3q6vu5ah` supersedes broad
+      render-filter reclassification for this plan;
+    - motion/perceived-loading `apu24hdi` remains active, so button, navigation,
+      CTA, motion-owned CSS, tests, and compiled assets remain
+      dependency-blocked for this plan until that work settles;
+    - Herstories plugin/CPT migration `h3rs0t00` remains active with `h3rs0t06`
+      open, so Herstory entry-navigation ownership stays under Herstories or a
+      separate owner task;
+    - Cut 1 scan-only import/enqueue matrix is ready to queue after this Cut 0
+      note; no deletion or visual behavior change is authorized by that readiness.
 - Filesystem audit classification:
-  - `styles/blocks/index.css` is an active global-bundle entrypoint imported by
-    `styles/frontend.css`, not an orphan;
-  - frontend and editor styles prefer `styles/dist/*.min.css` when present;
-  - block-scoped CSS is also registered through `wp_enqueue_block_style()`, so
-    Cut 1 must compare imports, registered block handles, compiled output, and
-    rendered handles before proposing any later deletion task;
-  - `core-social-links-frontend.css` is only an investigation candidate for Cut
-    1, not deletion-ready from Cut 0.
+    - `styles/blocks/index.css` is an active global-bundle entrypoint imported by
+      `styles/frontend.css`, not an orphan;
+    - frontend and editor styles prefer `styles/dist/*.min.css` when present;
+    - block-scoped CSS is also registered through `wp_enqueue_block_style()`, so
+      Cut 1 must compare imports, registered block handles, compiled output, and
+      rendered handles before proposing any later deletion task;
+    - `core-social-links-frontend.css` is only an investigation candidate for Cut
+      1, not deletion-ready from Cut 0.
 - Priority-rule inventory remains deferred:
-  - current source CSS contains 69 authored `!important` declarations outside
-    `styles/dist`;
-  - most are in vendor/runtime or fixed-surface areas: Ecwid, EmailOctopus,
-    cross-site banner CTA, footer layout, core Navigation, split section,
-    Herstories bios, core Social Links, Jetpack slideshow, and buttons;
-  - no broad `!important` cleanup is authorized by Cut 0.
+    - current source CSS contains 69 authored `!important` declarations outside
+      `styles/dist`;
+    - most are in vendor/runtime or fixed-surface areas: Ecwid, EmailOctopus,
+      cross-site banner CTA, footer layout, core Navigation, split section,
+      Herstories bios, core Social Links, Jetpack slideshow, and buttons;
+    - no broad `!important` cleanup is authorized by Cut 0.
 - White/black and button-default classification:
-  - `theme.json` still uses raw `#ffffff` in the palette and
-    `var(--wp--preset--color--white)` for `core/button` text;
-  - source templates, parts, patterns, and synced patterns still serialize
-    `white` and `black` color slugs;
-  - Target A remains a verification candidate only. No palette rename, slug
-    retirement, or button default mutation is authorized until a narrow Target A
-    task proves live impact and includes DB scan/rollback criteria.
+    - `theme.json` still uses raw `#ffffff` in the palette and
+      `var(--wp--preset--color--white)` for `core/button` text;
+    - source templates, parts, patterns, and synced patterns still serialize
+      `white` and `black` color slugs;
+    - Target A remains a verification candidate only. No palette rename, slug
+      retirement, or button default mutation is authorized until a narrow Target A
+      task proves live impact and includes DB scan/rollback criteria.
 - Deferred backlog classification:
-  - broad core-selector hardening, content-rhythm heuristic narrowing, real
-    cascade-layer adoption, broad render-bridge audit, pattern inserter policy,
-    Herstory owner conversion, and broad priority/DB compatibility cleanup all
-    remain deferred architecture or owner-boundary work;
-  - Target B remains residual navigation work, not part of Cut 0 or Cut 1, and
-    should only be queued after motion settles and a live broad-suppression
-    defect is reconfirmed.
+    - broad core-selector hardening, content-rhythm heuristic narrowing, real
+      cascade-layer adoption, broad render-bridge audit, pattern inserter policy,
+      Herstory owner conversion, and broad priority/DB compatibility cleanup all
+      remain deferred architecture or owner-boundary work;
+    - Target B remains residual navigation work, not part of Cut 0 or Cut 1, and
+      should only be queued after motion settles and a live broad-suppression
+      defect is reconfirmed.
 
 ### Cut 1 - Scan-Only Import Matrix
 
@@ -385,11 +385,11 @@ Recommendation:
 - Create a block CSS import/registration matrix covering `inc/assets.php`,
   `styles/frontend.css`, `styles/editor.css`, and `styles/blocks/`.
 - Separate files into:
-  - global bundle entrypoints;
-  - block-style enqueued files;
-  - editor-only files;
-  - intentionally retained compatibility files;
-  - dead files.
+    - global bundle entrypoints;
+    - block-style enqueued files;
+    - editor-only files;
+    - intentionally retained compatibility files;
+    - dead files.
 - Treat `styles/blocks/index.css` as an active global-bundle entrypoint imported
   by `styles/frontend.css`, not as a deletion candidate.
 - Identify deletion candidates only. Cut 1 must not delete CSS files.
@@ -427,25 +427,25 @@ Cut 1 implementation note, 2026-07-07:
 - Cut 1 remained scan-only. No CSS source files, compiled CSS files, PHP enqueue
   code, templates, synced patterns, or DB records were changed for this matrix.
 - Frontend load path:
-  - `inc/assets.php` enqueues `pns-standalone-style` from
-    `styles/dist/frontend.min.css` when present, falling back to
-    `styles/frontend.css`;
-  - `styles/frontend.css` imports `styles/blocks/index.css`;
-  - `styles/blocks/index.css` imports `core-navigation.css`, `core-cover.css`,
-    and `jetpack-contact-form.css`.
+    - `inc/assets.php` enqueues `pns-standalone-style` from
+      `styles/dist/frontend.min.css` when present, falling back to
+      `styles/frontend.css`;
+    - `styles/frontend.css` imports `styles/blocks/index.css`;
+    - `styles/blocks/index.css` imports `core-navigation.css`, `core-cover.css`,
+      and `jetpack-contact-form.css`.
 - Editor load path:
-  - `inc/assets.php` registers editor styles through `add_editor_style()`, using
-    `styles/dist/editor.min.css` when present, falling back to
-    `styles/editor.css`;
-  - `styles/editor.css` directly imports `core-navigation.css`,
-    `core-cover.css`, and `jetpack-contact-form.css`.
+    - `inc/assets.php` registers editor styles through `add_editor_style()`, using
+      `styles/dist/editor.min.css` when present, falling back to
+      `styles/editor.css`;
+    - `styles/editor.css` directly imports `core-navigation.css`,
+      `core-cover.css`, and `jetpack-contact-form.css`.
 - Block-style registration path:
-  - `inc/assets.php` registers block-scoped styles with
-    `wp_enqueue_block_style()` for `core/columns`, `core/cover`, `core/group`,
-    `core/image`, `core/navigation`, `core/quote`, `core/separator`,
-    `core/social-links`, and `jetpack/slideshow`;
-  - generated handles use `pns-standalone-` plus the block name with `/`
-    replaced by `-`, for example `pns-standalone-core-navigation`.
+    - `inc/assets.php` registers block-scoped styles with
+      `wp_enqueue_block_style()` for `core/columns`, `core/cover`, `core/group`,
+      `core/image`, `core/navigation`, `core/quote`, `core/separator`,
+      `core/social-links`, and `jetpack/slideshow`;
+    - generated handles use `pns-standalone-` plus the block name with `/`
+      replaced by `-`, for example `pns-standalone-core-navigation`.
 - Block CSS matrix:
 
 | File                                           | Classification                                                  | Cut 1 action                                      |
@@ -468,11 +468,11 @@ Cut 1 implementation note, 2026-07-07:
   review in a separate deletion-candidate task before any removal is proposed.
 - Cut 1 does not promote Target A, Target B, or any deferred backlog item.
 - Cut 1 validation passed:
-  - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone format:check`;
-  - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone lint:css`;
-  - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone compile:css`;
-  - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual:smoke`
-    passed 4 desktop and 4 mobile smoke tests.
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone format:check`;
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone lint:css`;
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone compile:css`;
+    - `pnpm --dir app/public/wp-content/themes/protestsandsuffragettes-standalone test:visual:smoke`
+      passed 4 desktop and 4 mobile smoke tests.
 
 ### Conditional Target A - White And Button Defaults
 
@@ -524,20 +524,19 @@ Target A verification note, 2026-07-07:
 - Target A was verified read-only. No palette, `theme.json`, CSS, DB, template,
   pattern, test, or compiled asset change was made for this target.
 - The apparent contradiction is real in source but harmless at runtime:
-  - the standalone theme defines `foreground` as `#ffffff`;
-  - `core/button` uses `foreground` for default background and `white` for
-    default text;
-  - WordPress core default palette remains enabled and provides
-    `--wp--preset--color--white` and `--wp--preset--color--black`;
-  - generated global styles currently include `--wp--preset--color--black:
-#000000`, `--wp--preset--color--white: #ffffff`, and
-    `--wp--preset--color--foreground: #ffffff`.
+    - the standalone theme defines `foreground` as `#ffffff`;
+    - `core/button` uses `foreground` for default background and `white` for
+      default text;
+    - WordPress core default palette remains enabled and provides
+      `--wp--preset--color--white` and `--wp--preset--color--black`;
+    - generated global styles currently include `--wp--preset--color--black: #000000`, `--wp--preset--color--white: #ffffff`, and
+      `--wp--preset--color--foreground: #ffffff`.
 - Current serialized/source dependencies make broad cleanup risky:
-  - `white` is used by source templates, parts, and patterns for white
-    backgrounds;
-  - `black` is used by synced patterns for readable text on light surfaces;
-  - `foreground` is the theme-owned semantic white compatibility slug used
-    across footer, hero, synced sections, buttons, and surface CSS.
+    - `white` is used by source templates, parts, and patterns for white
+      backgrounds;
+    - `black` is used by synced patterns for readable text on light surfaces;
+    - `foreground` is the theme-owned semantic white compatibility slug used
+      across footer, hero, synced sections, buttons, and surface CSS.
 - No narrow fix task is justified now. `white` and `black` are intentional
   inherited WordPress default-palette dependencies under current settings, while
   `foreground` remains the theme-owned white compatibility slug.
@@ -560,10 +559,10 @@ Recommendation:
 - Keep this follow-up limited to the concrete default-button issue identified in
   Conditional Target A.
 - Keep PNS-specific treatment in component CSS:
-  - `.wp-block-button__link` visual treatment;
-  - `.btn` compatibility;
-  - form submit and plugin-like buttons;
-  - states, pseudo-elements, icon/arrow treatment, and surface variants.
+    - `.wp-block-button__link` visual treatment;
+    - `.btn` compatibility;
+    - form submit and plugin-like buttons;
+    - states, pseudo-elements, icon/arrow treatment, and surface variants.
 - Record contradictions where `theme.json` claims one default and
   `styles/components/buttons.css` or `styles/components/section-theme.css`
   silently rewrites it for ordinary buttons. Fix only the proven default-button
@@ -613,19 +612,19 @@ Future task notes:
   polish.
 - A future separately scoped task should classify broad selectors into one of
   these owners:
-  - real core block default;
-  - page-type rhythm;
-  - component/pattern surface;
-  - saved-content compatibility;
-  - vendor/control exclusion.
+    - real core block default;
+    - page-type rhythm;
+    - component/pattern surface;
+    - saved-content compatibility;
+    - vendor/control exclusion.
 - Candidate files for a future separately scoped task:
-  - `styles/base/elements.css`;
-  - `styles/layout/index.css`;
-  - `styles/page-types/content-rhythm.css`;
-  - `styles/components/section-theme.css`;
-  - `styles/components/light-surface.css`;
-  - `styles/blocks/core-navigation.css`;
-  - `styles/blocks/core-cover.css`.
+    - `styles/base/elements.css`;
+    - `styles/layout/index.css`;
+    - `styles/page-types/content-rhythm.css`;
+    - `styles/components/section-theme.css`;
+    - `styles/components/light-surface.css`;
+    - `styles/blocks/core-navigation.css`;
+    - `styles/blocks/core-cover.css`.
 - Future replacement work should use explicit pattern classes, block styles, or
   surface classes when the intended owner is PNS-specific.
 - If a future phase touches saved classes or serialized block-support output,
@@ -711,9 +710,9 @@ Future task notes:
 - Keep remote/demo pattern suppression as the accepted editorial policy.
 - A future separately scoped task should verify the allowlist in
   `inc/patterns.php` admits:
-  - PNS starter patterns intended for editors;
-  - explicitly allowed plugin patterns such as required form patterns;
-  - synced patterns under the proper WordPress "My Patterns" surface.
+    - PNS starter patterns intended for editors;
+    - explicitly allowed plugin patterns such as required form patterns;
+    - synced patterns under the proper WordPress "My Patterns" surface.
 - If `pns/entry-herstory-navigation` becomes template/scaffold-only, removal
   from the public inserter is only a candidate action for that future task.
 - If pattern visibility changes affect existing synced patterns or saved
@@ -807,16 +806,16 @@ Recommendation:
 - Keep PHP fallback guards while the editor controls are hardened, but scope
   suppression to navigation contexts that disallow core overlay controls.
 - Define one shared predicate in PHP and JS:
-  - PHP: `pns_standalone_navigation_disallows_core_overlay( $attrs )`;
-  - JS: `doesNavigationDisallowCoreOverlay(attributes)`.
+    - PHP: `pns_standalone_navigation_disallows_core_overlay( $attrs )`;
+    - JS: `doesNavigationDisallowCoreOverlay(attributes)`.
 - The predicate should cover:
-  - primary navigation by `pnsRefSlug === pns-primary-navigation` or resolved
-    primary `ref`;
-  - cross-site banner CTA navigation by `className` containing
-    `pns-cross-site-banner-cta` or
-    `pnsRefSlug === pns-banner-cta-navigation`;
-  - any explicitly named future class or slug that uses the custom drawer or
-    inline CTA contract.
+    - primary navigation by `pnsRefSlug === pns-primary-navigation` or resolved
+      primary `ref`;
+    - cross-site banner CTA navigation by `className` containing
+      `pns-cross-site-banner-cta` or
+      `pnsRefSlug === pns-banner-cta-navigation`;
+    - any explicitly named future class or slug that uses the custom drawer or
+      inline CTA contract.
 - The predicate must not automatically include every `pnsRefSlug` or footer
   navigation record.
 - Leave generic author-created Navigation blocks with native WordPress overlay
@@ -920,7 +919,7 @@ Future task notes:
 - Future layer work can use layered imports for bundled CSS where possible:
 
 ```css
-@import "shared/settings.css" layer(settings);
+@import 'shared/settings.css' layer(settings);
 ```
 
 If an imported file cannot safely participate through a layered import, wrap
@@ -973,10 +972,10 @@ Future task notes:
 - A future separately scoped task should re-evaluate remaining `!important`
   rules only after the owner boundary for the affected family is fixed.
 - Keep priority rules when they cross a real boundary:
-  - vendor runtime CSS;
-  - WordPress inline style conflicts;
-  - serialized layout conflicts;
-  - documented core Navigation/Social Links priority exceptions.
+    - vendor runtime CSS;
+    - WordPress inline style conflicts;
+    - serialized layout conflicts;
+    - documented core Navigation/Social Links priority exceptions.
 - If a future migration is separately approved, require a local comment naming
   the boundary for every retained project-owned priority rule.
 - If a future migration retires palette slugs, spacing presets, block classes,
@@ -1041,11 +1040,11 @@ Landing closeout note, 2026-07-07:
 - Landing implementation is complete for the conservative scope authorized by
   this plan.
 - Completed Dex tasks:
-  - `kvnsu0i8`: Theme CSS and control-surface health remediation;
-  - `2oncv0o8`: Theme CSS health Cut 0 - refresh live ownership baseline;
-  - `3b03cg40`: Theme CSS health Cut 1 - scan-only import/enqueue matrix;
-  - `kzuz62j5`: Theme CSS health Target A - verify white foreground button
-    defaults.
+    - `kvnsu0i8`: Theme CSS and control-surface health remediation;
+    - `2oncv0o8`: Theme CSS health Cut 0 - refresh live ownership baseline;
+    - `3b03cg40`: Theme CSS health Cut 1 - scan-only import/enqueue matrix;
+    - `kzuz62j5`: Theme CSS health Target A - verify white foreground button
+      defaults.
 - Cut 0 refreshed active theme, DB-backed owner rows, current Dex overlap, and
   filesystem evidence without DB mutation or CSS behavior changes.
 - Cut 1 completed the import/enqueue matrix as scan-only. No CSS file was

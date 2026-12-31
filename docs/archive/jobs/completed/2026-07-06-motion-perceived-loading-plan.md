@@ -174,27 +174,27 @@ Animations for Blocks evidence:
 
 - The `animations-for-blocks` plugin is active.
 - Plugin settings are:
-  - `lazyloadAssets: true`
-  - `lenis: "off"`
-  - `ignoreReducedMotionPreference: false`
-  - default animation `scale` / `in-x`, duration `800`, easing
-    `ease-out-cubic`, offset `120`, once `true`.
+    - `lazyloadAssets: true`
+    - `lenis: "off"`
+    - `ignoreReducedMotionPreference: false`
+    - default animation `scale` / `in-x`, duration `800`, easing
+      `ease-out-cubic`, offset `120`, once `true`.
 - The plugin registers its AOS stylesheet for
   `screen and (prefers-reduced-motion: no-preference)` unless reduced-motion
   preference is explicitly ignored.
 - Saved-content scan found `animationsForBlocks` metadata in:
-  - `page`: 9 rows
-  - `herstory`: 1 row
-  - `wp_block`: 1 row
-  - `wp_template`: 1 row
+    - `page`: 9 rows
+    - `herstory`: 1 row
+    - `wp_block`: 1 row
+    - `wp_template`: 1 row
 - Saved-content scan found rendered `data-aos` references in:
-  - `page`: 9 rows
-  - `herstory`: 1 row
+    - `page`: 9 rows
+    - `herstory`: 1 row
 - Animation values are not all inert:
-  - `page`: 9 `slide*` hits
-  - `herstory`: 1 `slide*` hit
-  - `wp_block`: 1 `animation: none` hit
-  - `wp_template`: 1 `animation: none` hit
+    - `page`: 9 `slide*` hits
+    - `herstory`: 1 `slide*` hit
+    - `wp_block`: 1 `animation: none` hit
+    - `wp_template`: 1 `animation: none` hit
 
 Live route probe:
 
@@ -376,9 +376,9 @@ Recommended implementation direction:
 - Add a theme-owned motion CSS module, for example
   `styles/components/motion.css`, imported by `styles/components/index.css`.
 - Define private tokens:
-  - `--pns--motion--duration-short`
-  - `--pns--motion--duration-page`
-  - `--pns--motion--easing-standard`
+    - `--pns--motion--duration-short`
+    - `--pns--motion--duration-page`
+    - `--pns--motion--easing-standard`
 - If approved, apply a simple incoming reveal to `main.pns-template`.
 - Use `opacity` plus a very small block-axis translate.
 - Disable the reveal under `prefers-reduced-motion: reduce`.
@@ -509,9 +509,9 @@ Implemented:
   `home` (`ID 6186`) and `archive-herstory` (`ID 6138`) so runtime checks
   exercise the same contract as the filesystem templates.
 - Added scoped transition treatment for:
-  - Search result image links, title links, and term links.
-  - News archive card image/title links.
-  - Herstories archive card image/title links.
+    - Search result image links, title links, and term links.
+    - News archive card image/title links.
+    - Herstories archive card image/title links.
 
 Guardrails:
 

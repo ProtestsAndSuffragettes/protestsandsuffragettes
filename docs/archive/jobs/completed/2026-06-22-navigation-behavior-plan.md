@@ -448,44 +448,44 @@ Next implementation path:
 
 1. Audit the new PNS drawer manually with keyboard and assistive-technology
    workflows:
-   - trigger naming and target size;
-   - focus entry, wrapping, Escape close, and return;
-   - section button announcement;
-   - long grouped content and long-label wrapping.
+    - trigger naming and target size;
+    - focus entry, wrapping, Escape close, and return;
+    - section button announcement;
+    - long grouped content and long-label wrapping.
 2. Decide whether desktop Navigation still passes the same accessibility bar or
    needs a PNS-owned renderer in a later slice.
 3. Add richer mobile-drawer content only through a separate editable template
    part, pattern, or block source. Keep `wp_navigation` limited to links,
    labels, order, and hierarchy.
 4. Keep future nav visual changes behind the same regression gate:
-   - standalone theme `pnpm check`;
-   - focused nav Playwright contracts;
-   - full visual suite when closed-state header or shared nav CSS changes.
+    - standalone theme `pnpm check`;
+    - focused nav Playwright contracts;
+    - full visual suite when closed-state header or shared nav CSS changes.
 
 Historical first path:
 
 1. Make the standalone filesystem parts the intended structural owner for header
    and footer chrome:
-   - sync/export the saved `Header` and `Footer` template-part records;
-   - decide whether release should clear those DB overrides or keep them with an
-     explicit migration/export process.
+    - sync/export the saved `Header` and `Footer` template-part records;
+    - decide whether release should clear those DB overrides or keep them with an
+      explicit migration/export process.
 2. Keep `wp_navigation` `1035` as the editable source for top-nav links and
    hierarchy.
 3. Remove generated selector dependencies before deeper behavior work:
-   - `.wp-container-2`;
-   - `nav.wp-container-core-navigation-is-layout-808e6b47`;
-   - any future selector tied to generated layout hashes.
+    - `.wp-container-2`;
+    - `nav.wp-container-core-navigation-is-layout-808e6b47`;
+    - any future selector tied to generated layout hashes.
 4. Split desktop and mobile decisions:
-   - desktop may remain core Navigation if the audit passes;
-   - mobile should move toward Option E if larger grouped content and stricter
-     accessibility control remain requirements.
+    - desktop may remain core Navigation if the audit passes;
+    - mobile should move toward Option E if larger grouped content and stricter
+      accessibility control remain requirements.
 5. Add tests before visual redesign:
-   - rendered source contract for nav `1035`;
-   - open/close behavior;
-   - section disclosure state;
-   - focus movement and return;
-   - keyboard-only traversal;
-   - long-label and long-content cases.
+    - rendered source contract for nav `1035`;
+    - open/close behavior;
+    - section disclosure state;
+    - focus movement and return;
+    - keyboard-only traversal;
+    - long-label and long-content cases.
 6. Only use `render_block_core/navigation` for narrow additions such as stable
    classes or data attributes. Do not make broad string-based mutations to core
    nav markup.
